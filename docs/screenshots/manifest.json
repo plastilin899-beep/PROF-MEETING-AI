@@ -1,0 +1,132 @@
+{
+  "capturedAt": "2026-12-17T23:38:29.443Z",
+  "baseUrl": "http://127.0.0.1:3100",
+  "note": "PNG-съёмка интерфейса. Ответы /api/summarize для состояний 02-05 подменены в браузере (Playwright route) — реальный платный вызов LLM не выполнялся.",
+  "browser": "Chromium 1255 (Playwright 1.66), viewport Desktop 1440x900 / Mobile 390x844, DSF 1, fullPage",
+  "screens": [
+    {
+      "state": "01-start",
+      "viewport": "Desktop-1440",
+      "width": 1440,
+      "height": 900,
+      "file": "01-start-Desktop-1440.png",
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "consoleErrors": 0,
+      "consoleMessages": [],
+      "wait": 1100
+    },
+    {
+      "state": "02-loading",
+      "viewport": "Desktop-1440",
+      "width": 1440,
+      "height": 1063,
+      "file": "02-loading-Desktop-1440.png",
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "consoleErrors": 0,
+      "consoleMessages": [],
+      "wait": 700
+    },
+    {
+      "state": "03-result",
+      "viewport": "Desktop-1440",
+      "width": 1440,
+      "height": 1049,
+      "file": "03-result-Desktop-1440.png",
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "consoleErrors": 0,
+      "consoleMessages": [],
+      "wait": 1000
+    },
+    {
+      "state": "04-error",
+      "viewport": "Desktop-1440",
+      "width": 1440,
+      "height": 900,
+      "file": "04-error-Desktop-1440.png",
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "consoleErrors": 1,
+      "consoleMessages": [
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+      ],
+      "wait": 700
+    },
+    {
+      "state": "05-empty",
+      "viewport": "Desktop-1440",
+      "width": 1440,
+      "height": 982,
+      "file": "05-empty-Desktop-1440.png",
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "consoleErrors": 0,
+      "consoleMessages": [],
+      "wait": 1000
+    },
+    {
+      "state": "01-start",
+      "viewport": "Mobile-390",
+      "width": 390,
+      "height": 844,
+      "file": "01-start-Mobile-390.png",
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "consoleErrors": 0,
+      "consoleMessages": [],
+      "wait": 1100
+    },
+    {
+      "state": "02-loading",
+      "viewport": "Mobile-390",
+      "width": 390,
+      "height": 1148,
+      "file": "02-loading-Mobile-390.png",
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "consoleErrors": 0,
+      "consoleMessages": [],
+      "wait": 700
+    },
+    {
+      "state": "03-result",
+      "viewport": "Mobile-390",
+      "width": 390,
+      "height": 1340,
+      "file": "03-result-Mobile-390.png",
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "consoleErrors": 0,
+      "consoleMessages": [],
+      "wait": 1000
+    },
+    {
+      "state": "04-error",
+      "viewport": "Mobile-390",
+      "width": 390,
+      "height": 859,
+      "file": "04-error-Mobile-390.png",
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "consoleErrors": 1,
+      "consoleMessages": [
+        "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+      ],
+      "wait": 700
+    },
+    {
+      "state": "05-empty",
+      "viewport": "Mobile-390",
+      "width": 390,
+      "height": 1204,
+      "file": "05-empty-Mobile-390.png",
+      "horizontalOverflow": false,
+      "h1Count": 1,
+      "consoleErrors": 0,
+      "consoleMessages": [],
+      "wait": 1000
+    }
+  ]
+}
