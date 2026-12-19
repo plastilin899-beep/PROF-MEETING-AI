@@ -1,0 +1,422 @@
+{
+ "n": "3",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "План обучения Павла новым регламентам и перенос обсуждения графика",
+   "participants": [
+    "Марина",
+    "Павел"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Павел отстал от новых регламентов, введённых в октябре, и хочет их подтянуть.",
+    "sourceQuote": "но я отстал от новых регламентов, которые вводили в октябре. Хотел бы подтянуть."
+   },
+   {
+    "text": "Павел до конца недели составит план обучения; Марина его проверит, после чего согласуют бюджет на курсы.",
+    "sourceQuote": "Составь до конца недели план обучения: что читаешь, какие модули проходишь. Я посмотрю и согласуем бюджет на курсы."
+   },
+   {
+    "text": "Ментором по регламентам станет Надежда из отдела качества; Марина передаст Павлу её контакты, Надежда подтвердит расписание.",
+    "sourceQuote": "Договорилась с Надеждой из отдела качества. Я передам тебе её контакты, она подтвердит расписание."
+   },
+   {
+    "text": "Обсуждение графика перенесено на следующую встречу, которая начнётся с этой темы.",
+    "sourceQuote": "Ещё хотел обсудить график, но это давай на следующей встрече. Марина: Хорошо, в следующий раз начнём с графика."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Составить до конца недели план обучения: что читаешь, какие модули проходишь.",
+    "sourceQuote": "Составь до конца недели план обучения: что читаешь, какие модули проходишь.",
+    "assigneeMention": "Павел",
+    "deadlineMention": "до конца недели",
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Марина посмотрит план обучения и согласует бюджет на курсы.",
+    "sourceQuote": "Я посмотрю и согласуем бюджет на курсы.",
+    "assigneeMention": "Я",
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o3",
+    "action": "Передать Павлу контакты Надежды из отдела качества.",
+    "sourceQuote": "Я передам тебе её контакты",
+    "assigneeMention": "Я",
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o4",
+    "action": "Подтвердить расписание обучения по регламентам.",
+    "sourceQuote": "она подтвердит расписание",
+    "assigneeMention": "она",
+    "deadlineMention": null,
+    "condition": null
+   }
+  ],
+  "events": [
+   {
+    "id": "e1",
+    "description": "Следующая рабочая встреча; в следующий раз начнут с обсуждения графика.",
+    "sourceQuote": "Ещё хотел обсудить график, но это давай на следующей встрече. Марина: Хорошо, в следующий раз начнём с графика.",
+    "logistics": []
+   }
+  ],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Павел до конца недели составляет план обучения; Марина его просматривает, после чего согласуют бюджет на курсы",
+    "sourceQuote": "Составь до конца недели план обучения: что читаешь, какие модули проходишь. Я посмотрю и согласуем бюджет на курсы."
+   },
+   {
+    "id": "d2",
+    "text": "Ментором по регламентам становится Надежда из отдела качества; Марина передаёт Павлу её контакты, Надежда подтверждает расписание",
+    "sourceQuote": "Договорилась с Надеждой из отдела качества. Я передам тебе её контакты, она подтвердит расписание."
+   },
+   {
+    "id": "d3",
+    "text": "Обсуждение графика перенесено на следующую встречу, которая начнётся с этого вопроса",
+    "sourceQuote": "Хорошо, в следующий раз начнём с графика."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Составить план обучения: что читать и какие модули проходить",
+    "sourceQuote": "Составь до конца недели план обучения: что читаешь, какие модули проходишь.",
+    "assignee": "Павел",
+    "deadline": "до конца недели",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "Посмотреть план обучения",
+    "sourceQuote": "Я посмотрю",
+    "assignee": "Марина",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": "Составь до конца недели план обучения"
+   },
+   {
+    "id": "a3",
+    "actionCore": "Согласовать бюджет на курсы",
+    "sourceQuote": "согласуем бюджет на курсы",
+    "assignee": null,
+    "deadline": null,
+    "condition": null,
+    "dependsOn": "Я посмотрю"
+   },
+   {
+    "id": "a4",
+    "actionCore": "Передать контакты Надежды",
+    "sourceQuote": "Я передам тебе её контакты",
+    "assignee": "Марина",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a5",
+    "actionCore": "Подтвердить расписание",
+    "sourceQuote": "она подтвердит расписание.",
+    "assignee": "Надежда",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": "Я передам тебе её контакты"
+   },
+   {
+    "id": "a6",
+    "actionCore": "Начать следующую встречу с графика",
+    "sourceQuote": "в следующий раз начнём с графика.",
+    "assignee": null,
+    "deadline": "в следующий раз",
+    "condition": null,
+    "dependsOn": null
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Павел отстал от новых регламентов, введённых в октябре, и хочет их подтянуть.\n• Павел до конца недели составит план обучения; Марина его проверит, после чего согласуют бюджет на курсы.\n• Ментором по регламентам станет Надежда из отдела качества; Марина передаст Павлу её контакты, Надежда подтвердит расписание.\n• Обсуждение графика перенесено на следующую встречу, которая начнётся с этой темы.",
+  "tasks": [
+   {
+    "title": "Составить до конца недели план обучения: что читаешь, какие модули проходишь.",
+    "description": "Составь до конца недели план обучения: что читаешь, какие модули проходишь.",
+    "requirements": [],
+    "assignee": "Павел",
+    "deadline": "до конца недели"
+   },
+   {
+    "title": "Марина посмотрит план обучения и согласует бюджет на курсы.",
+    "description": "Я посмотрю и согласуем бюджет на курсы.",
+    "requirements": [
+     "Составь до конца недели план обучения"
+    ],
+    "assignee": "Я",
+    "deadline": null
+   },
+   {
+    "title": "Передать Павлу контакты Надежды из отдела качества.",
+    "description": "Я передам тебе её контакты",
+    "requirements": [],
+    "assignee": "Я передам тебе её контакты",
+    "deadline": null
+   },
+   {
+    "title": "Подтвердить расписание обучения по регламентам.",
+    "description": "она подтвердит расписание",
+    "requirements": [
+     "Я передам тебе её контакты"
+    ],
+    "assignee": "Надежда",
+    "deadline": null
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "conflictId": "c1",
+   "type": "assignee",
+   "taskObId": "o2",
+   "action": "Марина посмотрит план обучения и согласует бюджет на курсы.",
+   "opinionA": "исполнитель по TASKS: Я",
+   "opinionB": "исполнитель по ATTRIBUTION: Марина (a2)",
+   "verdict": {
+    "conflictId": "c1",
+    "resolution": "task",
+    "assigneeMention": "Я",
+    "deadlineMention": null,
+    "sourceQuote": "Составь до конца недели план обучения: что читаешь, какие модули проходишь. Я посмотрю и согласуем бюджет на курсы.",
+    "reason": "Реплика Марины: «Я посмотрю и согласуем бюджет на курсы» — «Я» произносит Марина, так что оба варианта указывают на одно лицо; обязательство принято."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c2",
+   "type": "assignee",
+   "taskObId": "o3",
+   "action": "Передать Павлу контакты Надежды из отдела качества.",
+   "opinionA": "исполнитель по TASKS: Я",
+   "opinionB": "исполнитель по ATTRIBUTION: Марина (a4)",
+   "verdict": {
+    "conflictId": "c2",
+    "resolution": "task",
+    "assigneeMention": "Я передам тебе её контакты",
+    "deadlineMention": null,
+    "sourceQuote": "Марина: Договорилась с Надеждой из отдела качества. Я передам тебе её контакты, она подтвердит расписание.",
+    "reason": "Фразу «Я передам тебе её контакты» произносит Марина, поэтому обязательство дано Мариной; «Я» в TASKS относится к ней."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c3",
+   "type": "assignee",
+   "taskObId": "o4",
+   "action": "Подтвердить расписание обучения по регламентам.",
+   "opinionA": "исполнитель по TASKS: она",
+   "opinionB": "исполнитель по ATTRIBUTION: Надежда (a5)",
+   "verdict": {
+    "conflictId": "c3",
+    "resolution": "task",
+    "assigneeMention": "Надежда",
+    "deadlineMention": null,
+    "sourceQuote": "Договорилась с Надеждой из отдела качества. Я передам тебе её контакты, она подтвердит расписание.",
+    "reason": "В транскрипте Марина называет исполнителя: «она подтвердит расписание» — «она» относится к Надежде из отдела качества. Оба анализа указывают на Надежду; расхождение только в форме упоминания (местоиме"
+   },
+   "applied": true
+  }
+ ],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Составить до конца недели план обучения: что читаешь, какие модули проходишь.",
+   "sourceQuote": "Составь до конца недели план обучения: что читаешь, какие модули проходишь.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Марина посмотрит план обучения и согласует бюджет на курсы.",
+   "sourceQuote": "Я посмотрю и согласуем бюджет на курсы.",
+   "quoteGrounded": true,
+   "assigneeSource": "VERIFY",
+   "deadlineSource": "D3",
+   "dependsOn": "Составь до конца недели план обучения"
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o3",
+   "action": "Передать Павлу контакты Надежды из отдела качества.",
+   "sourceQuote": "Я передам тебе её контакты",
+   "quoteGrounded": true,
+   "assigneeSource": "VERIFY",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-004",
+   "sourceObId": "o4",
+   "action": "Подтвердить расписание обучения по регламентам.",
+   "sourceQuote": "она подтвердит расписание",
+   "quoteGrounded": true,
+   "assigneeSource": "VERIFY",
+   "deadlineSource": "D3",
+   "dependsOn": "Я передам тебе её контакты"
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 492,
+   "completionTokens": 371,
+   "costRub": 0.014985370000000001,
+   "costEstimated": false,
+   "latencyMs": 350
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 570,
+   "completionTokens": 1489,
+   "costRub": 0.052684850000000005,
+   "costEstimated": false,
+   "latencyMs": 604
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 842,
+   "completionTokens": 1105,
+   "costRub": 0.04132277,
+   "costEstimated": false,
+   "latencyMs": 1795
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 721,
+   "completionTokens": 393,
+   "costRub": 0.016935060000000002,
+   "costEstimated": false,
+   "latencyMs": 385
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 553,
+   "completionTokens": 388,
+   "costRub": 0.01587623,
+   "costEstimated": false,
+   "latencyMs": 349
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 846,
+   "completionTokens": 3122,
+   "costRub": 0.10861096,
+   "costEstimated": false,
+   "latencyMs": 1303
+  }
+ ],
+ "verifyAttempts": [
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": false,
+   "error": "invalid JSON",
+   "promptTokens": 714,
+   "completionTokens": 600,
+   "costRub": 0.02380134,
+   "costEstimated": false,
+   "latencyMs": 328
+  },
+  {
+   "op": "verify",
+   "attempt": 2,
+   "ok": false,
+   "error": "invalid JSON",
+   "promptTokens": 714,
+   "completionTokens": 600,
+   "costRub": 0.02380134,
+   "costEstimated": false,
+   "latencyMs": 376
+  },
+  {
+   "op": "verify",
+   "attempt": 3,
+   "ok": true,
+   "promptTokens": 714,
+   "completionTokens": 470,
+   "costRub": 0.01946584,
+   "costEstimated": false,
+   "latencyMs": 371
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 714,
+   "completionTokens": 530,
+   "costRub": 0.02146684,
+   "costEstimated": false,
+   "latencyMs": 334
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 367
+  },
+  {
+   "op": "verify",
+   "attempt": 2,
+   "ok": true,
+   "promptTokens": 711,
+   "completionTokens": 378,
+   "costRub": 0.01638171,
+   "costEstimated": false,
+   "latencyMs": 379
+  }
+ ],
+ "costRub": 0.35533231000000004,
+ "costEstimatedRub": 0,
+ "wallMs": 35360,
+ "perOpLatencyMs": {
+  "meta": 350,
+  "summary": 604,
+  "tasks": 1795,
+  "events": 385,
+  "decisions": 349,
+  "attribution": 1303
+ }
+}

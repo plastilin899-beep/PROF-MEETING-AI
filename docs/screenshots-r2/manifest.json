@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-18",
+  "base": "http://127.0.0.1:3100",
+  "results": [
+    {
+      "name": "overflow:01/Desktop-1440",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "overflow:02/Desktop-1440",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "overflow:03/Desktop-1440",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "overflow:04/Desktop-1440",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "overflow:05/Desktop-1440",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "overflow:06/Desktop-1440",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "overflow:07/Desktop-1440",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "overflow:01/Mobile-390",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "overflow:02/Mobile-390",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "overflow:03/Mobile-390",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "overflow:04/Mobile-390",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "overflow:05/Mobile-390",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "overflow:06/Mobile-390",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "overflow:07/Mobile-390",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "docx:upload",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "doc:rejected",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "pdf:rejected",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "size:rejected",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "dragdrop:docx",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "name": "clear:resets-all",
+      "status": "PASS",
+      "note": ""
+    }
+  ]
+}

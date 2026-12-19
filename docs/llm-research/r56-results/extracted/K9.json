@@ -1,0 +1,43 @@
+{
+  "n": "K9",
+  "title": "Отсылки сроков (~750 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Подготовить макет письма к рассылке к конференции",
+      "sourceQuote": "Максим, макет письма готовь до вторника.",
+      "assigneeMention": "Максим",
+      "deadlineMention": "до вторника",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Собрать тестовые варианты рассылки по трём сегментам базы",
+      "sourceQuote": "И тестовые варианты по трём сегментам базы собери в тот же срок.",
+      "assigneeMention": "Максим",
+      "deadlineMention": "в тот же срок",
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Сделать переводы письма на английский отдельным этапом",
+      "sourceQuote": "переводы не успеем к верстке — сделаем уже после конференции.",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": "после конференции"
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 886,
+    "completionTokens": 1000,
+    "latencyMs": 6419
+  },
+  "costRub": 0.038054660000000004,
+  "totalMs": 6420,
+  "transcriptChars": 414
+}

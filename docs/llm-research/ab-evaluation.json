@@ -1,0 +1,2519 @@
+{
+  "R53": {
+    "full": {
+      "variant": "R53",
+      "meetings": 38,
+      "schemaFailures": 0,
+      "attemptsOverOne": 0,
+      "costRub": 1.8967921499999998,
+      "promptTokens": 87830,
+      "completionTokens": 42891,
+      "latencyMs": {
+        "median": 5524,
+        "p95": 13558,
+        "max": 18094,
+        "mean": 6441
+      },
+      "lostTasks": 1,
+      "lostConditions": 1,
+      "lostDeps": 0,
+      "assigneeErrors": 0,
+      "deadlineErrors": 3,
+      "hallucinated": 0,
+      "splitParts": 1,
+      "duplicates": 1,
+      "overSplitLimitMeetings": [
+        "K4",
+        "L5"
+      ],
+      "truncation": 0,
+      "descReqOverlaps": 32,
+      "summaryProblems": 0,
+      "keyNumbersPresent": 19,
+      "keyNumbersTotal": 20
+    },
+    "test": {
+      "variant": "R53",
+      "meetings": 15,
+      "schemaFailures": 0,
+      "attemptsOverOne": 0,
+      "costRub": 0.76839255,
+      "promptTokens": 35330,
+      "completionTokens": 17415,
+      "latencyMs": {
+        "median": 5723,
+        "p95": 18094,
+        "max": 18094,
+        "mean": 6652
+      },
+      "lostTasks": 0,
+      "lostConditions": 0,
+      "lostDeps": 0,
+      "assigneeErrors": 0,
+      "deadlineErrors": 2,
+      "hallucinated": 0,
+      "splitParts": 0,
+      "duplicates": 0,
+      "overSplitLimitMeetings": [],
+      "truncation": 0,
+      "descReqOverlaps": 6,
+      "summaryProblems": 0,
+      "keyNumbersPresent": 5,
+      "keyNumbersTotal": 5
+    },
+    "holdout": {
+      "variant": "R53",
+      "meetings": 3,
+      "schemaFailures": 0,
+      "attemptsOverOne": 0,
+      "costRub": 0.08975027,
+      "promptTokens": 6872,
+      "completionTokens": 1597,
+      "latencyMs": {
+        "median": 4080,
+        "p95": 4104,
+        "max": 4104,
+        "mean": 3621
+      },
+      "lostTasks": 0,
+      "lostConditions": 0,
+      "lostDeps": 0,
+      "assigneeErrors": 0,
+      "deadlineErrors": 0,
+      "hallucinated": 0,
+      "splitParts": 0,
+      "duplicates": 0,
+      "overSplitLimitMeetings": [],
+      "truncation": 0,
+      "descReqOverlaps": 5,
+      "summaryProblems": 0,
+      "keyNumbersPresent": 3,
+      "keyNumbersTotal": 3
+    },
+    "holdoutNew": {
+      "variant": "R53",
+      "meetings": 10,
+      "schemaFailures": 0,
+      "attemptsOverOne": 0,
+      "costRub": 0.5562953100000001,
+      "promptTokens": 23141,
+      "completionTokens": 12996,
+      "latencyMs": {
+        "median": 6693,
+        "p95": 13071,
+        "max": 13071,
+        "mean": 7332
+      },
+      "lostTasks": 1,
+      "lostConditions": 1,
+      "lostDeps": 0,
+      "assigneeErrors": 0,
+      "deadlineErrors": 1,
+      "hallucinated": 0,
+      "splitParts": 1,
+      "duplicates": 0,
+      "overSplitLimitMeetings": [
+        "K4"
+      ],
+      "truncation": 0,
+      "descReqOverlaps": 18,
+      "summaryProblems": 0,
+      "keyNumbersPresent": 9,
+      "keyNumbersTotal": 9
+    },
+    "holdoutL": {
+      "variant": "R53",
+      "meetings": 10,
+      "schemaFailures": 0,
+      "attemptsOverOne": 0,
+      "costRub": 0.48235402,
+      "promptTokens": 22487,
+      "completionTokens": 10883,
+      "latencyMs": {
+        "median": 4222,
+        "p95": 13558,
+        "max": 13558,
+        "mean": 6079
+      },
+      "lostTasks": 0,
+      "lostConditions": 0,
+      "lostDeps": 0,
+      "assigneeErrors": 0,
+      "deadlineErrors": 0,
+      "hallucinated": 0,
+      "splitParts": 0,
+      "duplicates": 1,
+      "overSplitLimitMeetings": [
+        "L5"
+      ],
+      "truncation": 0,
+      "descReqOverlaps": 3,
+      "summaryProblems": 0,
+      "keyNumbersPresent": 2,
+      "keyNumbersTotal": 3
+    },
+    "verdicts": [
+      {
+        "n": "1",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "m1-db",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "дмитрий",
+              "actual": "Дмитрий",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "с понедельника",
+              "actual": "с понедельника",
+              "ok": true
+            }
+          },
+          {
+            "id": "m1-report",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "дмитрий",
+              "actual": "Дмитрий",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до пятницы",
+              "actual": "до пятницы",
+              "ok": true
+            }
+          },
+          {
+            "id": "m1-payment",
+            "status": "matched",
+            "matchedTaskIndex": 2,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "ольга",
+              "actual": "Ольга",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "к 20 декабря",
+              "actual": "к 20 декабря",
+              "ok": true
+            }
+          },
+          {
+            "id": "m1-invoice",
+            "status": "matched",
+            "matchedTaskIndex": 3,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "сергей",
+              "actual": "Сергей",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "завтра",
+              "actual": "завтра",
+              "ok": true
+            }
+          },
+          {
+            "id": "m1-access",
+            "status": "matched",
+            "matchedTaskIndex": 4,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "сергей",
+              "actual": "Сергей",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": "завтра",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [
+          "№2 «Подготовить отчёт по метрикам»: условие повторяет description — «отчёт по метрикам за квартал»",
+          "№2 «Подготовить отчёт по метрикам»: условие повторяет description — «для совета директоров»"
+        ],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 5
+      },
+      {
+        "n": "2",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "m2-think",
+            "status": "optional-missed",
+            "duplicates": [],
+            "missedReqs": []
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 0
+      },
+      {
+        "n": "3",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "m3-plan",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "павел",
+              "actual": "Павел",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до конца недели",
+              "actual": "до конца недели",
+              "ok": true
+            }
+          },
+          {
+            "id": "m3-budget",
+            "status": "matched",
+            "matchedTaskIndex": 3,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "марина",
+              "actual": "Марина",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            }
+          },
+          {
+            "id": "m3-contacts",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "марина",
+              "actual": "Марина",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            }
+          },
+          {
+            "id": "m3-schedule",
+            "status": "matched",
+            "matchedTaskIndex": 2,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "надежда",
+              "actual": "Надежда",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [
+          "№2 «Передать контакты ментора»: условие повторяет description — «контакты Надежды из отдела качества»",
+          "№4 «Посмотреть план и согласовать бюджет»: условие повторяет description — «согласовать бюджет на курсы»"
+        ],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 4
+      },
+      {
+        "n": "4",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "m4-samples",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "ирина",
+              "actual": "Ирина",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до среды",
+              "actual": "до среды",
+              "ok": true
+            }
+          },
+          {
+            "id": "m4-mockup",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "марк",
+              "actual": "Марк",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": "в четверг",
+              "ok": true
+            }
+          },
+          {
+            "id": "m4-estimate",
+            "status": "matched",
+            "matchedTaskIndex": 2,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "наталья",
+              "actual": "Наталья",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": "как только будут получены образцы",
+              "ok": true
+            }
+          },
+          {
+            "id": "m4-stand",
+            "status": "matched",
+            "matchedTaskIndex": 3,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "наталья",
+              "actual": "Наталья",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": "заранее",
+              "ok": false,
+              "issue": "выдуманный срок"
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [
+          "m4-stand: ожидалось «null», получено «заранее» (выдуманный срок)"
+        ],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 4
+      },
+      {
+        "n": "5",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "m5-testing",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "света",
+              "actual": "Света",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "послезавтра",
+              "actual": "послезавтра",
+              "ok": true
+            }
+          },
+          {
+            "id": "m5-docs",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "виктор",
+              "actual": "Виктор",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "к четвергу",
+              "actual": "к четвергу",
+              "ok": true
+            }
+          },
+          {
+            "id": "m5-catalog",
+            "status": "matched",
+            "matchedTaskIndex": 2,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "юлия",
+              "actual": "Юлия",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "после 24-го / после релиза",
+              "actual": "после 24-го, когда придёт подтверждение",
+              "ok": true
+            }
+          },
+          {
+            "id": "m5-call",
+            "status": "matched",
+            "matchedTaskIndex": 3,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "тимур",
+              "actual": "Тимур",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "завтра в 16:00",
+              "actual": null,
+              "ok": false,
+              "issue": "срок потерян"
+            }
+          },
+          {
+            "id": "m5-schedule",
+            "status": "matched",
+            "matchedTaskIndex": 4,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "ким",
+              "actual": "Ким",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "в пятницу",
+              "actual": "в пятницу",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [
+          "m5-call: ожидалось «завтра в 16:00», получено «null» (срок потерян)"
+        ],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [
+          {
+            "value": "24",
+            "present": true
+          }
+        ],
+        "taskCount": 5
+      },
+      {
+        "n": "6",
+        "ok": true,
+        "taskVerdicts": [],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 0
+      },
+      {
+        "n": "7",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "m7-checklist",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            }
+          },
+          {
+            "id": "m7-board",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            }
+          },
+          {
+            "id": "m7-tracker",
+            "status": "matched",
+            "matchedTaskIndex": 2,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "михаил",
+              "actual": "Михаил",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до конца спринта",
+              "actual": "до конца спринта",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 3
+      },
+      {
+        "n": "8",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "m8-contract",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "артем",
+              "actual": "Артём",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "сегодня",
+              "actual": "сегодня",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 1
+      },
+      {
+        "n": "9",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "m9-spend",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "лена",
+              "actual": "Лена",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            }
+          },
+          {
+            "id": "m9-drawings",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "кирилл",
+              "actual": "Кирилл",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": "после праздников",
+              "ok": true
+            }
+          },
+          {
+            "id": "m9-promo",
+            "status": "matched",
+            "matchedTaskIndex": 2,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до конца месяца",
+              "actual": "до конца месяца",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 3
+      },
+      {
+        "n": "10",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "m10-passport",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "глеб",
+              "actual": "Глеб",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "завтра",
+              "actual": "завтра",
+              "ok": true
+            }
+          },
+          {
+            "id": "m10-docs",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "глеб",
+              "actual": "Глеб",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до понедельника",
+              "actual": "до понедельника",
+              "ok": true
+            }
+          },
+          {
+            "id": "m10-consent",
+            "status": "matched",
+            "matchedTaskIndex": 3,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "глеб",
+              "actual": "Глеб",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до понедельника",
+              "actual": "до понедельника",
+              "ok": true
+            }
+          },
+          {
+            "id": "m10-accounts",
+            "status": "matched",
+            "matchedTaskIndex": 2,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "светлана",
+              "actual": "Светлана",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "сегодня до вечера",
+              "actual": "сегодня до вечера",
+              "ok": true
+            }
+          },
+          {
+            "id": "m10-mentor",
+            "status": "optional-missed",
+            "duplicates": [],
+            "missedReqs": []
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 4
+      },
+      {
+        "n": "11",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "m11-calc",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "марина",
+              "actual": "Марина",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до конца недели",
+              "actual": "до конца недели",
+              "ok": true
+            }
+          },
+          {
+            "id": "m11-regulation",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "петр",
+              "actual": "Пётр",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            }
+          },
+          {
+            "id": "m11-reminder",
+            "status": "optional-missed",
+            "duplicates": [],
+            "missedReqs": []
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 2
+      },
+      {
+        "n": "12",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "m12-calc",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "лариса",
+              "actual": "Лариса",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "к среде",
+              "actual": "к среде",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [
+          {
+            "value": "260",
+            "present": true
+          }
+        ],
+        "taskCount": 1
+      },
+      {
+        "n": "13",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "m13-media",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "настя",
+              "actual": "Настя",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "черновик до пятницы",
+              "actual": "до пятницы",
+              "ok": true
+            }
+          },
+          {
+            "id": "m13-approve",
+            "status": "optional-missed",
+            "duplicates": [],
+            "missedReqs": []
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [
+          {
+            "value": "1,2",
+            "present": true
+          }
+        ],
+        "taskCount": 1
+      },
+      {
+        "n": "14",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "m14-form",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "тимур",
+              "actual": "Тимур",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "к следующей среде",
+              "actual": "к следующей среде",
+              "ok": true
+            }
+          },
+          {
+            "id": "m14-metrics",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "даша",
+              "actual": "Даша",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "через неделю после релиза",
+              "actual": "через неделю после релиза",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [
+          {
+            "value": "6,2",
+            "present": true
+          },
+          {
+            "value": "4,8",
+            "present": true
+          }
+        ],
+        "taskCount": 2
+      },
+      {
+        "n": "15",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "m15-contractor",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "витя",
+              "actual": "Витя",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "к концу месяца",
+              "actual": "к концу месяца",
+              "ok": true
+            }
+          },
+          {
+            "id": "m15-inventory",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "оля",
+              "actual": "Оля",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до 15 января",
+              "actual": "до 15 января",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [
+          "№1 «Подобрать подрядчика по переезду»: условие повторяет description — «три коммерческих предложения»",
+          "№1 «Подобрать подрядчика по переезду»: условие повторяет description — «по итогам показать шорт-лист»"
+        ],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 2
+      },
+      {
+        "n": "H1",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "h1-audit",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "кирилл",
+              "actual": "Кирилл",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до 10 февраля",
+              "actual": "до 10 февраля",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [
+          "№1 «Проверить договоры аренды на просроченные допсоглашения»: условие повторяет description — «проверить 20 действующих договоров аренды»",
+          "№1 «Проверить договоры аренды на просроченные допсоглашения»: условие повторяет description — «по каждой найденной проблеме зафиксировать пункт»"
+        ],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [
+          {
+            "value": "20",
+            "present": true
+          },
+          {
+            "value": "10 феврал",
+            "present": true
+          }
+        ],
+        "taskCount": 1
+      },
+      {
+        "n": "H2",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "h2-stand",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "алиса",
+              "actual": "Алиса",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "во вторник к утру",
+              "actual": "во вторник к утру",
+              "ok": true
+            }
+          },
+          {
+            "id": "h2-script",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "марат",
+              "actual": "Марат",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "к понедельнику",
+              "actual": "к понедельнику",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [
+          "№1 «Обновить демо-стенд»: условие повторяет description — «переключатель валют»"
+        ],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [
+          {
+            "value": "вторник",
+            "present": true
+          }
+        ],
+        "taskCount": 2
+      },
+      {
+        "n": "H3",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "h3-api",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "женя",
+              "actual": "Женя",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до конца месяца",
+              "actual": "до конца месяца",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [
+          "№1 «Обновить справочник эндпоинтов API»: условие повторяет description — «обновить справочник эндпоинтов»",
+          "№1 «Обновить справочник эндпоинтов API»: условие повторяет description — «перепроверить примеры запросов»"
+        ],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 1
+      },
+      {
+        "n": "K1",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "k1-article",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "сергей",
+              "actual": "Сергей",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            }
+          },
+          {
+            "id": "k1-cards",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "мария",
+              "actual": "Мария",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "к пятнице",
+              "actual": "к пятнице",
+              "ok": true
+            }
+          },
+          {
+            "id": "k1-report",
+            "status": "matched",
+            "matchedTaskIndex": 2,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "сергей",
+              "actual": "Сергей",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 3
+      },
+      {
+        "n": "K2",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "k2-stand",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "кирилл",
+              "actual": "Кирилл",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            }
+          },
+          {
+            "id": "k2-checklist",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "кирилл",
+              "actual": "Кирилл",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [
+          "№1 «Подготовить демо-стенд»: условие повторяет description — «обновить версию до последней»",
+          "№1 «Подготовить демо-стенд»: условие повторяет description — «загрузить тестовые данные по трём проектам»"
+        ],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 2
+      },
+      {
+        "n": "K3",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "k3-reasons",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "гоша",
+              "actual": "Гоша",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до четверга",
+              "actual": "до четверга",
+              "ok": true
+            }
+          },
+          {
+            "id": "k3-join",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "даша",
+              "actual": "Даша",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [
+          "№1 «Разобрать последние отказы и разложить по причинам»: условие повторяет description — «разобрать тридцать последних отказов»"
+        ],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [
+          {
+            "value": "8,4",
+            "present": true
+          },
+          {
+            "value": "5,1",
+            "present": true
+          }
+        ],
+        "taskCount": 2
+      },
+      {
+        "n": "K4",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "k4-integration",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [
+              "отчёт/отчет & расхожден"
+            ],
+            "assignee": {
+              "expected": "вера",
+              "actual": "Вера",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до 20-го",
+              "actual": "до 20-го",
+              "ok": true
+            }
+          },
+          {
+            "id": "k4-check",
+            "status": "matched",
+            "matchedTaskIndex": 2,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "света",
+              "actual": "Света",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [
+          "k4-integration: не найдено условие «отчёт/отчет & расхожден»"
+        ],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [
+          "№2 «Включить в финальный отчёт список расхождений» — часть единого поручения (k4-integration)"
+        ],
+        "duplicates": [],
+        "overSplitLimit": true,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [
+          "№2 «Включить в финальный отчёт список расхождений»: условие повторяет description — «включить в финальный отчёт список расхождений с нашей учётно»"
+        ],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [
+          {
+            "value": "20",
+            "present": true
+          }
+        ],
+        "taskCount": 3
+      },
+      {
+        "n": "K5",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "k5-contract",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "артем сергеевич",
+              "actual": "Артём Сергеевич",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "завтра",
+              "actual": "завтра утром",
+              "ok": true
+            }
+          },
+          {
+            "id": "k5-furniture",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "марина олеговна",
+              "actual": "Марина Олеговна",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до конца недели",
+              "actual": "до конца недели",
+              "ok": true
+            }
+          },
+          {
+            "id": "k5-access",
+            "status": "matched",
+            "matchedTaskIndex": 2,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "ит-отдел",
+              "actual": "ИТ-отдел",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": "после подписания договора",
+              "ok": true
+            }
+          },
+          {
+            "id": "k5-handover",
+            "status": "matched",
+            "matchedTaskIndex": 3,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "артем сергеевич",
+              "actual": "Артём Сергеевич",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": "после подписи",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [
+          "№3 «Предоставить доступы новому управляющему филиалом»: условие повторяет description — «после подписания договора аренды»",
+          "№4 «Передать копию договора в ИТ-отдел»: условие повторяет description — «после подписания договора»"
+        ],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [
+          {
+            "value": "340",
+            "present": true
+          }
+        ],
+        "taskCount": 4
+      },
+      {
+        "n": "K6",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "k6-finance",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "анна",
+              "actual": "Анна",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": "до 25-го",
+              "ok": false,
+              "issue": "выдуманный срок"
+            }
+          },
+          {
+            "id": "k6-cac",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "кирилл",
+              "actual": "Кирилл",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до пятницы",
+              "actual": "до пятницы",
+              "ok": true
+            }
+          },
+          {
+            "id": "k6-report",
+            "status": "missed",
+            "duplicates": [],
+            "missedReqs": []
+          }
+        ],
+        "lostTasks": 1,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [
+          "k6-finance: ожидалось «null», получено «до 25-го» (выдуманный срок)"
+        ],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [
+          "№1 «Подготовить квартальный отчёт для инвесторов»: условие повторяет description — «выручка за квартал 12,4 млн»",
+          "№1 «Подготовить квартальный отчёт для инвесторов»: условие повторяет description — «расходы 9,1 млн»",
+          "№1 «Подготовить квартальный отчёт для инвесторов»: условие повторяет description — «прибыль 3,3 млн»",
+          "№1 «Подготовить квартальный отчёт для инвесторов»: условие повторяет description — «перед отправкой показать черновик Павлу»"
+        ],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [
+          {
+            "value": "12,4",
+            "present": true
+          },
+          {
+            "value": "9,1",
+            "present": true
+          },
+          {
+            "value": "3,3",
+            "present": true
+          }
+        ],
+        "taskCount": 2
+      },
+      {
+        "n": "K7",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "k7-banners",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "коля",
+              "actual": "Коля",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "в среду",
+              "actual": "в среду",
+              "ok": true
+            }
+          },
+          {
+            "id": "k7-copy",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "оля",
+              "actual": "Оля",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "завтра",
+              "actual": "завтра к обеду",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [
+          "№1 «Забрать и доставить баннеры»: условие повторяет description — «все шесть макетов баннеров»",
+          "№1 «Забрать и доставить баннеры»: условие повторяет description — «сразу завезти в новый офис»",
+          "№2 «Подготовить тексты для лендинга»: условие повторяет description — «первый вариант текстов для лендинга»"
+        ],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 2
+      },
+      {
+        "n": "K8",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "k8-offer",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "петр",
+              "actual": "Пётр",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до конца недели",
+              "actual": "до конца недели",
+              "ok": true
+            }
+          },
+          {
+            "id": "k8-price",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "петр",
+              "actual": "Пётр",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до конца месяца",
+              "actual": "к концу месяца",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [
+          "№1 «Подготовить коммерческое предложение»: условие повторяет description — «обязательный блок отзывов»",
+          "№2 «Обновить прайс-лист»: условие повторяет description — «прайс-лист на 2027 год»"
+        ],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 2
+      },
+      {
+        "n": "K9",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "k9-mockup",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "максим",
+              "actual": "Максим",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до вторника",
+              "actual": "до вторника",
+              "ok": true
+            }
+          },
+          {
+            "id": "k9-segments",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "максим",
+              "actual": "Максим",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до вторника",
+              "actual": "до вторника",
+              "ok": true
+            }
+          },
+          {
+            "id": "k9-translate",
+            "status": "matched",
+            "matchedTaskIndex": 2,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "максим",
+              "actual": "Максим",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "после конференции",
+              "actual": "после конференции",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [
+          "№2 «Собрать тестовые варианты»: условие повторяет description — «по трём сегментам базы»",
+          "№3 «Подготовить переводы письма на английский»: условие повторяет description — «отдельным этапом»",
+          "№3 «Подготовить переводы письма на английский»: условие повторяет description — «после конференции»"
+        ],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 3
+      },
+      {
+        "n": "K10",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "k10-description",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "игорь",
+              "actual": "Игорь",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до 12 января",
+              "actual": "до 12 января",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [
+          {
+            "value": "15 января",
+            "present": true
+          },
+          {
+            "value": "16 января",
+            "present": true
+          }
+        ],
+        "taskCount": 1
+      },
+      {
+        "n": "L1",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "l1-plan",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "марина",
+              "actual": "Марина",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до пятницы",
+              "actual": "до пятницы",
+              "ok": true
+            }
+          },
+          {
+            "id": "l1-launch",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "марина",
+              "actual": "Марина",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": "если совет в четверг утвердит бюджет — в понедельник",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [
+          "№1 «Подготовить медиаплан на квартал»: условие повторяет description — «медиаплан на квартал»"
+        ],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 2
+      },
+      {
+        "n": "L2",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "l2-review",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "ирина",
+              "actual": "Ирина",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до среды",
+              "actual": "до среды",
+              "ok": true
+            }
+          },
+          {
+            "id": "l2-activate",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "дмитрий",
+              "actual": "Дмитрий",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 2
+      },
+      {
+        "n": "L3",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "l3-export",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "света",
+              "actual": "Света",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "завтра",
+              "actual": "завтра",
+              "ok": true
+            }
+          },
+          {
+            "id": "l3-mobile",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "виктор",
+              "actual": "Виктор",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [
+          {
+            "value": "2,4",
+            "present": true
+          }
+        ],
+        "taskCount": 2
+      },
+      {
+        "n": "L4",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "l4-estimate",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "ольга",
+              "actual": "Ольга",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до конца недели",
+              "actual": "к пятнице",
+              "ok": true
+            }
+          },
+          {
+            "id": "l4-order",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "глеб",
+              "actual": "Глеб",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": "сразу после согласования сметы; если смету не согласуют до пятницы — на следующей неделе",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 2
+      },
+      {
+        "n": "L5",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "l5-auth",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [
+              3
+            ],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "петр",
+              "actual": "Пётр",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до вторника",
+              "actual": "до вторника",
+              "ok": true
+            }
+          },
+          {
+            "id": "l5-scenarios",
+            "status": "matched",
+            "matchedTaskIndex": 2,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "ксения",
+              "actual": "Ксения",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до четверга",
+              "actual": "до четверга",
+              "ok": true
+            }
+          },
+          {
+            "id": "l5-test",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "ксения",
+              "actual": "Ксения",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": "после того, как Пётр починит авторизацию",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [
+          "l5-auth: дублирующая задача №4 «Держать в курсе о срыве срока»"
+        ],
+        "overSplitLimit": true,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 4
+      },
+      {
+        "n": "L6",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "l6-references",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "аня",
+              "actual": "Аня",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до вторника",
+              "actual": "до вторника",
+              "ok": true
+            }
+          },
+          {
+            "id": "l6-brandbook",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "аня",
+              "actual": "Аня",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [
+          "№2 «Обновить брендбук»: условие повторяет description — «ответ клиента ждут до среды»"
+        ],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 2
+      },
+      {
+        "n": "L7",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "l7-cert",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "тимофей",
+              "actual": "Тимофей",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "после аудита",
+              "actual": "после аудита: если пройдёт без замечаний — сразу; если будут замечания — после их закрытия",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 1
+      },
+      {
+        "n": "L8",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "l8-docs",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "нина",
+              "actual": "Нина",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до 22-го",
+              "actual": "до 22-го",
+              "ok": true
+            }
+          },
+          {
+            "id": "l8-payout",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "нина",
+              "actual": "Нина",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": "после согласования сметы финотделом и Павлом (после возвращения Павла из отпуска 24-го)",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 2
+      },
+      {
+        "n": "L9",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "l9-integrity",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "русла",
+              "actual": "Руслан",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "к вечеру",
+              "actual": "как только данные придут — к вечеру",
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [
+          "№1 «Проверить целостность базы и подготовить отчёт по расхождениям»: условие повторяет description — «подготовить отчёт по расхождениям»"
+        ],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [
+          {
+            "value": "3 200",
+            "present": true
+          },
+          {
+            "value": "3200",
+            "present": false
+          }
+        ],
+        "taskCount": 1
+      },
+      {
+        "n": "L10",
+        "ok": true,
+        "taskVerdicts": [
+          {
+            "id": "l10-questions",
+            "status": "matched",
+            "matchedTaskIndex": 0,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "кира",
+              "actual": "Кира",
+              "ok": true
+            },
+            "deadline": {
+              "expected": "до 16-го",
+              "actual": "до 16-го",
+              "ok": true
+            }
+          },
+          {
+            "id": "l10-tz",
+            "status": "matched",
+            "matchedTaskIndex": 1,
+            "duplicates": [],
+            "missedReqs": [],
+            "assignee": {
+              "expected": "кира",
+              "actual": "Кира",
+              "ok": true
+            },
+            "deadline": {
+              "expected": null,
+              "actual": null,
+              "ok": true
+            }
+          }
+        ],
+        "lostTasks": 0,
+        "lostConditions": [],
+        "lostDeps": [],
+        "assigneeErrors": [],
+        "deadlineErrors": [],
+        "hallucinated": [],
+        "splitParts": [],
+        "duplicates": [],
+        "overSplitLimit": false,
+        "truncationByFinishReason": false,
+        "descReqOverlaps": [],
+        "summaryProblems": [],
+        "keyNumbersInSummary": [],
+        "taskCount": 2
+      }
+    ]
+  }
+}

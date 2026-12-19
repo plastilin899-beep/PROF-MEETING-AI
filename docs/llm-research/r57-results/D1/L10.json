@@ -1,0 +1,273 @@
+{
+ "n": "L10",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Подготовка демо модуля для заказчика: список вопросов, ТЗ на интеграцию и договор пилота",
+   "participants": [
+    "Кира",
+    "Никита"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Демо модуля для заказчика назначено на 18-е.",
+    "sourceQuote": "Демо модуля для заказчика — 18-го."
+   },
+   {
+    "text": "Кира пришлёт Никите список вопросов для демо до 16-го.",
+    "sourceQuote": "Список вопросов для демо пришлю тебе до 16-го, Никита."
+   },
+   {
+    "text": "При успешном демо подписывается договор на пилот, после чего Кира готовит ТЗ на интеграцию.",
+    "sourceQuote": "Если демо пройдёт успешно — подписываем договор на пилот, и ты готовишь ТЗ на интеграцию."
+   },
+   {
+    "text": "Кира начнёт работу над ТЗ только после успешного демо и заключения договора.",
+    "sourceQuote": "Ок, ТЗ начну после успешного демо и договора."
+   },
+   {
+    "text": "Вопрос о записи короткого видео для сайта не решён и отложен до обсуждения после демо.",
+    "sourceQuote": "А может, ещё короткое видео для сайта записать? Пока не решили, обсудим после демо."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Прислать Никите список вопросов для демо",
+    "sourceQuote": "Список вопросов для демо пришлю тебе до 16-го, Никита.",
+    "assigneeMention": "Кира",
+    "deadlineMention": "до 16-го",
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Подписать договор на пилот",
+    "sourceQuote": "Если демо пройдёт успешно — подписываем договор на пилот, и ты готовишь ТЗ на интеграцию.",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "condition": "Если демо пройдёт успешно"
+   },
+   {
+    "id": "o3",
+    "action": "Подготовить ТЗ на интеграцию",
+    "sourceQuote": "Если демо пройдёт успешно — подписываем договор на пилот, и ты готовишь ТЗ на интеграцию.",
+    "assigneeMention": "Кира",
+    "deadlineMention": null,
+    "condition": "Если демо пройдёт успешно"
+   },
+   {
+    "id": "o4",
+    "action": "Начать подготовку ТЗ на интеграцию",
+    "sourceQuote": "Ок, ТЗ начну после успешного демо и договора.",
+    "assigneeMention": "Кира",
+    "deadlineMention": null,
+    "condition": "после успешного демо и договора"
+   }
+  ],
+  "events": [
+   {
+    "id": "e1",
+    "description": "Демо модуля для заказчика — 18-го",
+    "sourceQuote": "Демо модуля для заказчика — 18-го.",
+    "logistics": []
+   }
+  ],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Демо модуля для заказчика назначено на 18-е число.",
+    "sourceQuote": "Кира: Демо модуля для заказчика — 18-го."
+   },
+   {
+    "id": "d2",
+    "text": "Кира присылает Никите список вопросов для демо до 16-го.",
+    "sourceQuote": "Кира: Список вопросов для демо пришлю тебе до 16-го, Никита."
+   },
+   {
+    "id": "d3",
+    "text": "При успешном демо подписывается договор на пилот, Кира готовит ТЗ на интеграцию.",
+    "sourceQuote": "Если демо пройдёт успешно — подписываем договор на пилот, и ты готовишь ТЗ на интеграцию."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Прислать список вопросов для демо Никите",
+    "sourceQuote": "Список вопросов для демо пришлю тебе до 16-го, Никита.",
+    "assignee": "Кира",
+    "deadline": "до 16-го",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "Подписать договор на пилот",
+    "sourceQuote": "Если демо пройдёт успешно — подписываем договор на пилот, и ты готовишь ТЗ на интеграцию.",
+    "assignee": null,
+    "deadline": null,
+    "condition": "Если демо пройдёт успешно",
+    "dependsOn": "демо пройдёт успешно"
+   },
+   {
+    "id": "a3",
+    "actionCore": "Начать подготовку ТЗ на интеграцию",
+    "sourceQuote": "Ок, ТЗ начну после успешного демо и договора.",
+    "assignee": "Кира",
+    "deadline": null,
+    "condition": "после успешного демо и договора",
+    "dependsOn": "успешного демо и договора"
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Демо модуля для заказчика назначено на 18-е.\n• Кира пришлёт Никите список вопросов для демо до 16-го.\n• При успешном демо подписывается договор на пилот, после чего Кира готовит ТЗ на интеграцию.\n• Кира начнёт работу над ТЗ только после успешного демо и заключения договора.\n• Вопрос о записи короткого видео для сайта не решён и отложен до обсуждения после демо.",
+  "tasks": [
+   {
+    "title": "Прислать Никите список вопросов для демо",
+    "description": "Список вопросов для демо пришлю тебе до 16-го, Никита.",
+    "requirements": [],
+    "assignee": "Кира",
+    "deadline": "до 16-го"
+   },
+   {
+    "title": "Подписать договор на пилот",
+    "description": "Если демо пройдёт успешно — подписываем договор на пилот, и ты готовишь ТЗ на интеграцию.",
+    "requirements": [
+     "Если демо пройдёт успешно"
+    ],
+    "assignee": null,
+    "deadline": null
+   },
+   {
+    "title": "Начать подготовку ТЗ на интеграцию",
+    "description": "Ок, ТЗ начну после успешного демо и договора.",
+    "requirements": [
+     "после успешного демо и договора"
+    ],
+    "assignee": "Кира",
+    "deadline": null
+   }
+  ]
+ },
+ "conflicts": [],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Прислать Никите список вопросов для демо",
+   "sourceQuote": "Список вопросов для демо пришлю тебе до 16-го, Никита.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Подписать договор на пилот",
+   "sourceQuote": "Если демо пройдёт успешно — подписываем договор на пилот, и ты готовишь ТЗ на интеграцию.",
+   "quoteGrounded": true,
+   "assigneeSource": "D3",
+   "deadlineSource": "D3",
+   "dependsOn": "демо пройдёт успешно"
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o4",
+   "action": "Начать подготовку ТЗ на интеграцию",
+   "sourceQuote": "Ок, ТЗ начну после успешного демо и договора.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": "успешного демо и договора"
+  }
+ ],
+ "deduped": [
+  {
+   "sourceObId": "o3",
+   "action": "Подготовить ТЗ на интеграцию"
+  }
+ ],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 450,
+   "completionTokens": 154,
+   "costRub": 0.0075254,
+   "costEstimated": false,
+   "latencyMs": 397
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 528,
+   "completionTokens": 742,
+   "costRub": 0.027549380000000002,
+   "costEstimated": false,
+   "latencyMs": 397
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 800,
+   "completionTokens": 3951,
+   "costRub": 0.13601385,
+   "costEstimated": false,
+   "latencyMs": 424
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 679,
+   "completionTokens": 248,
+   "costRub": 0.01187629,
+   "costEstimated": false,
+   "latencyMs": 400
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 511,
+   "completionTokens": 297,
+   "costRub": 0.01261836,
+   "costEstimated": false,
+   "latencyMs": 396
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 804,
+   "completionTokens": 2565,
+   "costRub": 0.08981199,
+   "costEstimated": false,
+   "latencyMs": 396
+  }
+ ],
+ "verifyAttempts": [],
+ "costRub": 0.28539527,
+ "costEstimatedRub": 0,
+ "wallMs": 22421,
+ "perOpLatencyMs": {
+  "meta": 397,
+  "summary": 397,
+  "tasks": 424,
+  "events": 400,
+  "decisions": 396,
+  "attribution": 396
+ }
+}

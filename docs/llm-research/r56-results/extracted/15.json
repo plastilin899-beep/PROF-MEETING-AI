@@ -1,0 +1,61 @@
+{
+  "n": "15",
+  "title": "Диалог без подписей (~1000 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Заняться подбором подрядчика по переезду: собрать три коммерческих предложения, сравнить и",
+      "sourceQuote": "Витя, займись подбором подрядчика по переезду: три коммерческих предложения, сравни по цене и страховке.",
+      "assigneeMention": "Витя",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Собрать три коммерческих предложения, сравнить их и показать шорт-лист.",
+      "sourceQuote": "Принял, три предложения соберу и сравню, к концу месяца покажу шорт-лист.",
+      "assigneeMention": "Витя",
+      "deadlineMention": "к концу месяца",
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Провести инвентаризацию техники перед переездом.",
+      "sourceQuote": "И второе: инвентаризация техники перед переездом. Оля, это твоё.",
+      "assigneeMention": "Оля",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Сделать инвентаризацию техники.",
+      "sourceQuote": "Сделаю инвентаризацию до 15 января, передам Витье список для подрядчика.",
+      "assigneeMention": "Оля",
+      "deadlineMention": "до 15 января",
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "Передать Витье список для подрядчика.",
+      "sourceQuote": "передам Витье список для подрядчика",
+      "assigneeMention": "Оля",
+      "deadlineMention": null,
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 918,
+    "completionTokens": 1557,
+    "latencyMs": 8976
+  },
+  "costRub": 0.05680053,
+  "totalMs": 8979,
+  "transcriptChars": 501
+}

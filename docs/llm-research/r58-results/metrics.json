@@ -1,0 +1,268 @@
+{
+ "common": [
+  "1",
+  "10",
+  "11",
+  "12",
+  "13",
+  "14",
+  "15",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "H1",
+  "H2",
+  "H3",
+  "K1",
+  "K10",
+  "K2",
+  "K3",
+  "K4",
+  "K5",
+  "K6",
+  "K7",
+  "K8",
+  "K9",
+  "L1",
+  "L10",
+  "L2",
+  "L3",
+  "L4",
+  "L5",
+  "L6",
+  "L7",
+  "L8",
+  "L9"
+ ],
+ "A": {
+  "meetings": 38,
+  "errors": 12,
+  "clean": 30,
+  "cat": {
+   "lostTasks": 2,
+   "lostConditions": 1,
+   "lostDeps": 1,
+   "assigneeErrors": 0,
+   "deadlineErrors": 2,
+   "hallucinated": 3,
+   "duplicates": 2,
+   "splitParts": 1,
+   "truncationByFinishReason": 0
+  }
+ },
+ "hybrid": {
+  "meetings": 38,
+  "errors": 18,
+  "clean": 26,
+  "cat": {
+   "lostTasks": 2,
+   "lostConditions": 1,
+   "lostDeps": 1,
+   "assigneeErrors": 2,
+   "deadlineErrors": 3,
+   "hallucinated": 6,
+   "duplicates": 2,
+   "splitParts": 1,
+   "truncationByFinishReason": 0
+  }
+ },
+ "regressions": [
+  {
+   "n": "10",
+   "cats": [
+    "hallucinated:0→1"
+   ]
+  },
+  {
+   "n": "2",
+   "cats": [
+    "assigneeErrors:0→1",
+    "deadlineErrors:0→1",
+    "hallucinated:0→1"
+   ]
+  },
+  {
+   "n": "4",
+   "cats": [
+    "assigneeErrors:0→1",
+    "deadlineErrors:0→1"
+   ]
+  },
+  {
+   "n": "K1",
+   "cats": [
+    "hallucinated:0→1"
+   ]
+  },
+  {
+   "n": "L7",
+   "cats": [
+    "deadlineErrors:0→1"
+   ]
+  }
+ ],
+ "fixedMeetings": [
+  {
+   "n": "5",
+   "from": 1,
+   "to": 0
+  },
+  {
+   "n": "K4",
+   "from": 3,
+   "to": 2
+  }
+ ],
+ "remaining": [
+  {
+   "n": "10",
+   "cats": [
+    "hallucinated=1"
+   ]
+  },
+  {
+   "n": "2",
+   "cats": [
+    "assigneeErrors=1",
+    "deadlineErrors=1",
+    "hallucinated=1"
+   ]
+  },
+  {
+   "n": "4",
+   "cats": [
+    "assigneeErrors=1",
+    "deadlineErrors=1"
+   ]
+  },
+  {
+   "n": "K1",
+   "cats": [
+    "hallucinated=1"
+   ]
+  },
+  {
+   "n": "K4",
+   "cats": [
+    "lostConditions=1",
+    "splitParts=1"
+   ]
+  },
+  {
+   "n": "K6",
+   "cats": [
+    "lostTasks=1",
+    "hallucinated=1"
+   ]
+  },
+  {
+   "n": "K7",
+   "cats": [
+    "lostTasks=1",
+    "hallucinated=1"
+   ]
+  },
+  {
+   "n": "L10",
+   "cats": [
+    "hallucinated=1"
+   ]
+  },
+  {
+   "n": "L3",
+   "cats": [
+    "lostDeps=1"
+   ]
+  },
+  {
+   "n": "L7",
+   "cats": [
+    "deadlineErrors=1"
+   ]
+  },
+  {
+   "n": "L8",
+   "cats": [
+    "duplicates=1"
+   ]
+  },
+  {
+   "n": "L9",
+   "cats": [
+    "duplicates=1"
+   ]
+  }
+ ],
+ "known": {
+  "D-A1_встреча5_срок_восстановлен": true,
+  "D-A2_K4_условие_в_требованиях": true,
+  "D-A3_K4_дробление_слито_без_потерь": false,
+  "falseFixed_регрессии_на_чистых": 5
+ },
+ "quotes": {
+  "appliedTraces": 11,
+  "quoteValid": 11,
+  "valueGrounded": 11,
+  "traceValid": 11,
+  "quoteRate": "11/11 (100%)",
+  "traceRate": "11/11 (100%)",
+  "invalid": []
+ },
+ "removals": [],
+ "stability": {
+  "flagPairs": 45,
+  "stableFlags": 23,
+  "rate": "23/45 (51%)",
+  "unstable": [
+   "10:F-001:task-add:||светлана|",
+   "10:F-001:task-add:|||",
+   "2:F-001:task-add:|запишите себе как вариант на потом||",
+   "2:F-002:task-add:через месяц|||",
+   "2:F-001:task-add:reject",
+   "2:F-002:task-add:|подумайте каждый на досуге как бы вы искали ",
+   "4:F-001:deadline-to-requirement:|как только получу образцы пос",
+   "4:F-002:task-add:заранее|||",
+   "4:F-001:deadline-to-requirement:|как только получу образцы||",
+   "4:F-002:task-add:|стойку для примерок мы подготовим заранее|на",
+   "K1:F-001:task-add:завтра||лена|",
+   "K1:F-001:task-add:завтра|ссылку участникам пришлю завтра|лена|",
+   "K2:F-001:deadline-set:reject",
+   "K2:F-003:task-add:reject",
+   "K2:F-001:deadline-set:во вторник|||",
+   "K2:F-003:task-add:на вторник||ольга|",
+   "K4:F-001:deadline-to-requirement:|подключусь только к проверке ",
+   "K4:F-001:deadline-to-requirement:|когда интеграция заработает||",
+   "L7:F-001:deadline-to-requirement:|после аудита если пройдет без",
+   "L7:F-001:deadline-to-requirement:|сертификат iso получаю после ",
+   "L8:F-002:deadline-to-requirement:|выплаты проведешь после согла",
+   "L8:F-002:deadline-to-requirement:|после того как смету согласую"
+  ]
+ },
+ "validator": {
+  "regressions": 0,
+  "detail": []
+ },
+ "ledger": {
+  "totalCost": 2.8411701,
+  "attempts": 94,
+  "retries": 9,
+  "budgetOk": true,
+  "wallMs": 4451087
+ },
+ "criteria": {
+  "regressionsA": false,
+  "knownDefectsFixed": false,
+  "quoteValidity100": true,
+  "traceability100": true,
+  "falseRemoval0": true,
+  "stability90": false,
+  "validatorRegressions0": true,
+  "budgetOk": true
+ },
+ "verdict": "FAIL"
+}

@@ -1,0 +1,19 @@
+{
+ "n": "5",
+ "validatorIssues": [
+  {
+   "code": "LOST_DEADLINE",
+   "taskIndex": 3,
+   "message": "Срок «завтра в 16:00» из текста не попал ни в один deadline; однозначно восстановим для задачи 4.",
+   "fixApplied": true
+  }
+ ],
+ "flags": [],
+ "fixApplied": [
+  {
+   "taskIndex": 3,
+   "deadline": "завтра в 16:00"
+  }
+ ],
+ "flagCounts": {}
+}

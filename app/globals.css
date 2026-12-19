@@ -100,7 +100,7 @@ textarea {
 .masthead {
   position: relative;
   z-index: 2;
-  border-bottom: 1px solid rgba(142, 166, 201, 0.13);
+  border-bottom: 1px solid rgba(2, 151, 222, 0.22);
 }
 
 .masthead__inner {
@@ -249,9 +249,21 @@ textarea {
   color: var(--text);
 }
 
+.composer__label::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  margin-right: 10px;
+  vertical-align: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--electric), var(--ice));
+  box-shadow: 0 0 10px rgba(2, 151, 222, 0.5);
+}
+
 .composer__hint {
   font-size: 12.5px;
-  color: var(--muted);
+  color: #6fb6e6;
 }
 
 .composer__textarea {
@@ -261,7 +273,7 @@ textarea {
   margin-top: 14px;
   padding: 18px 20px;
   resize: vertical;
-  border: 1px solid rgba(124, 156, 210, 0.3);
+  border: 1px solid rgba(2, 151, 222, 0.26);
   border-radius: 14px;
   background: linear-gradient(180deg, rgba(6, 18, 42, 0.92), rgba(8, 22, 48, 0.92));
   color: var(--text);
@@ -302,6 +314,44 @@ textarea {
   cursor: default;
 }
 
+/* Drop-зона: перетаскивание файла в поле ввода */
+
+.composer__dropzone {
+  position: relative;
+}
+
+.composer__dropzone.is-drag .composer__textarea {
+  border-color: var(--electric-bright);
+  box-shadow:
+    0 0 0 4px rgba(2, 151, 222, 0.22),
+    inset 0 2px 12px rgba(0, 0, 0, 0.32);
+}
+
+.drop-overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px dashed rgba(2, 151, 222, 0.6);
+  border-radius: 14px;
+  background: rgba(7, 20, 44, 0.88);
+  color: var(--ice);
+  font-size: 15.5px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.drop-overlay .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.composer__dropzone.is-drag .drop-overlay {
+  display: flex;
+}
+
 .field-hint {
   margin: 11px 2px 0;
   font-size: 13.5px;
@@ -330,6 +380,17 @@ textarea {
   color: var(--coral-soft);
 }
 
+/* Статус без ошибки (файл загружен): электрический голубой вместо тревожного коралла */
+.field-alert--notice {
+  border-color: rgba(2, 151, 222, 0.38);
+  background: rgba(2, 151, 222, 0.09);
+  color: #bfe3ff;
+}
+
+.field-alert--notice .icon {
+  color: var(--ice);
+}
+
 .composer__footer {
   display: flex;
   align-items: center;
@@ -351,7 +412,7 @@ textarea {
   font-size: 12.5px;
   font-weight: 400;
   letter-spacing: 0.015em;
-  color: #a9bedd;
+  color: #93c1ea;
   white-space: nowrap;
 }
 
@@ -364,7 +425,26 @@ textarea {
   font-size: 13px;
 }
 
+.link-action:disabled {
+  color: var(--muted);
+  text-decoration: none;
+  cursor: default;
+}
+
+.link-action:disabled .spinner {
+  color: var(--coral);
+}
+
+.upload-hint {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #6b8fc4;
+}
+
 .link-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 0;
   border: 0;
   background: none;
@@ -430,41 +510,51 @@ textarea {
     color 0.2s ease;
 }
 
+/* Motion V2, пять состояний (эталон PROFESSOR AI):
+   EMPTY — аккуратная серая; READY — глубокий электрический голубой с умеренным
+   свечением, стоит на жёсткой подложке 4px; PRESS — выраженное утапливание во
+   внутреннюю тень и оранжевую подсвеченную полость; LOADING — кнопка
+   возвращается вверх, оранжевый ободок исчезает, мягкое электроголубое неоновое
+   свечение; COMPLETE — плавный возврат в READY. */
 .btn-primary {
   min-height: 50px;
   padding: 0 24px;
-  border: 1px solid rgba(142, 215, 255, 0.5);
+  border: 1px solid rgba(142, 215, 255, 0.34);
   border-radius: 12px;
-  background: linear-gradient(180deg, #22adef 0%, #0786ce 100%);
+  background: linear-gradient(180deg, #128bd4 0%, #0a6ea8 100%);
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.005em;
   box-shadow:
-    0 12px 30px -10px rgba(2, 151, 222, 0.75),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    0 4px 0 #06436b,
+    0 8px 18px rgba(2, 8, 23, 0.32),
+    0 0 18px rgba(2, 151, 222, 0.26);
+  transition:
+    transform 155ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 155ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 140ms ease,
+    filter 140ms ease;
 }
 
 .btn-primary:hover:not(:disabled) {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
-  box-shadow:
-    0 16px 34px -10px rgba(2, 151, 222, 0.85),
-    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  filter: brightness(1.07);
 }
 
-.btn-primary:active:not(:disabled),
-.btn-ghost:active:not(:disabled) {
-  transform: translateY(4px);
-  transition-duration: 0.06s;
-}
-
+/* PRESS: глубокая посадка — подложка схлопывается, внутренние тени,
+   оранжевая подсвеченная полость по периметру */
 .btn-primary:active:not(:disabled) {
+  transform: translateY(4px) scale(0.972);
   box-shadow:
-    0 2px 8px rgba(2, 151, 222, 0.28),
-    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    0 1px 1px rgba(1, 6, 19, 0.6),
+    inset 0 3px 6px rgba(1, 6, 19, 0.55),
+    inset 0 1px 0 rgba(142, 215, 255, 0.12),
+    0 0 0 1.5px rgba(252, 115, 77, 0.7),
+    0 0 24px rgba(252, 115, 77, 0.4);
+  transition-duration: 70ms;
 }
 
+/* EMPTY: поля пустые — приглушённая, но аккуратная */
 .btn-primary:disabled {
   border-color: rgba(142, 166, 201, 0.2);
   background: rgba(65, 95, 140, 0.42);
@@ -475,15 +565,24 @@ textarea {
   transform: none;
 }
 
+/* LOADING: после нажатия кнопка возвращается вверх — оранжевая полость
+   исчезает, остаётся мягкое электроголубое неоновое свечение */
 .btn-primary[data-loading="true"]:disabled {
-  border-color: rgba(142, 215, 255, 0.5);
-  background: linear-gradient(180deg, #22adef 0%, #0786ce 100%);
+  border-color: rgba(142, 215, 255, 0.42);
+  background: linear-gradient(180deg, #1080bd 0%, #0a679c 100%);
   color: #ffffff;
+  transform: none;
   box-shadow:
-    0 12px 30px -10px rgba(2, 151, 222, 0.75),
-    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    0 4px 0 #06436b,
+    0 8px 18px rgba(2, 8, 23, 0.32),
+    0 0 26px rgba(2, 151, 222, 0.42),
+    0 0 46px rgba(2, 151, 222, 0.16);
   cursor: progress;
-  opacity: 0.9;
+  filter: none;
+}
+
+.btn-primary[data-loading="true"] .spinner {
+  color: var(--coral);
 }
 
 .trust-note {
@@ -604,7 +703,7 @@ textarea {
 .btn-ghost {
   min-height: 42px;
   padding: 0 16px;
-  border: 1px solid rgba(142, 166, 201, 0.32);
+  border: 1px solid rgba(2, 151, 222, 0.34);
   border-radius: 10px;
   background: rgba(10, 26, 56, 0.55);
   color: #e8f2ff;
@@ -617,16 +716,66 @@ textarea {
   background: rgba(2, 151, 222, 0.14);
 }
 
+.btn-ghost:active:not(:disabled) {
+  transform: translateY(4px);
+  transition-duration: 70ms;
+}
+
 .btn-ghost.is-copied {
   border-color: rgba(97, 213, 162, 0.45);
   color: var(--success);
 }
 
-.copy-note {
-  margin: 12px 0 0;
+.btn-ghost--small {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 9px;
   font-size: 13px;
-  line-height: 1.45;
+}
+
+/* Резерв копирования: Clipboard API недоступен (HTTP вне secure context) —
+   полный текст в выделяемом поле плюс скачивание TXT/Markdown. */
+.copy-fallback {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(252, 115, 77, 0.4);
+  border-radius: 12px;
+  background: rgba(252, 115, 77, 0.07);
+}
+
+.copy-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
   color: #ffd5c9;
+}
+
+.copy-fallback__text {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(142, 166, 201, 0.24);
+  border-radius: 10px;
+  background: rgba(5, 13, 30, 0.75);
+  color: #dbe9fd;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.5;
+  resize: vertical;
+  min-height: 120px;
+}
+
+.copy-fallback__text:focus {
+  outline: none;
+  border-color: rgba(142, 215, 255, 0.55);
+}
+
+.copy-fallback__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
 }
 
 .tasks-table {
@@ -638,8 +787,8 @@ textarea {
 
 .tasks-table th {
   padding: 0 12px 12px 0;
-  border-bottom: 1px solid rgba(142, 166, 201, 0.22);
-  color: var(--muted);
+  border-bottom: 1px solid rgba(2, 151, 222, 0.3);
+  color: #7cb6e3;
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
@@ -686,9 +835,50 @@ textarea {
   padding-bottom: 6px;
 }
 
+.task-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 .task-title {
   font-weight: 600;
   color: #eef5ff;
+}
+
+/* Полное описание и существенные условия — обычным шрифтом меньше названия */
+.task-desc {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--body);
+}
+
+.task-reqs {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-reqs li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(190, 212, 240, 0.92);
+}
+
+.task-reqs li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.66em;
+  width: 7px;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(2, 151, 222, 0.75);
 }
 
 .task-assignee {
@@ -749,10 +939,132 @@ textarea {
   color: var(--muted);
 }
 
-/* Загрузка */
+/* «Требует проверки» (R5.12): задачи, похожие на условия или договорённости.
+   Тёплый янтарный акцент — приглашение к взгляду, а не ошибка. */
+
+.review-block {
+  margin-top: 24px;
+  padding: 20px 22px 22px;
+  border: 1px solid rgba(252, 115, 77, 0.3);
+  border-radius: 14px;
+  background: rgba(252, 115, 77, 0.05);
+}
+
+.review-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.review-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border: 1px solid rgba(252, 115, 77, 0.4);
+  border-radius: 50%;
+  background: rgba(252, 115, 77, 0.12);
+  color: var(--coral-soft);
+}
+
+.review-heading {
+  margin: 1px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.review-note {
+  margin: 5px 0 0;
+  max-width: 52ch;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-item {
+  padding: 14px 16px;
+  border: 1px solid rgba(252, 115, 77, 0.18);
+  border-radius: 10px;
+  background: rgba(12, 27, 56, 0.5);
+  animation: row-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(110ms + var(--row-index, 0) * 55ms);
+}
+
+.review-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.review-item-title {
+  font-weight: 600;
+  font-size: 15.5px;
+  color: #eef5ff;
+}
+
+.review-item-assignee {
+  padding: 2px 8px;
+  border: 1px solid rgba(142, 166, 201, 0.28);
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--body);
+}
+
+.review-item-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.review-item-reasons li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(190, 212, 240, 0.92);
+}
+
+.review-item-reasons li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.66em;
+  width: 7px;
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(252, 115, 77, 0.7);
+}
+
+.review-item-dep {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Загрузка — компактное состояние обработки (Motion V2: акценты оранжевые,
+   без фиктивных процентов и тяжёлых полос-заглушек) */
 
 .loading-panel {
-  padding: 30px 32px 28px;
+  padding: 24px 32px 22px;
 }
 
 .scan-line {
@@ -761,26 +1073,20 @@ textarea {
   left: 0;
   width: 38%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--ice), transparent);
+  background: linear-gradient(90deg, transparent, var(--coral), transparent);
+  box-shadow: 0 0 14px rgba(252, 115, 77, 0.5);
   animation: scan 1.9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 .loading-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 16px;
-}
-
-.spinner--large {
-  width: 28px;
-  height: 28px;
-  margin-top: 2px;
-  color: var(--ice);
 }
 
 .loading-title {
   margin: 0;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.015em;
@@ -788,71 +1094,50 @@ textarea {
 }
 
 .loading-text {
-  margin: 6px 0 0;
+  margin: 5px 0 0;
   max-width: 56ch;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--body);
 }
 
-.skeleton-grid {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 40px;
-  margin-top: 26px;
+/* Три оранжевых пульса — единственный динамический акцент в панели */
+.pulse-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
-.skeleton-col {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.skeleton-col--tasks {
-  padding-left: 40px;
-  border-left: 1px solid rgba(142, 166, 201, 0.12);
-}
-
-.skeleton {
-  display: block;
-  height: 14px;
+.pulse-dot {
+  width: 7px;
+  height: 7px;
   border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    rgba(142, 166, 201, 0.1) 0%,
-    rgba(142, 215, 255, 0.22) 45%,
-    rgba(142, 166, 201, 0.1) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.6s linear infinite;
+  background: var(--coral);
+  /* читаемость акцента: точка не растворяется в фоне панели */
+  box-shadow: 0 0 6px rgba(252, 115, 77, 0.55);
+  animation: pulse-dot 1.3s ease-in-out infinite;
 }
 
-.skeleton--label {
-  width: 32%;
-  height: 22px;
-  border-radius: 7px;
+.pulse-dot:nth-child(2) {
+  animation-delay: 0.16s;
 }
 
-.skeleton--wide {
-  width: 94%;
+.pulse-dot:nth-child(3) {
+  animation-delay: 0.32s;
 }
 
-.skeleton--medium {
-  width: 78%;
-}
-
-.skeleton--short {
-  width: 52%;
-}
-
-.skeleton--row {
-  width: 100%;
-  height: 34px;
-  border-radius: 8px;
-}
-
-.skeleton--row-short {
-  width: 72%;
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: scale(0.82);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
 }
 
 /* Подвал */
@@ -861,7 +1146,7 @@ textarea {
   position: relative;
   z-index: 1;
   margin-top: 48px;
-  border-top: 1px solid rgba(142, 166, 201, 0.12);
+  border-top: 1px solid rgba(2, 151, 222, 0.16);
 }
 
 .site-footer__inner {
@@ -947,20 +1232,15 @@ textarea {
   }
 }
 
-@keyframes shimmer {
-  from {
-    background-position: 180% 0;
-  }
-  to {
-    background-position: -20% 0;
-  }
-}
-
 /* Планшет и мобильные */
 
 @media (max-width: 860px) {
   .result-grid {
     display: block;
+  }
+
+  .upload-hint {
+    display: none;
   }
 
   .summary-block {
@@ -982,17 +1262,6 @@ textarea {
   .summary-text {
     margin-top: 18px;
     font-size: 18px;
-  }
-
-  .skeleton-grid {
-    display: block;
-  }
-
-  .skeleton-col--tasks {
-    margin-top: 22px;
-    padding-top: 0;
-    padding-left: 0;
-    border-left: 0;
   }
 }
 
@@ -1096,6 +1365,26 @@ textarea {
 
   .composer__meta {
     gap: 10px;
+    row-gap: 6px;
+  }
+
+  .link-action {
+    font-size: 13.5px;
+  }
+
+  .link-action .icon--sm {
+    width: 15px;
+    height: 15px;
+  }
+
+  .drop-overlay {
+    font-size: 14px;
+  }
+
+  .composer__label::before {
+    width: 11px;
+    margin-right: 8px;
+    vertical-align: 3px;
   }
 
   .char-count {
@@ -1196,11 +1485,33 @@ textarea {
     line-height: 1.38;
   }
 
-  .tasks-table td.task-title {
+  .tasks-table td.task-cell {
+    display: flex;
+    flex-direction: column;
     grid-column: 1 / -1;
-    padding-bottom: 2px;
-    font-size: 17.5px;
+    gap: 5px;
+  }
+
+  /* На мобильном название полужирным крупнее, описание и условия —
+     обычным шрифтом меньшего размера */
+  .tasks-table td.task-cell .task-title {
+    font-size: 16.5px;
     line-height: 1.36;
+  }
+
+  .tasks-table td.task-cell .task-desc {
+    font-size: 13.5px;
+    line-height: 1.48;
+  }
+
+  .tasks-table td.task-cell .task-reqs li {
+    font-size: 13px;
+    line-height: 1.48;
+    padding-left: 14px;
+  }
+
+  .copy-fallback__actions .btn-ghost {
+    min-height: 38px;
   }
 
   .tasks-table td[data-label="Ответственный"],
@@ -1232,16 +1543,35 @@ textarea {
     padding: 18px 16px;
   }
 
+  .review-block {
+    margin-top: 16px;
+    padding: 16px;
+  }
+
+  .review-item {
+    padding: 12px 12px;
+  }
+
   .loading-panel {
     padding: 22px 16px 20px;
   }
 
+  .loading-head {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
   .loading-title {
-    font-size: 18px;
+    font-size: 16.5px;
   }
 
   .loading-text {
-    font-size: 14.5px;
+    font-size: 13.5px;
+  }
+
+  .pulse-dot {
+    width: 6px;
+    height: 6px;
   }
 
   .site-footer {

@@ -1,0 +1,70 @@
+{
+  "n": "4",
+  "title": "Клиентский звонок (ателье) (~760 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Прислать образцы ткани заказчику",
+      "sourceQuote": "Пришлёте образцы до среды? — Успею до среды.",
+      "assigneeMention": "Ирина",
+      "deadlineMention": "до среды",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Утвердить макет вышивки логотипа",
+      "sourceQuote": "Макет у нас согласовывает Марк, он вернётся из командировки в четверг, тогда и утвердим",
+      "assigneeMention": "Марк",
+      "deadlineMention": "в четверг",
+      "condition": "он вернётся из командировки в четверг"
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Посчитать точную смету по заказу",
+      "sourceQuote": "Как только получу образцы, посчитаю точную смету и отправлю вам",
+      "assigneeMention": "Наталья",
+      "deadlineMention": null,
+      "condition": "Как только получу образцы"
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Отправить заказчику точную смету",
+      "sourceQuote": "посчитаю точную смету и отправлю вам",
+      "assigneeMention": "Наталья",
+      "deadlineMention": null,
+      "condition": "Как только получу образцы"
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "Подготовить стойку для примерок",
+      "sourceQuote": "Стойку для примерок мы подготовим заранее.",
+      "assigneeMention": "мы",
+      "deadlineMention": "заранее",
+      "condition": null
+    },
+    {
+      "id": "o6",
+      "kind": "event",
+      "action": "Провести примерку в ателье",
+      "sourceQuote": "давайте назначим примерку на понедельник, в 12:00, у вас в ателье",
+      "assigneeMention": null,
+      "deadlineMention": "в понедельник, в 12:00",
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 3,
+    "promptTokens": 2943,
+    "completionTokens": 9321,
+    "latencyMs": 55207
+  },
+  "costRub": 0.32648267999999997,
+  "totalMs": 55209,
+  "transcriptChars": 664
+}

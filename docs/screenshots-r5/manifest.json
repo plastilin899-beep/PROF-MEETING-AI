@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-19",
+  "base": "http://localhost:3100",
+  "note": "R5.12: блок «Требует проверки» (детектор «зависимость → задача»), Desktop/Mobile, clean-состояние",
+  "reviewFlagsSource": "scripts/r512-flag-fixture.ts (реальный прогон детектора)"
+}

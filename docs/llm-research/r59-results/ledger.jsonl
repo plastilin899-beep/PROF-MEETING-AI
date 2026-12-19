@@ -1,0 +1,16 @@
+{"ts":1797658170602,"id":"de5f0e77-31db-457e-8c5d-207b279cc6f7","meeting":"K4","op":"arbitrate","attempt":1,"phase":"START"}
+{"ts":1797658184875,"id":"de5f0e77-31db-457e-8c5d-207b279cc6f7","meeting":"K4","op":"arbitrate","attempt":1,"phase":"END","promptTokens":1718,"completionTokens":1500,"costRub":1.99993728,"estimated":false,"error":"empty content"}
+{"ts":1797658184875,"id":"5dec419f-dab6-440d-b322-dafab96e858e","meeting":"K4","op":"arbitrate","attempt":2,"phase":"START"}
+{"ts":1797658194343,"id":"5dec419f-dab6-440d-b322-dafab96e858e","meeting":"K4","op":"arbitrate","attempt":2,"phase":"END","promptTokens":1718,"completionTokens":1192,"costRub":1.6658188799999998,"estimated":false}
+{"ts":1797658401313,"id":"308eb33f-eaaa-48d8-a9ee-40a81d8c1ce0","meeting":"K4","op":"arbitrate","attempt":1,"phase":"START"}
+{"ts":1797658417843,"id":"308eb33f-eaaa-48d8-a9ee-40a81d8c1ce0","meeting":"K4","op":"arbitrate","attempt":1,"phase":"END","promptTokens":1718,"completionTokens":1500,"costRub":1.99993728,"estimated":false,"error":"empty content"}
+{"ts":1797658417843,"id":"7a926b78-b7b4-4fd8-8040-17571af93f0a","meeting":"K4","op":"arbitrate","attempt":2,"phase":"START"}
+{"ts":1797658423197,"id":"7a926b78-b7b4-4fd8-8040-17571af93f0a","meeting":"K4","op":"arbitrate","attempt":2,"phase":"END","promptTokens":1718,"completionTokens":552,"costRub":0.97154688,"estimated":false}
+{"ts":1797658423203,"id":"fbced93b-4875-44f8-8cee-175a9406e45e","meeting":"K4","op":"arbitrate","attempt":1,"phase":"START"}
+{"ts":1797658427888,"id":"fbced93b-4875-44f8-8cee-175a9406e45e","meeting":"K4","op":"arbitrate","attempt":1,"phase":"END","promptTokens":1692,"completionTokens":520,"costRub":0.9311923199999999,"estimated":false}
+{"ts":1797658427897,"id":"720e91f0-da7e-4feb-888f-ea59ee54a76c","meeting":"4","op":"arbitrate","attempt":1,"phase":"START"}
+{"ts":1797658435211,"id":"720e91f0-da7e-4feb-888f-ea59ee54a76c","meeting":"4","op":"arbitrate","attempt":1,"phase":"END","promptTokens":1661,"completionTokens":1004,"costRub":1.4495097599999998,"estimated":false}
+{"ts":1797658435216,"id":"a2c16c3f-25a2-420b-9d8a-a50f9c266deb","meeting":"L7","op":"arbitrate","attempt":1,"phase":"START"}
+{"ts":1797658442334,"id":"a2c16c3f-25a2-420b-9d8a-a50f9c266deb","meeting":"L7","op":"arbitrate","attempt":1,"phase":"END","promptTokens":1549,"completionTokens":829,"costRub":1.23537024,"estimated":false}
+{"ts":1797658442338,"id":"2d59926b-83f6-4a09-8b00-f07353f4e833","meeting":"K2","op":"arbitrate","attempt":1,"phase":"START"}
+{"ts":1797658448840,"id":"2d59926b-83f6-4a09-8b00-f07353f4e833","meeting":"K2","op":"arbitrate","attempt":1,"phase":"END","promptTokens":1586,"completionTokens":769,"costRub":1.17830976,"estimated":false}

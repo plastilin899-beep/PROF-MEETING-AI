@@ -1,0 +1,88 @@
+{
+  "n": "K6",
+  "title": "Числа и условия отчёта (~950 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Собрать финансовую часть квартального отчёта: выручка, расходы, прибыль с расшифровкой.",
+      "sourceQuote": "Анна, собери финансовую часть: выручка за квартал 12,4 млн, расходы 9,1 млн, прибыль 3,3 млн",
+      "assigneeMention": "Анна",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Сделать финансовую часть в таблице с помесячной разбивкой.",
+      "sourceQuote": "Ок, сделаю в таблице с помесячной разбивкой.",
+      "assigneeMention": "Анна",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Посчитать стоимость привлечения клиента по трём каналам: реклама, партнёрки, контент.",
+      "sourceQuote": "Маркетинговый блок — Кирилл, посчитай стоимость привлечения клиента по трём каналам: реклама, партнёрки, контент.",
+      "assigneeMention": "Кирилл",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Посчитать стоимость привлечения клиента по трём каналам.",
+      "sourceQuote": "Посчитаю до пятницы.",
+      "assigneeMention": "Кирилл",
+      "deadlineMention": "до пятницы",
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "Подготовить весь отчёт целиком.",
+      "sourceQuote": "Анна, весь отчёт целиком нужен до 25-го",
+      "assigneeMention": "Анна",
+      "deadlineMention": "до 25-го",
+      "condition": null
+    },
+    {
+      "id": "o6",
+      "kind": "task",
+      "action": "Показать Павлу черновик отчёта перед отправкой.",
+      "sourceQuote": "и перед отправкой покажи мне черновик",
+      "assigneeMention": "Анна",
+      "deadlineMention": null,
+      "condition": "перед отправкой"
+    },
+    {
+      "id": "o7",
+      "kind": "task",
+      "action": "Показать черновик отчёта.",
+      "sourceQuote": "Покажу черновик в среду",
+      "assigneeMention": "Анна",
+      "deadlineMention": "в среду",
+      "condition": null
+    },
+    {
+      "id": "o8",
+      "kind": "task",
+      "action": "Сдать финальную версию отчёта.",
+      "sourceQuote": "финал — до 25-го",
+      "assigneeMention": "Анна",
+      "deadlineMention": "до 25-го",
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 938,
+    "completionTokens": 1202,
+    "latencyMs": 6550
+  },
+  "costRub": 0.04506748,
+  "totalMs": 6550,
+  "transcriptChars": 510
+}

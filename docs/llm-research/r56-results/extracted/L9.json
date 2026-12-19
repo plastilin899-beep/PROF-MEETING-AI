@@ -1,0 +1,52 @@
+{
+  "n": "L9",
+  "title": "Проверка данных «как только придут» (~500 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Выгрузить с сервера базу клиентов (3 200 записей)",
+      "sourceQuote": "С сервера выгрузят базу клиентов — 3 200 записей, обещали до обеда.",
+      "assigneeMention": null,
+      "deadlineMention": "до обеда",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Проверить целостность полученных данных",
+      "sourceQuote": "Как только данные придут, проверю целостность",
+      "assigneeMention": "Руслан",
+      "deadlineMention": null,
+      "condition": "Как только данные придут"
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Написать отчёт по расхождениям",
+      "sourceQuote": "напишу отчёт по расхождениям к вечеру",
+      "assigneeMention": "Руслан",
+      "deadlineMention": "к вечеру",
+      "condition": "Как только данные придут"
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Не строить план обзвона до получения отчёта Руслана",
+      "sourceQuote": "Ждём твой отчёт, без него не строим план обзвона.",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": "без него не строим план обзвона"
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 840,
+    "completionTokens": 1340,
+    "latencyMs": 7343
+  },
+  "costRub": 0.04914940000000001,
+  "totalMs": 7343,
+  "transcriptChars": 257
+}

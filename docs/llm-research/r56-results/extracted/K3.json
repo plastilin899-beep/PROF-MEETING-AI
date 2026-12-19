@@ -1,0 +1,34 @@
+{
+  "n": "K3",
+  "title": "Мозговой штурм (~850 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Разобрать тридцать последних отказов и разложить их по причинам — цена, функциональность, ",
+      "sourceQuote": "Гоша, разбери тридцать последних отказов и разложи по причинам — цена, функциональность, сервис. До четверга нужен список",
+      "assigneeMention": "Гоша",
+      "deadlineMention": "До четверга",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Подключиться к разбору отказов",
+      "sourceQuote": "А я подключусь к разбору, когда вернусь из отпуска.",
+      "assigneeMention": "Даша",
+      "deadlineMention": null,
+      "condition": "когда вернусь из отпуска"
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 971,
+    "completionTokens": 1021,
+    "latencyMs": 7897
+  },
+  "costRub": 0.039206359999999996,
+  "totalMs": 7898,
+  "transcriptChars": 630
+}

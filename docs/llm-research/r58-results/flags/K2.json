@@ -1,0 +1,56 @@
+{
+ "n": "K2",
+ "validatorIssues": [],
+ "flags": [
+  {
+   "flagId": "F-001",
+   "kind": "deadline-lost",
+   "taskIndex": 0,
+   "proposal": {
+    "type": "deadline-set",
+    "deadline": "Во вторник"
+   },
+   "evidence": "Кирилл, подготовь демо-стенд: обнови версию до последней",
+   "message": "Срок поручения не отражён в задаче: «Во вторник» (Подготовить демо-стенд: обновить версию до последней)"
+  },
+  {
+   "flagId": "F-003",
+   "kind": "lost-task",
+   "taskIndex": null,
+   "proposal": {
+    "type": "task-add",
+    "task": {
+     "title": "Забронировать переговорную на вторник",
+     "description": "Переговорную на вторник я забронирую",
+     "requirements": [],
+     "assignee": "Ольга",
+     "deadline": "на вторник"
+    }
+   },
+   "evidence": "Переговорную на вторник я забронирую",
+   "message": "Поручение из транскрипта не отражено в результате: Забронировать переговорную на вторник"
+  },
+  {
+   "flagId": "F-004",
+   "kind": "lost-task",
+   "taskIndex": null,
+   "proposal": {
+    "type": "task-add",
+    "task": {
+     "title": "Отправить Юле приглашение",
+     "description": "Юле отправлю приглашение.",
+     "requirements": [],
+     "assignee": "Ольга",
+     "deadline": null
+    }
+   },
+   "evidence": "Юле отправлю приглашение.",
+   "message": "Поручение из транскрипта не отражено в результате: Отправить Юле приглашение"
+  }
+ ],
+ "fixApplied": [],
+ "flagCounts": {
+  "deadline-lost": 1,
+  "lost-task": 2
+ }
+}

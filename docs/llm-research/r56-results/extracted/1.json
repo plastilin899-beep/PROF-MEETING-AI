@@ -1,0 +1,70 @@
+{
+  "n": "1",
+  "title": "Стендап разработки (~870 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Подключить боевую базу к дашборду",
+      "sourceQuote": "С понедельника подключу боевую.",
+      "assigneeMention": "Дмитрий",
+      "deadlineMention": "С понедельника",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Подготовить отчёт по метрикам за квартал для совета директоров",
+      "sourceQuote": "подготовить отчёт по метрикам за квартал для совета директоров — сделаю до пятницы",
+      "assigneeMention": "Дмитрий",
+      "deadlineMention": "до пятницы",
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Исправить ошибку в форме оплаты — возврат статуса при отмене платежа",
+      "sourceQuote": "Исправлю к 20 декабря.",
+      "assigneeMention": "Ольга",
+      "deadlineMention": "к 20 декабря",
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Прислать счёт в бухгалтерию",
+      "sourceQuote": "Завтра пришлю счёт в бухгалтерию",
+      "assigneeMention": "Сергей",
+      "deadlineMention": "Завтра",
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "Передать доступы Дмитрию",
+      "sourceQuote": "передам доступы Дмитрию",
+      "assigneeMention": "Сергей",
+      "deadlineMention": "Завтра",
+      "condition": null
+    },
+    {
+      "id": "o6",
+      "kind": "info",
+      "action": "Сообщил, что тариф у провайдера утверждён",
+      "sourceQuote": "Я поговорил с провайдером, тариф утверждён.",
+      "assigneeMention": "Сергей",
+      "deadlineMention": null,
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 1030,
+    "completionTokens": 1024,
+    "latencyMs": 5826
+  },
+  "costRub": 0.039619699999999994,
+  "totalMs": 5833,
+  "transcriptChars": 825
+}

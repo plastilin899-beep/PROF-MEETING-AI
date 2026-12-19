@@ -1,0 +1,196 @@
+{
+ "n": "L7",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Внешний аудит 20-го и получение сертификата ISO",
+   "participants": [
+    "Тимофей",
+    "Лена"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Событие «аудит 20-го» не становится задачей.",
+    "sourceQuote": "событие «аудит 20-го» не становится задачей."
+   },
+   {
+    "text": "Внешний аудит назначен на 20-е, подрядчик подтвердил.",
+    "sourceQuote": "Внешний аудит назначен на 20-е, подрядчик подтвердил."
+   },
+   {
+    "text": "Сертификат ISO будет получен после аудита: сразу при отсутствии замечаний либо после их закрытия.",
+    "sourceQuote": "Сертификат ISO получаю после аудита: если пройдёт без замечаний — сразу; если будут замечания — после их закрытия."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Получить сертификат ISO после аудита.",
+    "sourceQuote": "Сертификат ISO получаю после аудита: если пройдёт без замечаний — сразу; если будут замечания — после их закрытия.",
+    "assigneeMention": "Тимофей",
+    "deadlineMention": "после аудита",
+    "condition": "если пройдёт без замечаний — сразу; если будут замечания — после их закрытия"
+   }
+  ],
+  "events": [
+   {
+    "id": "e1",
+    "description": "Внешний аудит назначен на 20-е, подрядчик подтвердил",
+    "sourceQuote": "Внешний аудит назначен на 20-е, подрядчик подтвердил.",
+    "logistics": []
+   }
+  ],
+  "decisions": [],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Получить сертификат ISO после аудита",
+    "sourceQuote": "Сертификат ISO получаю после аудита: если пройдёт без замечаний — сразу; если будут замечания — после их закрытия.",
+    "assignee": "Тимофей",
+    "deadline": null,
+    "condition": "если пройдёт без замечаний — сразу; если будут замечания — после их закрытия",
+    "dependsOn": "после аудита"
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Событие «аудит 20-го» не становится задачей.\n• Внешний аудит назначен на 20-е, подрядчик подтвердил.\n• Сертификат ISO будет получен после аудита: сразу при отсутствии замечаний либо после их закрытия.",
+  "tasks": [
+   {
+    "title": "Получить сертификат ISO после аудита.",
+    "description": "Сертификат ISO получаю после аудита: если пройдёт без замечаний — сразу; если будут замечания — после их закрытия.",
+    "requirements": [
+     "если пройдёт без замечаний — сразу; если будут замечания — после их закрытия",
+     "после аудита"
+    ],
+    "assignee": "Тимофей",
+    "deadline": "после аудита"
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "conflictId": "c1",
+   "type": "deadline",
+   "taskObId": "o1",
+   "action": "Получить сертификат ISO после аудита.",
+   "opinionA": "срок по TASKS: после аудита",
+   "opinionB": "срок по ATTRIBUTION: — (a1)",
+   "verdict": {
+    "conflictId": "c1",
+    "resolution": "task",
+    "assigneeMention": "Тимофей",
+    "deadlineMention": "после аудита",
+    "sourceQuote": "Сертификат ISO получаю после аудита: если пройдёт без замечаний — сразу; если будут замечания — после их закрытия.",
+    "reason": "Тимофей прямо называет срок получения сертификата — «после аудита» (уточняя: сразу при отсутствии замечаний, иначе после их закрытия), поэтому срок в транскрипте зафиксирован, а не отсутствует."
+   },
+   "applied": true
+  }
+ ],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Получить сертификат ISO после аудита.",
+   "sourceQuote": "Сертификат ISO получаю после аудита: если пройдёт без замечаний — сразу; если будут замечания — после их закрытия.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "VERIFY",
+   "dependsOn": "после аудита"
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 393,
+   "completionTokens": 117,
+   "costRub": 0.00598878,
+   "costEstimated": false,
+   "latencyMs": 382
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 471,
+   "completionTokens": 411,
+   "costRub": 0.01620786,
+   "costEstimated": false,
+   "latencyMs": 328
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 743,
+   "completionTokens": 881,
+   "costRub": 0.03332668,
+   "costEstimated": false,
+   "latencyMs": 363
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 622,
+   "completionTokens": 101,
+   "costRub": 0.006671170000000001,
+   "costEstimated": false,
+   "latencyMs": 398
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 454,
+   "completionTokens": 127,
+   "costRub": 0.00664619,
+   "costEstimated": false,
+   "latencyMs": 612
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 747,
+   "completionTokens": 920,
+   "costRub": 0.034648570000000004,
+   "costEstimated": false,
+   "latencyMs": 757
+  }
+ ],
+ "verifyAttempts": [
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 611,
+   "completionTokens": 686,
+   "costRub": 0.02612251,
+   "costEstimated": false,
+   "latencyMs": 345
+  }
+ ],
+ "costRub": 0.12961176000000002,
+ "costEstimatedRub": 0,
+ "wallMs": 11107,
+ "perOpLatencyMs": {
+  "meta": 382,
+  "summary": 328,
+  "tasks": 363,
+  "events": 398,
+  "decisions": 612,
+  "attribution": 757
+ }
+}

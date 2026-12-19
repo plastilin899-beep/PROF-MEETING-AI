@@ -1,0 +1,70 @@
+{
+  "n": "K7",
+  "title": "Диалог без подписей (~700 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "info",
+      "action": "Все шесть макетов баннеров отданы в печать",
+      "sourceQuote": "Да, все шесть отдал в печать.",
+      "assigneeMention": "Коля",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Забрать макеты баннеров из печати",
+      "sourceQuote": "Заберу в среду",
+      "assigneeMention": "Коля",
+      "deadlineMention": "в среду",
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Завезти макеты баннеров в новый офис",
+      "sourceQuote": "и сразу завезу в новый офис",
+      "assigneeMention": "Коля",
+      "deadlineMention": null,
+      "condition": "сразу"
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Прислать первый вариант текстов для лендинга",
+      "sourceQuote": "Первый вариант пришлю завтра к обеду.",
+      "assigneeMention": "Оля",
+      "deadlineMention": "завтра к обеду",
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "Добавить в тексты новые тарифы — все пять",
+      "sourceQuote": "И добавь в тексты новые тарифы — их теперь пять.",
+      "assigneeMention": "Оля",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o6",
+      "kind": "task",
+      "action": "Вписать в тексты все пять новых тарифов",
+      "sourceQuote": "Учту, впишу все пять.",
+      "assigneeMention": "Оля",
+      "deadlineMention": null,
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 878,
+    "completionTokens": 1676,
+    "latencyMs": 9369
+  },
+  "costRub": 0.060556780000000004,
+  "totalMs": 9369,
+  "transcriptChars": 317
+}

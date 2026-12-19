@@ -1,0 +1,88 @@
+{
+  "n": "12",
+  "title": "Сравнение производств (~1250 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "посчитать два варианта размещения партии",
+      "sourceQuote": "Лариса, посчитай два варианта.",
+      "assigneeMention": "Лариса",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "info",
+      "action": "сообщила, что начала расчёт и привела цены заводов А и Б",
+      "sourceQuote": "Уже начала: завод А — цена за штуку 4,2 рубля при партии 50 тысяч, завод Б — 4,6 рубля.",
+      "assigneeMention": "Лариса",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "включить в расчёт логистику, риски срыва сроков и контроль качества",
+      "sourceQuote": "В расчёт возьми транспортные расходы до склада, риски срыва сроков у каждого завода",
+      "assigneeMention": "Лариса",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "подготовить сводный расчёт полной стоимости партии",
+      "sourceQuote": "Итог — сводный расчёт полной стоимости партии.",
+      "assigneeMention": "Лариса",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "сделать сводную таблицу",
+      "sourceQuote": "Сводную таблицу сделаю к среде.",
+      "assigneeMention": "Лариса",
+      "deadlineMention": "к среде",
+      "condition": null
+    },
+    {
+      "id": "o6",
+      "kind": "task",
+      "action": "выделить в таблице строку с итогом по каждому варианту",
+      "sourceQuote": "Да, и в таблице выдели строчку с итогом по каждому варианту.",
+      "assigneeMention": "Лариса",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o7",
+      "kind": "task",
+      "action": "не допустить выхода бюджета партии за 260 тысяч рублей",
+      "sourceQuote": "Бюджет партии не должен выйти за 260 тысяч рублей.",
+      "assigneeMention": "Лариса",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o8",
+      "kind": "task",
+      "action": "учесть ограничение 260 тысяч рублей в итоговой строке",
+      "sourceQuote": "Ограничение 260 тысяч учту в итоговой строке.",
+      "assigneeMention": "Лариса",
+      "deadlineMention": null,
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 1004,
+    "completionTokens": 2934,
+    "latencyMs": 15857
+  },
+  "costRub": 0.10318014,
+  "totalMs": 15857,
+  "transcriptChars": 788
+}

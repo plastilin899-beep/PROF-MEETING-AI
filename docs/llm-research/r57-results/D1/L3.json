@@ -1,0 +1,254 @@
+{
+ "n": "L3",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Доработка мобильной версии: условия Виктора и квартальная аналитика",
+   "participants": [
+    "Виктор",
+    "Света",
+    "Олег",
+    "подрядчик",
+    "штатный аналитик"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Виктор готов доработать мобильную версию при условии, что ему вышлют квартальную аналитику.",
+    "sourceQuote": "По мобильной версии готов взяться, но доработаю её при условии, что вы вышлете аналитику за квартал — без цифр не вижу точки входа."
+   },
+   {
+    "text": "Света выгрузит квартальную аналитику завтра; конверсия в оплату составляет 2,4 %.",
+    "sourceQuote": "Выгружу квартальную аналитику завтра, там конверсия в оплату 2,4 %."
+   },
+   {
+    "text": "Виктор начинает доработку после получения выгрузки аналитики.",
+    "sourceQuote": "Отлично, тогда жду выгрузку и начинаю доработку."
+   },
+   {
+    "text": "Сроки доработки обсудят после получения аналитики.",
+    "sourceQuote": "Виктор, сроки доработки обговорим после аналитики."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Доработать мобильную версию",
+    "sourceQuote": "По мобильной версии готов взяться, но доработаю её при условии, что вы вышлете аналитику за квартал — без цифр не вижу точки входа.",
+    "assigneeMention": "Виктор",
+    "deadlineMention": null,
+    "condition": "при условии, что вы вышлете аналитику за квартал"
+   },
+   {
+    "id": "o2",
+    "action": "Выгрузить квартальную аналитику",
+    "sourceQuote": "Выгружу квартальную аналитику завтра",
+    "assigneeMention": "Света",
+    "deadlineMention": "завтра",
+    "condition": null
+   }
+  ],
+  "events": [],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Света выгружает квартальную аналитику завтра.",
+    "sourceQuote": "Выгружу квартальную аналитику завтра, там конверсия в оплату 2,4 %."
+   },
+   {
+    "id": "d2",
+    "text": "Виктор начинает доработку мобильной версии после получения квартальной аналитики.",
+    "sourceQuote": "Отлично, тогда жду выгрузку и начинаю доработку."
+   },
+   {
+    "id": "d3",
+    "text": "Сроки доработки мобильной версии обсуждаются после получения аналитики.",
+    "sourceQuote": "сроки доработки обговорим после аналитики."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Доработать мобильную версию",
+    "sourceQuote": "По мобильной версии готов взяться, но доработаю её при условии, что вы вышлете аналитику за квартал — без цифр не вижу точки входа.",
+    "assignee": "Виктор",
+    "deadline": null,
+    "condition": "при условии, что вы вышлете аналитику за квартал",
+    "dependsOn": "вы вышлете аналитику за квартал"
+   },
+   {
+    "id": "a2",
+    "actionCore": "Выгрузить квартальную аналитику",
+    "sourceQuote": "Выгружу квартальную аналитику завтра, там конверсия в оплату 2,4 %.",
+    "assignee": "Света",
+    "deadline": "завтра",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a3",
+    "actionCore": "Начать доработку мобильной версии",
+    "sourceQuote": "Отлично, тогда жду выгрузку и начинаю доработку.",
+    "assignee": "Виктор",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": "жду выгрузку"
+   },
+   {
+    "id": "a4",
+    "actionCore": "Обговорить сроки доработки мобильной версии",
+    "sourceQuote": "Виктор, сроки доработки обговорим после аналитики.",
+    "assignee": "Виктор",
+    "deadline": null,
+    "condition": "после аналитики",
+    "dependsOn": "аналитики"
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Виктор готов доработать мобильную версию при условии, что ему вышлют квартальную аналитику.\n• Света выгрузит квартальную аналитику завтра; конверсия в оплату составляет 2,4 %.\n• Виктор начинает доработку после получения выгрузки аналитики.\n• Сроки доработки обсудят после получения аналитики.",
+  "tasks": [
+   {
+    "title": "Доработать мобильную версию",
+    "description": "По мобильной версии готов взяться, но доработаю её при условии, что вы вышлете аналитику за квартал — без цифр не вижу точки входа.",
+    "requirements": [
+     "при условии, что вы вышлете аналитику за квартал"
+    ],
+    "assignee": "Виктор",
+    "deadline": null
+   },
+   {
+    "title": "Выгрузить квартальную аналитику",
+    "description": "Выгружу квартальную аналитику завтра",
+    "requirements": [],
+    "assignee": "Света",
+    "deadline": "завтра"
+   }
+  ]
+ },
+ "conflicts": [],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Доработать мобильную версию",
+   "sourceQuote": "По мобильной версии готов взяться, но доработаю её при условии, что вы вышлете аналитику за квартал — без цифр не вижу точки входа.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": "вы вышлете аналитику за квартал"
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Выгрузить квартальную аналитику",
+   "sourceQuote": "Выгружу квартальную аналитику завтра",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 336
+  },
+  {
+   "op": "meta",
+   "attempt": 2,
+   "ok": true,
+   "promptTokens": 419,
+   "completionTokens": 766,
+   "costRub": 0.02777099,
+   "costEstimated": false,
+   "latencyMs": 331
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 497,
+   "completionTokens": 680,
+   "costRub": 0.025317070000000004,
+   "costEstimated": false,
+   "latencyMs": 376
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 769,
+   "completionTokens": 2749,
+   "costRub": 0.09576254000000002,
+   "costEstimated": false,
+   "latencyMs": 363
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 648,
+   "completionTokens": 134,
+   "costRub": 0.00790978,
+   "costEstimated": false,
+   "latencyMs": 364
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 480,
+   "completionTokens": 688,
+   "costRub": 0.0254936,
+   "costEstimated": false,
+   "latencyMs": 356
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": false,
+   "error": "invalid JSON",
+   "promptTokens": 773,
+   "completionTokens": 4800,
+   "costRub": 0.16418463,
+   "costEstimated": false,
+   "latencyMs": 334
+  },
+  {
+   "op": "attribution",
+   "attempt": 2,
+   "ok": true,
+   "promptTokens": 773,
+   "completionTokens": 2408,
+   "costRub": 0.08441143,
+   "costEstimated": false,
+   "latencyMs": 343
+  }
+ ],
+ "verifyAttempts": [],
+ "costRub": 0.43085004000000005,
+ "costEstimatedRub": 0,
+ "wallMs": 43405,
+ "perOpLatencyMs": {
+  "meta": 331,
+  "summary": 376,
+  "tasks": 363,
+  "events": 364,
+  "decisions": 356,
+  "attribution": 343
+ }
+}

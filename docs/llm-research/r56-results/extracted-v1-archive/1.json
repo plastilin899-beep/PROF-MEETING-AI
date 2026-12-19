@@ -1,0 +1,96 @@
+{
+  "n": "1",
+  "title": "Стендап разработки (~870 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Подключить боевую базу к дашборду",
+      "sourceQuote": "С понедельника подключу боевую.",
+      "speaker": "Дмитрий",
+      "assigneeMention": "Дмитрий",
+      "deadlineMention": "С понедельника",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Подготовить отчёт по метрикам за квартал для совета директоров",
+      "sourceQuote": "И мне нужно подготовить отчёт по метрикам за квартал для совета директоров — сделаю до пятницы.",
+      "speaker": "Дмитрий",
+      "assigneeMention": "Дмитрий",
+      "deadlineMention": "до пятницы",
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "info",
+      "action": "Дашборд готов, значения подтягиваются из тестовой базы",
+      "sourceQuote": "Дашборд готов, но числовые значения пока подтягиваются из тестовой базы.",
+      "speaker": "Дмитрий",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "info",
+      "action": "Найдена ошибка в форме оплаты: при отмене платежа статус не возвращается",
+      "sourceQuote": "Нашла ошибку в форме оплаты: при отмене платежа статус не возвращается.",
+      "speaker": "Ольга",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "Исправить ошибку в форме оплаты",
+      "sourceQuote": "Исправлю к 20 декабря.",
+      "speaker": "Ольга",
+      "assigneeMention": null,
+      "deadlineMention": "к 20 декабря",
+      "condition": null
+    },
+    {
+      "id": "o6",
+      "kind": "info",
+      "action": "Тариф у провайдера утверждён",
+      "sourceQuote": "Я поговорил с провайдером, тариф утверждён.",
+      "speaker": "Сергей",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o7",
+      "kind": "task",
+      "action": "Прислать счёт в бухгалтерию",
+      "sourceQuote": "Завтра пришлю счёт в бухгалтерию",
+      "speaker": "Сергей",
+      "assigneeMention": null,
+      "deadlineMention": "Завтра",
+      "condition": null
+    },
+    {
+      "id": "o8",
+      "kind": "task",
+      "action": "Передать доступы Дмитрию",
+      "sourceQuote": "передам доступы Дмитрию",
+      "speaker": "Сергей",
+      "assigneeMention": null,
+      "deadlineMention": "Завтра",
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 1165,
+    "completionTokens": 1153,
+    "latencyMs": 6544
+  },
+  "costRub": 0.0446387,
+  "totalMs": 6547,
+  "transcriptChars": 825
+}

@@ -1,0 +1,112 @@
+{
+  "R56A": {
+    "meetings": 23,
+    "flagged": 7,
+    "cost": {
+      "total": 3.808487929999999,
+      "base": 1.2960141899999997,
+      "extract": 2.5124737400000003,
+      "repair": 0
+    },
+    "latency": {
+      "addedMedianMs": 4915,
+      "addedP95Ms": 26796,
+      "baseMedianMs": 8103,
+      "baseP95Ms": 16112
+    },
+    "stats": {
+      "lost": {
+        "gt": 0,
+        "tp": 0,
+        "fn": 0,
+        "fp": 5,
+        "fpHigh": 0
+      },
+      "hall": {
+        "gt": 0,
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "fpHigh": 0
+      },
+      "assignee": {
+        "gt": 0,
+        "tp": 0,
+        "fn": 0,
+        "fp": 3,
+        "fpHigh": 0
+      },
+      "deadline": {
+        "gt": 2,
+        "tp": 0,
+        "fn": 2,
+        "fp": 2,
+        "fpHigh": 0
+      },
+      "condition": {
+        "gt": 1,
+        "tp": 0,
+        "fn": 1,
+        "fp": 0,
+        "fpHigh": 0
+      }
+    },
+    "missed": {
+      "lost": [],
+      "hall": [],
+      "assignee": [],
+      "deadline": [
+        "5",
+        "K4"
+      ],
+      "condition": [
+        "K4"
+      ]
+    },
+    "falseFlags": {
+      "lost": [
+        "10",
+        "2",
+        "4",
+        "K1",
+        "K2"
+      ],
+      "hall": [],
+      "assignee": [
+        "11",
+        "3",
+        "K1"
+      ],
+      "deadline": [
+        "4",
+        "K2"
+      ],
+      "condition": []
+    },
+    "categoriesBase": {
+      "lostTasks": 0,
+      "lostConditions": 1,
+      "lostDeps": 0,
+      "assigneeErrors": 0,
+      "deadlineErrors": 2,
+      "hallucinated": 0,
+      "duplicates": 0,
+      "splitParts": 1,
+      "truncationByFinishReason": 0
+    },
+    "categoriesFinal": {
+      "lostTasks": 0,
+      "lostConditions": 1,
+      "lostDeps": 0,
+      "assigneeErrors": 0,
+      "deadlineErrors": 1,
+      "hallucinated": 0,
+      "duplicates": 0,
+      "splitParts": 1,
+      "truncationByFinishReason": 0
+    },
+    "regressions": [],
+    "cleanBase": 21,
+    "cleanFinal": 22
+  }
+}

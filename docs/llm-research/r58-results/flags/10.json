@@ -1,0 +1,27 @@
+{
+ "n": "10",
+ "validatorIssues": [],
+ "flags": [
+  {
+   "flagId": "F-001",
+   "kind": "lost-task",
+   "taskIndex": null,
+   "proposal": {
+    "type": "task-add",
+    "task": {
+     "title": "Прислать приглашение",
+     "description": "приглашение пришлю",
+     "requirements": [],
+     "assignee": null,
+     "deadline": null
+    }
+   },
+   "evidence": "приглашение пришлю",
+   "message": "Поручение из транскрипта не отражено в результате: Прислать приглашение"
+  }
+ ],
+ "fixApplied": [],
+ "flagCounts": {
+  "lost-task": 1
+ }
+}

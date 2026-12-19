@@ -1,0 +1,632 @@
+{
+ "n": "5",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Итоговая планёрка перед релизом 24 декабря",
+   "participants": [
+    "Роман",
+    "Света",
+    "Виктор",
+    "Юлия",
+    "Тимур",
+    "Ким"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Релиз назначен на 24 декабря, переносить его больше нельзя.",
+    "sourceQuote": "Напоминаю, релиз назначен на 24 декабря, переносить его больше нельзя."
+   },
+   {
+    "text": "Тестирование первой очереди завершено, критических багов нет; вторую очередь закрывают послезавтра.",
+    "sourceQuote": "Тестирование первой очереди закончили, багов критических нет. Вторую очередь закрываем послезавтра."
+   },
+   {
+    "text": "Виктор перепишет раздел про новые отчёты и обновит пользовательскую документацию к четвергу.",
+    "sourceQuote": "Осталось переписать раздел про новые отчёты. Обновлю документацию к четвергу, как договаривались."
+   },
+   {
+    "text": "Каталог тарифов готов, но финальные цены утвердит финансовый отдел только после релиза; пересборка каталога с новыми ценами — после 24-го.",
+    "sourceQuote": "Каталог готов, но финальные цены утвердит финансовый отдел только после релиза."
+   },
+   {
+    "text": "У подрядчика по дизайну есть замечания по иконкам; Тимур созвонится с ним завтра в 16:00 и зафиксирует правки.",
+    "sourceQuote": "У них замечания по иконкам. Я созвонюсь с ними завтра в 16:00 и зафиксирую правки."
+   },
+   {
+    "text": "В день релиза 24 декабря дежурит вся команда поддержки, график дежурств Ким разошлёт в пятницу.",
+    "sourceQuote": "релиз 24 декабря, в этот день дежурит вся команда поддержки, график дежурств Ким разошлёт в пятницу."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Закрыть вторую очередь тестирования.",
+    "sourceQuote": "Вторую очередь закрываем послезавтра.",
+    "assigneeMention": null,
+    "deadlineMention": "послезавтра",
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Обновить пользовательскую документацию.",
+    "sourceQuote": "Обновлю документацию к четвергу, как договаривались.",
+    "assigneeMention": "Виктор",
+    "deadlineMention": "к четвергу",
+    "condition": null
+   },
+   {
+    "id": "o3",
+    "action": "Пересобрать каталог тарифов с новыми ценами.",
+    "sourceQuote": "Пересоберу каталог с новыми ценами после 24-го, когда придёт подтверждение.",
+    "assigneeMention": "Юлия",
+    "deadlineMention": "после 24-го",
+    "condition": "когда придёт подтверждение"
+   },
+   {
+    "id": "o4",
+    "action": "Созвониться с подрядчиком по дизайну.",
+    "sourceQuote": "Я созвонюсь с ними завтра в 16:00",
+    "assigneeMention": "Тимур",
+    "deadlineMention": "завтра в 16:00",
+    "condition": null
+   },
+   {
+    "id": "o5",
+    "action": "Зафиксировать правки по иконкам.",
+    "sourceQuote": "зафиксирую правки",
+    "assigneeMention": "Тимур",
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o6",
+    "action": "Дежурить в день релиза.",
+    "sourceQuote": "релиз 24 декабря, в этот день дежурит вся команда поддержки",
+    "assigneeMention": "вся команда поддержки",
+    "deadlineMention": "24 декабря",
+    "condition": null
+   },
+   {
+    "id": "o7",
+    "action": "Разослать график дежурств.",
+    "sourceQuote": "график дежурств Ким разошлёт в пятницу",
+    "assigneeMention": "Ким",
+    "deadlineMention": "в пятницу",
+    "condition": null
+   }
+  ],
+  "events": [
+   {
+    "id": "e1",
+    "description": "Релиз назначен на 24 декабря; переносить его больше нельзя. В этот день дежурит вся команда поддержки.",
+    "sourceQuote": "Напоминаю, релиз назначен на 24 декабря, переносить его больше нельзя.",
+    "logistics": [
+     "график дежурств Ким разошлёт в пятницу"
+    ]
+   },
+   {
+    "id": "e2",
+    "description": "Созвон с подрядчиком по дизайну завтра в 16:00 для фиксации правок по иконкам.",
+    "sourceQuote": "Я созвонюсь с ними завтра в 16:00 и зафиксирую правки.",
+    "logistics": []
+   },
+   {
+    "id": "e3",
+    "description": "Обсуждение мобильной версии в январе; сегодня эту тему не трогаем.",
+    "sourceQuote": "Про мобильную версию говорим в январе, сегодня не трогаем.",
+    "logistics": []
+   }
+  ],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Релиз назначен на 24 декабря; переносить его больше нельзя.",
+    "sourceQuote": "релиз назначен на 24 декабря, переносить его больше нельзя."
+   },
+   {
+    "id": "d2",
+    "text": "Виктор обновит пользовательскую документацию к четвергу.",
+    "sourceQuote": "Обновлю документацию к четвергу, как договаривались.\nРоман: Принято."
+   },
+   {
+    "id": "d3",
+    "text": "Каталог тарифов пересоберут с новыми ценами после 24 декабря, когда придёт подтверждение финансового отдела.",
+    "sourceQuote": "Пересоберу каталог с новыми ценами после 24-го, когда придёт подтверждение.\nРоман: Договорились."
+   },
+   {
+    "id": "d4",
+    "text": "Тимур созвонится с подрядчиком по дизайну завтра в 16:00 и зафиксирует правки.",
+    "sourceQuote": "Я созвонюсь с ними завтра в 16:00 и зафиксирую правки.\nРоман: Хорошо."
+   },
+   {
+    "id": "d5",
+    "text": "Вопрос мобильной версии отложен на январь; сегодня его не обсуждают.",
+    "sourceQuote": "Про мобильную версию говорим в январе, сегодня не трогаем."
+   },
+   {
+    "id": "d6",
+    "text": "24 декабря дежурит вся команда поддержки; Ким разошлёт график дежурств в пятницу.",
+    "sourceQuote": "в этот день дежурит вся команда поддержки, график дежурств Ким разошлёт в пятницу."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Закрыть вторую очередь тестирования",
+    "sourceQuote": "Вторую очередь закрываем послезавтра.",
+    "assignee": "Света",
+    "deadline": "послезавтра",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "Обновить пользовательскую документацию (переписать раздел про новые отчёты)",
+    "sourceQuote": "Осталось переписать раздел про новые отчёты. Обновлю документацию к четвергу, как договаривались.",
+    "assignee": "Виктор",
+    "deadline": "к четвергу",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a3",
+    "actionCore": "Пересобрать каталог тарифов с новыми ценами",
+    "sourceQuote": "Пересоберу каталог с новыми ценами после 24-го, когда придёт подтверждение.",
+    "assignee": "Юлия",
+    "deadline": "после 24-го",
+    "condition": "когда придёт подтверждение",
+    "dependsOn": "финальные цены утвердит финансовый отдел только после релиза"
+   },
+   {
+    "id": "a4",
+    "actionCore": "Созвониться с подрядчиками по дизайну",
+    "sourceQuote": "Я созвонюсь с ними завтра в 16:00 и зафиксирую правки.",
+    "assignee": "Тимур",
+    "deadline": "завтра в 16:00",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a5",
+    "actionCore": "Зафиксировать правки по иконкам",
+    "sourceQuote": "зафиксирую правки",
+    "assignee": "Тимур",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": "созвонюсь с ними завтра в 16:00"
+   },
+   {
+    "id": "a6",
+    "actionCore": "Разослать график дежурств",
+    "sourceQuote": "график дежурств Ким разошлёт в пятницу",
+    "assignee": "Ким",
+    "deadline": "в пятницу",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a7",
+    "actionCore": "Дежурить в день релиза",
+    "sourceQuote": "релиз 24 декабря, в этот день дежурит вся команда поддержки",
+    "assignee": "вся команда поддержки",
+    "deadline": "24 декабря",
+    "condition": null,
+    "dependsOn": null
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Релиз назначен на 24 декабря, переносить его больше нельзя.\n• Тестирование первой очереди завершено, критических багов нет; вторую очередь закрывают послезавтра.\n• Виктор перепишет раздел про новые отчёты и обновит пользовательскую документацию к четвергу.\n• Каталог тарифов готов, но финальные цены утвердит финансовый отдел только после релиза; пересборка каталога с новыми ценами — после 24-го.\n• У подрядчика по дизайну есть замечания по иконкам; Тимур созвонится с ним завтра в 16:00 и зафиксирует правки.\n• В день релиза 24 декабря дежурит вся команда поддержки, график дежурств Ким разошлёт в пятницу.",
+  "tasks": [
+   {
+    "title": "Закрыть вторую очередь тестирования.",
+    "description": "Вторую очередь закрываем послезавтра.",
+    "requirements": [],
+    "assignee": "Света",
+    "deadline": "послезавтра"
+   },
+   {
+    "title": "Обновить пользовательскую документацию.",
+    "description": "Обновлю документацию к четвергу, как договаривались.",
+    "requirements": [],
+    "assignee": "Виктор",
+    "deadline": "к четвергу"
+   },
+   {
+    "title": "Пересобрать каталог тарифов с новыми ценами.",
+    "description": "Пересоберу каталог с новыми ценами после 24-го, когда придёт подтверждение.",
+    "requirements": [
+     "когда придёт подтверждение",
+     "финальные цены утвердит финансовый отдел только после релиза"
+    ],
+    "assignee": "Юлия",
+    "deadline": "после 24-го"
+   },
+   {
+    "title": "Созвониться с подрядчиком по дизайну.",
+    "description": "Я созвонюсь с ними завтра в 16:00",
+    "requirements": [],
+    "assignee": "Тимур",
+    "deadline": "завтра в 16:00"
+   },
+   {
+    "title": "Зафиксировать правки по иконкам.",
+    "description": "зафиксирую правки",
+    "requirements": [
+     "созвонюсь с ними завтра в 16:00"
+    ],
+    "assignee": "Тимур",
+    "deadline": null
+   },
+   {
+    "title": "Разослать график дежурств.",
+    "description": "график дежурств Ким разошлёт в пятницу",
+    "requirements": [],
+    "assignee": "Ким",
+    "deadline": "в пятницу"
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "conflictId": "c1",
+   "type": "classification",
+   "taskObId": "o4",
+   "action": "Созвониться с подрядчиком по дизайну.",
+   "opinionA": "task",
+   "opinionB": "event: Созвон с подрядчиком по дизайну завтра в 16:00 для фиксации правок по иконкам. (e2)",
+   "verdict": {
+    "conflictId": "c1",
+    "resolution": "task",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "У них замечания по иконкам. Я созвонюсь с ними завтра в 16:00 и зафиксирую правки.",
+    "reason": "Тимур прямо берёт на себя действие: «созвонюсь ... и зафиксирую правки». Это обязательство выполнить созвон и зафиксировать правки, а не просто календарное событие."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c2",
+   "type": "classification",
+   "taskObId": "o5",
+   "action": "Зафиксировать правки по иконкам.",
+   "opinionA": "task",
+   "opinionB": "event: Созвон с подрядчиком по дизайну завтра в 16:00 для фиксации правок по иконкам. (e2)",
+   "verdict": {
+    "conflictId": "c2",
+    "resolution": "task",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "Тимур: У них замечания по иконкам. Я созвонюсь с ними завтра в 16:00 и зафиксирую правки.",
+    "reason": "Тимур принимает на себя обязательство созвониться и зафиксировать правки, это будущее действие, а не только календарное событие."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c3",
+   "type": "classification",
+   "taskObId": "o6",
+   "action": "Дежурить в день релиза.",
+   "opinionA": "task",
+   "opinionB": "event: Релиз назначен на 24 декабря; переносить его больше нельзя. В этот день дежурит вся команда поддержки. (e1)",
+   "verdict": {
+    "conflictId": "c3",
+    "resolution": "event",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "релиз 24 декабря, в этот день дежурит вся команда поддержки, график дежурств Ким разошлёт в пятницу.",
+    "reason": "В транскрипте дежурство команды поддержки 24 декабря заявлено как факт/календарное событие; обязательство команды дежурить отдельно не принималось. Задача касается только рассылки графика Ким в пятниц"
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c4",
+   "type": "classification",
+   "taskObId": "o7",
+   "action": "Разослать график дежурств.",
+   "opinionA": "task",
+   "opinionB": "event-logistics: график дежурств Ким разошлёт в пятницу (e1)",
+   "verdict": {
+    "conflictId": "c4",
+    "resolution": "task",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "график дежурств Ким разошлёт в пятницу",
+    "reason": "Это принятое обязательство о действии (Ким разошлёт график в пятницу), а не календарное событие; второй анализ ошибочно отнёс его к event-logistics."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c5",
+   "type": "assignee",
+   "taskObId": "o1",
+   "action": "Закрыть вторую очередь тестирования.",
+   "opinionA": "исполнитель по TASKS: —",
+   "opinionB": "исполнитель по ATTRIBUTION: Света (a1)",
+   "verdict": {
+    "conflictId": "c5",
+    "resolution": "task",
+    "assigneeMention": "Света",
+    "deadlineMention": "послезавтра",
+    "sourceQuote": "Света: Тестирование первой очереди закончили, багов критических нет. Вторую очередь закрываем послезавтра.",
+    "reason": "Света сообщает о закрытии второй очереди тестирования «послезавтра»; это принятое обязательство, исполнитель — Света."
+   },
+   "applied": true
+  }
+ ],
+ "unresolved": [],
+ "excluded": [
+  {
+   "finalId": "T-006",
+   "sourceObId": "o6",
+   "action": "Дежурить в день релиза.",
+   "verdict": {
+    "conflictId": "c3",
+    "resolution": "event",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "релиз 24 декабря, в этот день дежурит вся команда поддержки, график дежурств Ким разошлёт в пятницу.",
+    "reason": "В транскрипте дежурство команды поддержки 24 декабря заявлено как факт/календарное событие; обязательство команды дежурить отдельно не принималось. Задача касается только рассылки графика Ким в пятниц"
+   }
+  }
+ ],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Закрыть вторую очередь тестирования.",
+   "sourceQuote": "Вторую очередь закрываем послезавтра.",
+   "quoteGrounded": true,
+   "assigneeSource": "VERIFY",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Обновить пользовательскую документацию.",
+   "sourceQuote": "Обновлю документацию к четвергу, как договаривались.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o3",
+   "action": "Пересобрать каталог тарифов с новыми ценами.",
+   "sourceQuote": "Пересоберу каталог с новыми ценами после 24-го, когда придёт подтверждение.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": "финальные цены утвердит финансовый отдел только после релиза"
+  },
+  {
+   "finalId": "T-004",
+   "sourceObId": "o4",
+   "action": "Созвониться с подрядчиком по дизайну.",
+   "sourceQuote": "Я созвонюсь с ними завтра в 16:00",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-005",
+   "sourceObId": "o5",
+   "action": "Зафиксировать правки по иконкам.",
+   "sourceQuote": "зафиксирую правки",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": "созвонюсь с ними завтра в 16:00"
+  },
+  {
+   "finalId": "T-006",
+   "sourceObId": "o6",
+   "action": "Дежурить в день релиза.",
+   "sourceQuote": "релиз 24 декабря, в этот день дежурит вся команда поддержки",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-007",
+   "sourceObId": "o7",
+   "action": "Разослать график дежурств.",
+   "sourceQuote": "график дежурств Ким разошлёт в пятницу",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 600,
+   "completionTokens": 398,
+   "costRub": 0.016459300000000003,
+   "costEstimated": false,
+   "latencyMs": 379
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 678,
+   "completionTokens": 1051,
+   "costRub": 0.03865103,
+   "costEstimated": false,
+   "latencyMs": 352
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 950,
+   "completionTokens": 3412,
+   "costRub": 0.1188347,
+   "costEstimated": false,
+   "latencyMs": 403
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 829,
+   "completionTokens": 1034,
+   "costRub": 0.03888589,
+   "costEstimated": false,
+   "latencyMs": 385
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 369
+  },
+  {
+   "op": "decisions",
+   "attempt": 2,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 330
+  },
+  {
+   "op": "decisions",
+   "attempt": 3,
+   "ok": true,
+   "promptTokens": 661,
+   "completionTokens": 1115,
+   "costRub": 0.04069516,
+   "costEstimated": false,
+   "latencyMs": 369
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 361
+  },
+  {
+   "op": "attribution",
+   "attempt": 2,
+   "ok": true,
+   "promptTokens": 954,
+   "completionTokens": 1670,
+   "costRub": 0.06076024,
+   "costEstimated": false,
+   "latencyMs": 328
+  }
+ ],
+ "verifyAttempts": [
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 841,
+   "completionTokens": 412,
+   "costRub": 0.01820591,
+   "costEstimated": false,
+   "latencyMs": 373
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 836,
+   "completionTokens": 357,
+   "costRub": 0.01634511,
+   "costEstimated": false,
+   "latencyMs": 365
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 397
+  },
+  {
+   "op": "verify",
+   "attempt": 2,
+   "ok": true,
+   "promptTokens": 828,
+   "completionTokens": 542,
+   "costRub": 0.02247238,
+   "costEstimated": false,
+   "latencyMs": 404
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 819,
+   "completionTokens": 238,
+   "costRub": 0.01228619,
+   "costEstimated": false,
+   "latencyMs": 350
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 400
+  },
+  {
+   "op": "verify",
+   "attempt": 2,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 335
+  },
+  {
+   "op": "verify",
+   "attempt": 3,
+   "ok": true,
+   "promptTokens": 817,
+   "completionTokens": 522,
+   "costRub": 0.021746969999999997,
+   "costEstimated": false,
+   "latencyMs": 383
+  }
+ ],
+ "costRub": 0.40534287999999996,
+ "costEstimatedRub": 0,
+ "wallMs": 41230,
+ "perOpLatencyMs": {
+  "meta": 379,
+  "summary": 352,
+  "tasks": 403,
+  "events": 385,
+  "decisions": 369,
+  "attribution": 328
+ }
+}

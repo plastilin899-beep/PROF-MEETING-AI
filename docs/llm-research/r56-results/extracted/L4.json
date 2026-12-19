@@ -1,0 +1,52 @@
+{
+  "n": "L4",
+  "title": "Заказ ролика после согласования сметы, альтернативный срок (~560 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Посчитать и прислать смету на production-ролик",
+      "sourceQuote": "Смету на production-ролик посчитаю и пришлю до конца недели.",
+      "assigneeMention": "Ольга",
+      "deadlineMention": "до конца недели",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Оформить заказ ролика",
+      "sourceQuote": "Заказ ролика оформлю сразу после согласования сметы.",
+      "assigneeMention": "Глеб",
+      "deadlineMention": null,
+      "condition": "сразу после согласования сметы"
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Перенести заказ ролика на следующую неделю (запасной вариант)",
+      "sourceQuote": "Если смету не согласуем до пятницы — переношу заказ на следующую неделю, это запасной вариант.",
+      "assigneeMention": "Глеб",
+      "deadlineMention": "на следующую неделю",
+      "condition": "Если смету не согласуем до пятницы"
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Успеть со сметой к пятнице",
+      "sourceQuote": "Договорились, к пятнице всё успею.",
+      "assigneeMention": "Ольга",
+      "deadlineMention": "к пятнице",
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 853,
+    "completionTokens": 638,
+    "latencyMs": 3755
+  },
+  "costRub": 0.025806730000000003,
+  "totalMs": 3755,
+  "transcriptChars": 333
+}

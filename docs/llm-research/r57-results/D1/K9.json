@@ -1,0 +1,308 @@
+{
+ "n": "K9",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Верстка рассылки к конференции: сроки макета, тестовых сегментов и переводов",
+   "participants": [
+    "Кира",
+    "Максим"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Максим готовит макет письма к конференции в срок до вторника.",
+    "sourceQuote": "Максим, макет письма готовь до вторника.\nМаксим: Ок, макет будет до вторника."
+   },
+   {
+    "text": "Тестовые варианты по трём сегментам базы также должны быть собраны до вторника.",
+    "sourceQuote": "И тестовые варианты по трём сегментам базы собери в тот же срок.\nМаксим: Понял, тоже до вторника."
+   },
+   {
+    "text": "Переводы письма на английский решено не включать в текущую верстку, а сделать отдельным этапом после конференции.",
+    "sourceQuote": "Нет, переводы не успеем к верстке — сделаем уже после конференции."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Подготовить макет письма к конференции.",
+    "sourceQuote": "Максим, макет письма готовь до вторника.",
+    "assigneeMention": "Максим",
+    "deadlineMention": "до вторника",
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Собрать тестовые варианты по трём сегментам базы.",
+    "sourceQuote": "И тестовые варианты по трём сегментам базы собери в тот же срок.",
+    "assigneeMention": null,
+    "deadlineMention": "в тот же срок",
+    "condition": null
+   },
+   {
+    "id": "o3",
+    "action": "Сделать переводы письма отдельным этапом после конференции.",
+    "sourceQuote": "Хорошо, переводы отдельным этапом после конференции.",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "condition": "после конференции"
+   }
+  ],
+  "events": [],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Макет письма для рассылки к конференции подготовить до вторника.",
+    "sourceQuote": "Ок, макет будет до вторника."
+   },
+   {
+    "id": "d2",
+    "text": "Тестовые варианты письма по трём сегментам базы собрать в тот же срок — до вторника.",
+    "sourceQuote": "И тестовые варианты по трём сегментам базы собери в тот же срок."
+   },
+   {
+    "id": "d3",
+    "text": "Переводы письма на английский в текущий срок не включать — сделать их отдельным этапом после конференции.",
+    "sourceQuote": "Нет, переводы не успеем к верстке — сделаем уже после конференции."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Подготовить макет письма для рассылки к конференции",
+    "sourceQuote": "Максим, макет письма готовь до вторника.",
+    "assignee": "Максим",
+    "deadline": "до вторника",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "Собрать тестовые варианты письма по трём сегментам базы",
+    "sourceQuote": "И тестовые варианты по трём сегментам базы собери в тот же срок.",
+    "assignee": "Максим",
+    "deadline": "в тот же срок",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a3",
+    "actionCore": "Сделать переводы письма на английский отдельным этапом",
+    "sourceQuote": "Нет, переводы не успеем к верстке — сделаем уже после конференции.",
+    "assignee": null,
+    "deadline": "после конференции",
+    "condition": null,
+    "dependsOn": null
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Максим готовит макет письма к конференции в срок до вторника.\n• Тестовые варианты по трём сегментам базы также должны быть собраны до вторника.\n• Переводы письма на английский решено не включать в текущую верстку, а сделать отдельным этапом после конференции.",
+  "tasks": [
+   {
+    "title": "Подготовить макет письма к конференции.",
+    "description": "Максим, макет письма готовь до вторника.",
+    "requirements": [],
+    "assignee": "Максим",
+    "deadline": "до вторника"
+   },
+   {
+    "title": "Собрать тестовые варианты по трём сегментам базы.",
+    "description": "И тестовые варианты по трём сегментам базы собери в тот же срок.",
+    "requirements": [],
+    "assignee": "Максим",
+    "deadline": "в тот же срок"
+   },
+   {
+    "title": "Сделать переводы письма отдельным этапом после конференции.",
+    "description": "Хорошо, переводы отдельным этапом после конференции.",
+    "requirements": [
+     "после конференции"
+    ],
+    "assignee": null,
+    "deadline": "после конференции"
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "conflictId": "c1",
+   "type": "assignee",
+   "taskObId": "o2",
+   "action": "Собрать тестовые варианты по трём сегментам базы.",
+   "opinionA": "исполнитель по TASKS: —",
+   "opinionB": "исполнитель по ATTRIBUTION: Максим (a2)",
+   "verdict": {
+    "conflictId": "c1",
+    "resolution": "task",
+    "assigneeMention": "Максим",
+    "deadlineMention": "до вторника",
+    "sourceQuote": "Кира: И тестовые варианты по трём сегментам базы собери в тот же срок. Максим: Понял, тоже до вторника.",
+    "reason": "Кира поручает тестовые варианты Максиму в продолжение его задачи; Максим подтверждает выполнение до вторника."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c2",
+   "type": "deadline",
+   "taskObId": "o3",
+   "action": "Сделать переводы письма отдельным этапом после конференции.",
+   "opinionA": "срок по TASKS: —",
+   "opinionB": "срок по ATTRIBUTION: после конференции (a3)",
+   "verdict": {
+    "conflictId": "c2",
+    "resolution": "task",
+    "assigneeMention": null,
+    "deadlineMention": "после конференции",
+    "sourceQuote": "Кира: Нет, переводы не успеем к верстке — сделаем уже после конференции.\nМаксим: Хорошо, переводы отдельным этапом после конференции.",
+    "reason": "Кира перенесла переводы на этап после конференции, Максим подтвердил согласие; это принятое обязательство, а не просто событие."
+   },
+   "applied": true
+  }
+ ],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Подготовить макет письма к конференции.",
+   "sourceQuote": "Максим, макет письма готовь до вторника.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Собрать тестовые варианты по трём сегментам базы.",
+   "sourceQuote": "И тестовые варианты по трём сегментам базы собери в тот же срок.",
+   "quoteGrounded": true,
+   "assigneeSource": "VERIFY",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o3",
+   "action": "Сделать переводы письма отдельным этапом после конференции.",
+   "sourceQuote": "Хорошо, переводы отдельным этапом после конференции.",
+   "quoteGrounded": true,
+   "assigneeSource": "D3",
+   "deadlineSource": "VERIFY",
+   "dependsOn": null
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 430,
+   "completionTokens": 156,
+   "costRub": 0.0074859,
+   "costEstimated": false,
+   "latencyMs": 397
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 508,
+   "completionTokens": 276,
+   "costRub": 0.01190208,
+   "costEstimated": false,
+   "latencyMs": 406
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 780,
+   "completionTokens": 835,
+   "costRub": 0.03198905,
+   "costEstimated": false,
+   "latencyMs": 416
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 659,
+   "completionTokens": 270,
+   "costRub": 0.01250379,
+   "costEstimated": false,
+   "latencyMs": 357
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 491,
+   "completionTokens": 396,
+   "costRub": 0.01581381,
+   "costEstimated": false,
+   "latencyMs": 366
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 349
+  },
+  {
+   "op": "attribution",
+   "attempt": 2,
+   "ok": true,
+   "promptTokens": 784,
+   "completionTokens": 992,
+   "costRub": 0.03724624,
+   "costEstimated": false,
+   "latencyMs": 343
+  }
+ ],
+ "verifyAttempts": [
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 654,
+   "completionTokens": 577,
+   "costRub": 0.02271569,
+   "costEstimated": false,
+   "latencyMs": 385
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 650,
+   "completionTokens": 548,
+   "costRub": 0.0217273,
+   "costEstimated": false,
+   "latencyMs": 383
+  }
+ ],
+ "costRub": 0.16138386000000002,
+ "costEstimatedRub": 0,
+ "wallMs": 39346,
+ "perOpLatencyMs": {
+  "meta": 397,
+  "summary": 406,
+  "tasks": 416,
+  "events": 357,
+  "decisions": 366,
+  "attribution": 343
+ }
+}

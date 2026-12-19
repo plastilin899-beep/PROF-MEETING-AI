@@ -1,0 +1,561 @@
+{
+ "n": "13",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Подготовка медиаплана на первый квартал: digital, наружная реклама, бюджет и прогноз охвата",
+   "participants": [
+    "Глеб",
+    "Настя"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Настя берёт в работу подготовку медиаплана на первый квартал.",
+    "sourceQuote": "Настя, готовь медиаплан на первый квартал.\nНастя: Ок, возьму в работу."
+   },
+   {
+    "text": "В медиаплан включают digital и наружную рекламу, радио не включают.",
+    "sourceQuote": "Уточнение: в медиаплан включаем digital и наружную рекламу, радио не включаем."
+   },
+   {
+    "text": "Бюджетная рамка медиаплана — 1,2 миллиона на квартал.",
+    "sourceQuote": "Бюджетная рамка — 1,2 миллиона на квартал."
+   },
+   {
+    "text": "К медиаплану нужно приложить прогноз охвата по каждому каналу.",
+    "sourceQuote": "И к медиаплану приложи прогноз охвата по каждому каналу."
+   },
+   {
+    "text": "Черновик медиаплана показать до пятницы, финальную версию согласовать с директором на следующей неделе.",
+    "sourceQuote": "черновик покажи мне до пятницы, финальную версию согласуем с директором на следующей неделе."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Настя готовит медиаплан на первый квартал.",
+    "sourceQuote": "Настя, готовь медиаплан на первый квартал.",
+    "assigneeMention": "Настя",
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "В медиаплан включить digital и наружную рекламу, радио не включать.",
+    "sourceQuote": "Уточнение: в медиаплан включаем digital и наружную рекламу, радио не включаем.",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o3",
+    "action": "Учесть бюджетную рамку 1,2 миллиона на квартал.",
+    "sourceQuote": "Бюджетная рамка — 1,2 миллиона на квартал.",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o4",
+    "action": "Приложить к медиаплану прогноз охвата по каждому каналу.",
+    "sourceQuote": "И к медиаплану приложи прогноз охвата по каждому каналу.",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o5",
+    "action": "Показать Глебу черновик медиаплана.",
+    "sourceQuote": "черновик покажи мне до пятницы",
+    "assigneeMention": null,
+    "deadlineMention": "до пятницы",
+    "condition": null
+   },
+   {
+    "id": "o6",
+    "action": "Согласовать финальную версию медиаплана с директором.",
+    "sourceQuote": "финальную версию согласуем с директором на следующей неделе",
+    "assigneeMention": null,
+    "deadlineMention": "на следующей неделе",
+    "condition": null
+   }
+  ],
+  "events": [
+   {
+    "id": "e1",
+    "description": "Согласование финальной версии медиаплана с директором на следующей неделе",
+    "sourceQuote": "финальную версию согласуем с директором на следующей неделе.",
+    "logistics": []
+   }
+  ],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Настя готовит медиаплан на первый квартал.",
+    "sourceQuote": "Настя, готовь медиаплан на первый квартал."
+   },
+   {
+    "id": "d2",
+    "text": "В медиаплан включаем digital и наружную рекламу, радио не включаем.",
+    "sourceQuote": "в медиаплан включаем digital и наружную рекламу, радио не включаем."
+   },
+   {
+    "id": "d3",
+    "text": "Бюджетная рамка медиаплана — 1,2 миллиона рублей на квартал.",
+    "sourceQuote": "Бюджетная рамка — 1,2 миллиона на квартал."
+   },
+   {
+    "id": "d4",
+    "text": "К медиаплану приложить прогноз охвата по каждому каналу.",
+    "sourceQuote": "к медиаплану приложи прогноз охвата по каждому каналу."
+   },
+   {
+    "id": "d5",
+    "text": "Черновик медиаплана показать Глебу до пятницы, финальную версию согласовать с директором на следующей неделе.",
+    "sourceQuote": "черновик покажи мне до пятницы, финальную версию согласуем с директором на следующей неделе."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Подготовить медиаплан на первый квартал",
+    "sourceQuote": "Настя, готовь медиаплан на первый квартал.",
+    "assignee": "Настя",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "Включить в медиаплан digital и наружную рекламу, исключить радио",
+    "sourceQuote": "в медиаплан включаем digital и наружную рекламу, радио не включаем.",
+    "assignee": "Настя",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a3",
+    "actionCore": "Учесть бюджетную рамку 1,2 миллиона на квартал",
+    "sourceQuote": "Бюджетная рамка — 1,2 миллиона на квартал.",
+    "assignee": "Настя",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a4",
+    "actionCore": "Приложить к медиаплану прогноз охвата по каждому каналу",
+    "sourceQuote": "И к медиаплану приложи прогноз охвата по каждому каналу.",
+    "assignee": "Настя",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a5",
+    "actionCore": "Добавить прогноз охвата в приложение к плану",
+    "sourceQuote": "Прогноз охвата добавлю в приложение к плану.",
+    "assignee": "Настя",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a6",
+    "actionCore": "Показать черновик медиаплана Глебу",
+    "sourceQuote": "черновик покажи мне до пятницы",
+    "assignee": "Настя",
+    "deadline": "до пятницы",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a7",
+    "actionCore": "Согласовать финальную версию с директором",
+    "sourceQuote": "финальную версию согласуем с директором на следующей неделе",
+    "assignee": null,
+    "deadline": "на следующей неделе",
+    "condition": null,
+    "dependsOn": "черновик"
+   },
+   {
+    "id": "a8",
+    "actionCore": "Показать черновик в пятницу",
+    "sourceQuote": "Черновик в пятницу покажу тебе",
+    "assignee": "Настя",
+    "deadline": "в пятницу",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a9",
+    "actionCore": "Предоставить финальную версию позже",
+    "sourceQuote": "финал — потом.",
+    "assignee": "Настя",
+    "deadline": "потом",
+    "condition": null,
+    "dependsOn": "черновик"
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Настя берёт в работу подготовку медиаплана на первый квартал.\n• В медиаплан включают digital и наружную рекламу, радио не включают.\n• Бюджетная рамка медиаплана — 1,2 миллиона на квартал.\n• К медиаплану нужно приложить прогноз охвата по каждому каналу.\n• Черновик медиаплана показать до пятницы, финальную версию согласовать с директором на следующей неделе.",
+  "tasks": [
+   {
+    "title": "Настя готовит медиаплан на первый квартал.",
+    "description": "Настя, готовь медиаплан на первый квартал.",
+    "requirements": [],
+    "assignee": "Настя",
+    "deadline": null
+   },
+   {
+    "title": "В медиаплан включить digital и наружную рекламу, радио не включать.",
+    "description": "Уточнение: в медиаплан включаем digital и наружную рекламу, радио не включаем.",
+    "requirements": [],
+    "assignee": null,
+    "deadline": null
+   },
+   {
+    "title": "Учесть бюджетную рамку 1,2 миллиона на квартал.",
+    "description": "Бюджетная рамка — 1,2 миллиона на квартал.",
+    "requirements": [],
+    "assignee": null,
+    "deadline": null
+   },
+   {
+    "title": "Приложить к медиаплану прогноз охвата по каждому каналу.",
+    "description": "И к медиаплану приложи прогноз охвата по каждому каналу.",
+    "requirements": [],
+    "assignee": "Настя",
+    "deadline": null
+   },
+   {
+    "title": "Показать Глебу черновик медиаплана.",
+    "description": "черновик покажи мне до пятницы",
+    "requirements": [],
+    "assignee": "Настя",
+    "deadline": "до пятницы"
+   },
+   {
+    "title": "Согласовать финальную версию медиаплана с директором.",
+    "description": "финальную версию согласуем с директором на следующей неделе",
+    "requirements": [
+     "черновик"
+    ],
+    "assignee": null,
+    "deadline": "на следующей неделе"
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "conflictId": "c1",
+   "type": "classification",
+   "taskObId": "o6",
+   "action": "Согласовать финальную версию медиаплана с директором.",
+   "opinionA": "task",
+   "opinionB": "event: Согласование финальной версии медиаплана с директором на следующей неделе (e1)",
+   "verdict": {
+    "conflictId": "c1",
+    "resolution": "task",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "Глеб: Последнее: черновик покажи мне до пятницы, финальную версию согласуем с директором на следующей неделе.\nНастя: Черновик в пятницу пока",
+    "reason": "Глеб называет согласование финальной версии с директором на следующей неделе, Настя подтверждает: «финал — потом». Это принятое будущее действие, а не просто событие."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c2",
+   "type": "assignee",
+   "taskObId": "o2",
+   "action": "В медиаплан включить digital и наружную рекламу, радио не включать.",
+   "opinionA": "исполнитель по TASKS: —",
+   "opinionB": "исполнитель по ATTRIBUTION: Настя (a2)",
+   "verdict": null,
+   "applied": false
+  },
+  {
+   "conflictId": "c3",
+   "type": "assignee",
+   "taskObId": "o3",
+   "action": "Учесть бюджетную рамку 1,2 миллиона на квартал.",
+   "opinionA": "исполнитель по TASKS: —",
+   "opinionB": "исполнитель по ATTRIBUTION: Настя (a3)",
+   "verdict": null,
+   "applied": false
+  },
+  {
+   "conflictId": "c4",
+   "type": "assignee",
+   "taskObId": "o4",
+   "action": "Приложить к медиаплану прогноз охвата по каждому каналу.",
+   "opinionA": "исполнитель по TASKS: —",
+   "opinionB": "исполнитель по ATTRIBUTION: Настя (a4)",
+   "verdict": {
+    "conflictId": "c4",
+    "resolution": "task",
+    "assigneeMention": "Настя",
+    "deadlineMention": null,
+    "sourceQuote": "Глеб: Бюджетная рамка — 1,2 миллиона на квартал. И к медиаплану приложи прогноз охвата по каждому каналу.\nНастя: Прогноз охвата добавлю в пр",
+    "reason": "Глеб адресует задачу Насте, она подтверждает выполнение; срок для этого пункта не назван."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c5",
+   "type": "assignee",
+   "taskObId": "o5",
+   "action": "Показать Глебу черновик медиаплана.",
+   "opinionA": "исполнитель по TASKS: —",
+   "opinionB": "исполнитель по ATTRIBUTION: Настя (a6)",
+   "verdict": {
+    "conflictId": "c5",
+    "resolution": "task",
+    "assigneeMention": "Настя",
+    "deadlineMention": "до пятницы",
+    "sourceQuote": "Глеб: черновик покажи мне до пятницы... Настя: Черновик в пятницу покажу тебе, финал — потом.",
+    "reason": "Настя прямо подтверждает, что покажет черновик Глебу в пятницу, то есть берёт обязательство на себя."
+   },
+   "applied": true
+  }
+ ],
+ "unresolved": [
+  {
+   "conflictId": "c2",
+   "type": "assignee",
+   "taskObId": "o2",
+   "action": "В медиаплан включить digital и наружную рекламу, радио не включать.",
+   "opinionA": "исполнитель по TASKS: —",
+   "opinionB": "исполнитель по ATTRIBUTION: Настя (a2)",
+   "verdict": null,
+   "applied": false
+  },
+  {
+   "conflictId": "c3",
+   "type": "assignee",
+   "taskObId": "o3",
+   "action": "Учесть бюджетную рамку 1,2 миллиона на квартал.",
+   "opinionA": "исполнитель по TASKS: —",
+   "opinionB": "исполнитель по ATTRIBUTION: Настя (a3)",
+   "verdict": null,
+   "applied": false
+  }
+ ],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Настя готовит медиаплан на первый квартал.",
+   "sourceQuote": "Настя, готовь медиаплан на первый квартал.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "В медиаплан включить digital и наружную рекламу, радио не включать.",
+   "sourceQuote": "Уточнение: в медиаплан включаем digital и наружную рекламу, радио не включаем.",
+   "quoteGrounded": true,
+   "assigneeSource": "D3",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o3",
+   "action": "Учесть бюджетную рамку 1,2 миллиона на квартал.",
+   "sourceQuote": "Бюджетная рамка — 1,2 миллиона на квартал.",
+   "quoteGrounded": true,
+   "assigneeSource": "D3",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-004",
+   "sourceObId": "o4",
+   "action": "Приложить к медиаплану прогноз охвата по каждому каналу.",
+   "sourceQuote": "И к медиаплану приложи прогноз охвата по каждому каналу.",
+   "quoteGrounded": true,
+   "assigneeSource": "VERIFY",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-005",
+   "sourceObId": "o5",
+   "action": "Показать Глебу черновик медиаплана.",
+   "sourceQuote": "черновик покажи мне до пятницы",
+   "quoteGrounded": true,
+   "assigneeSource": "VERIFY",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-006",
+   "sourceObId": "o6",
+   "action": "Согласовать финальную версию медиаплана с директором.",
+   "sourceQuote": "финальную версию согласуем с директором на следующей неделе",
+   "quoteGrounded": true,
+   "assigneeSource": "D3",
+   "deadlineSource": "D6-consent",
+   "dependsOn": "черновик"
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 482,
+   "completionTokens": 102,
+   "costRub": 0.00596112,
+   "costEstimated": false,
+   "latencyMs": 380
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 560,
+   "completionTokens": 654,
+   "costRub": 0.0247845,
+   "costEstimated": false,
+   "latencyMs": 1252
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 1287
+  },
+  {
+   "op": "tasks",
+   "attempt": 2,
+   "ok": true,
+   "promptTokens": 832,
+   "completionTokens": 1485,
+   "costRub": 0.05394267,
+   "costEstimated": false,
+   "latencyMs": 338
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 711,
+   "completionTokens": 419,
+   "costRub": 0.01774906,
+   "costEstimated": false,
+   "latencyMs": 1291
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 543,
+   "completionTokens": 851,
+   "costRub": 0.031264179999999996,
+   "costEstimated": false,
+   "latencyMs": 1760
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 346
+  },
+  {
+   "op": "attribution",
+   "attempt": 2,
+   "ok": false,
+   "error": "invalid JSON",
+   "promptTokens": 836,
+   "completionTokens": 3600,
+   "costRub": 0.12449916,
+   "costEstimated": false,
+   "latencyMs": 376
+  },
+  {
+   "op": "attribution",
+   "attempt": 3,
+   "ok": true,
+   "promptTokens": 836,
+   "completionTokens": 3562,
+   "costRub": 0.12323186,
+   "costEstimated": false,
+   "latencyMs": 345
+  }
+ ],
+ "verifyAttempts": [
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 712,
+   "completionTokens": 337,
+   "costRub": 0.01501967,
+   "costEstimated": false,
+   "latencyMs": 407
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 706,
+   "completionTokens": 365,
+   "costRub": 0.01592161,
+   "costEstimated": false,
+   "latencyMs": 343
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": false,
+   "error": "invalid JSON",
+   "promptTokens": 701,
+   "completionTokens": 600,
+   "costRub": 0.02373231,
+   "costEstimated": false,
+   "latencyMs": 343
+  },
+  {
+   "op": "verify",
+   "attempt": 2,
+   "ok": true,
+   "promptTokens": 701,
+   "completionTokens": 364,
+   "costRub": 0.01586171,
+   "costEstimated": false,
+   "latencyMs": 406
+  }
+ ],
+ "costRub": 0.45196784999999995,
+ "costEstimatedRub": 0,
+ "wallMs": 76031,
+ "perOpLatencyMs": {
+  "meta": 380,
+  "summary": 1252,
+  "tasks": 338,
+  "events": 1291,
+  "decisions": 1760,
+  "attribution": 345
+ }
+}

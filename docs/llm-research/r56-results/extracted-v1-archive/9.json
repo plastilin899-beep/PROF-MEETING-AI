@@ -1,0 +1,66 @@
+{
+  "n": "9",
+  "title": "Расплывчатые формулировки (~640 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Посчитать, сколько потратили на рекламу за полгода",
+      "sourceQuote": "Лена, посчитаешь, сколько мы потратили за полгода?",
+      "speaker": "Глеб",
+      "assigneeMention": "Лена",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Посмотреть траты",
+      "sourceQuote": "Да, посмотрю траты, как разгребу текущие отчёты.",
+      "speaker": "Лена",
+      "assigneeMention": "Лена",
+      "deadlineMention": null,
+      "condition": "как разгребу текущие отчёты"
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Вернуться к чертежам по стенду",
+      "sourceQuote": "Вернусь к чертежам после праздников, сейчас горит другой проект.",
+      "speaker": "Кирилл",
+      "assigneeMention": "Кирилл",
+      "deadlineMention": "после праздников",
+      "condition": "после праздников"
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Прислать хотя бы одну идею по промо",
+      "sourceQuote": "пусть каждый пришлёт хотя бы одну идею до конца месяца, без ограничений по формату.",
+      "speaker": "Глеб",
+      "assigneeMention": "каждый",
+      "deadlineMention": "до конца месяца",
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "Пока не трогать медиаплан",
+      "sourceQuote": "Медиаплан пока не трогаем, сроки по нему появятся позже.",
+      "speaker": "Глеб",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 1075,
+    "completionTokens": 3557,
+    "latencyMs": 21239
+  },
+  "costRub": 0.12433419999999999,
+  "totalMs": 21240,
+  "transcriptChars": 543
+}

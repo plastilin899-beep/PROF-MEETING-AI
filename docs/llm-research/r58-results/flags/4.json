@@ -1,0 +1,38 @@
+{
+ "n": "4",
+ "validatorIssues": [],
+ "flags": [
+  {
+   "flagId": "F-001",
+   "kind": "deadline-condition",
+   "taskIndex": 2,
+   "proposal": {
+    "type": "deadline-to-requirement"
+   },
+   "evidence": "как только получу образцы",
+   "message": "Поле deadline выглядит условием, а не сроком: «как только получу образцы»"
+  },
+  {
+   "flagId": "F-002",
+   "kind": "lost-task",
+   "taskIndex": null,
+   "proposal": {
+    "type": "task-add",
+    "task": {
+     "title": "Подготовить стойку для примерок",
+     "description": "Стойку для примерок мы подготовим заранее.",
+     "requirements": [],
+     "assignee": "мы",
+     "deadline": "заранее"
+    }
+   },
+   "evidence": "Стойку для примерок мы подготовим заранее.",
+   "message": "Поручение из транскрипта не отражено в результате: Подготовить стойку для примерок"
+  }
+ ],
+ "fixApplied": [],
+ "flagCounts": {
+  "deadline-condition": 1,
+  "lost-task": 1
+ }
+}

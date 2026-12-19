@@ -1,0 +1,431 @@
+{
+ "A": {
+  "meetings": 23,
+  "categories": {
+   "lostTasks": 0,
+   "lostConditions": 1,
+   "lostDeps": 0,
+   "assigneeErrors": 0,
+   "deadlineErrors": 2,
+   "hallucinated": 0,
+   "duplicates": 0,
+   "splitParts": 1,
+   "truncationByFinishReason": 0
+  },
+  "cleanMeetings": 21,
+  "cleanList": [
+   "1",
+   "10",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15",
+   "2",
+   "3",
+   "4",
+   "6",
+   "7",
+   "8",
+   "9",
+   "H1",
+   "H2",
+   "H3",
+   "K1",
+   "K2",
+   "K3",
+   "K5"
+  ],
+  "problems": [
+   {
+    "n": "5",
+    "cats": [
+     "deadlineErrors=1"
+    ]
+   },
+   {
+    "n": "K4",
+    "cats": [
+     "lostConditions=1",
+     "deadlineErrors=1",
+     "splitParts=1"
+    ]
+   }
+  ]
+ },
+ "D1": {
+  "meetings": 38,
+  "categories": {
+   "lostTasks": 5,
+   "lostConditions": 27,
+   "lostDeps": 1,
+   "assigneeErrors": 8,
+   "deadlineErrors": 9,
+   "hallucinated": 33,
+   "duplicates": 8,
+   "splitParts": 14,
+   "truncationByFinishReason": 0
+  },
+  "cleanMeetings": 7,
+  "cleanList": [
+   "6",
+   "8",
+   "9",
+   "H2",
+   "K5",
+   "L3",
+   "L7"
+  ],
+  "problems": [
+   {
+    "n": "1",
+    "cats": [
+     "lostConditions=1"
+    ]
+   },
+   {
+    "n": "10",
+    "cats": [
+     "hallucinated=1",
+     "duplicates=1"
+    ]
+   },
+   {
+    "n": "11",
+    "cats": [
+     "lostConditions=5",
+     "assigneeErrors=1",
+     "deadlineErrors=1",
+     "splitParts=1"
+    ]
+   },
+   {
+    "n": "12",
+    "cats": [
+     "lostConditions=5",
+     "deadlineErrors=1",
+     "hallucinated=3",
+     "splitParts=4"
+    ]
+   },
+   {
+    "n": "13",
+    "cats": [
+     "lostTasks=1",
+     "deadlineErrors=1",
+     "hallucinated=5"
+    ]
+   },
+   {
+    "n": "14",
+    "cats": [
+     "lostConditions=1",
+     "hallucinated=1",
+     "splitParts=1"
+    ]
+   },
+   {
+    "n": "15",
+    "cats": [
+     "lostConditions=1",
+     "deadlineErrors=1",
+     "duplicates=1",
+     "splitParts=1"
+    ]
+   },
+   {
+    "n": "2",
+    "cats": [
+     "assigneeErrors=1",
+     "hallucinated=1"
+    ]
+   },
+   {
+    "n": "3",
+    "cats": [
+     "assigneeErrors=2"
+    ]
+   },
+   {
+    "n": "4",
+    "cats": [
+     "assigneeErrors=1",
+     "deadlineErrors=1"
+    ]
+   },
+   {
+    "n": "5",
+    "cats": [
+     "lostTasks=1",
+     "lostConditions=1",
+     "hallucinated=2"
+    ]
+   },
+   {
+    "n": "7",
+    "cats": [
+     "hallucinated=1"
+    ]
+   },
+   {
+    "n": "H1",
+    "cats": [
+     "lostConditions=3",
+     "hallucinated=2",
+     "splitParts=1"
+    ]
+   },
+   {
+    "n": "H3",
+    "cats": [
+     "lostConditions=2",
+     "splitParts=1"
+    ]
+   },
+   {
+    "n": "K1",
+    "cats": [
+     "assigneeErrors=1",
+     "hallucinated=1"
+    ]
+   },
+   {
+    "n": "K10",
+    "cats": [
+     "lostDeps=1",
+     "hallucinated=1"
+    ]
+   },
+   {
+    "n": "K2",
+    "cats": [
+     "lostConditions=1",
+     "deadlineErrors=1",
+     "hallucinated=2",
+     "splitParts=1"
+    ]
+   },
+   {
+    "n": "K3",
+    "cats": [
+     "duplicates=1"
+    ]
+   },
+   {
+    "n": "K4",
+    "cats": [
+     "lostConditions=1",
+     "splitParts=1"
+    ]
+   },
+   {
+    "n": "K6",
+    "cats": [
+     "lostTasks=1",
+     "lostConditions=1",
+     "deadlineErrors=1",
+     "hallucinated=4",
+     "duplicates=1",
+     "splitParts=1"
+    ]
+   },
+   {
+    "n": "K7",
+    "cats": [
+     "lostConditions=3",
+     "splitParts=1"
+    ]
+   },
+   {
+    "n": "K8",
+    "cats": [
+     "lostConditions=2",
+     "splitParts=1"
+    ]
+   },
+   {
+    "n": "K9",
+    "cats": [
+     "lostTasks=1",
+     "deadlineErrors=1",
+     "hallucinated=1"
+    ]
+   },
+   {
+    "n": "L1",
+    "cats": [
+     "assigneeErrors=1",
+     "duplicates=1"
+    ]
+   },
+   {
+    "n": "L10",
+    "cats": [
+     "duplicates=1"
+    ]
+   },
+   {
+    "n": "L2",
+    "cats": [
+     "lostTasks=1",
+     "hallucinated=1",
+     "duplicates=2"
+    ]
+   },
+   {
+    "n": "L4",
+    "cats": [
+     "hallucinated=2"
+    ]
+   },
+   {
+    "n": "L5",
+    "cats": [
+     "hallucinated=1"
+    ]
+   },
+   {
+    "n": "L6",
+    "cats": [
+     "hallucinated=1"
+    ]
+   },
+   {
+    "n": "L8",
+    "cats": [
+     "assigneeErrors=1",
+     "hallucinated=1"
+    ]
+   },
+   {
+    "n": "L9",
+    "cats": [
+     "deadlineErrors=1",
+     "hallucinated=2"
+    ]
+   }
+  ]
+ },
+ "sharedAD": {
+  "count": 23,
+  "aWins": 17,
+  "dWins": 1,
+  "detail": [
+   {
+    "n": "1",
+    "aBad": 0,
+    "dBad": 1
+   },
+   {
+    "n": "10",
+    "aBad": 0,
+    "dBad": 2
+   },
+   {
+    "n": "11",
+    "aBad": 0,
+    "dBad": 8
+   },
+   {
+    "n": "12",
+    "aBad": 0,
+    "dBad": 13
+   },
+   {
+    "n": "13",
+    "aBad": 0,
+    "dBad": 7
+   },
+   {
+    "n": "14",
+    "aBad": 0,
+    "dBad": 3
+   },
+   {
+    "n": "15",
+    "aBad": 0,
+    "dBad": 4
+   },
+   {
+    "n": "2",
+    "aBad": 0,
+    "dBad": 2
+   },
+   {
+    "n": "3",
+    "aBad": 0,
+    "dBad": 2
+   },
+   {
+    "n": "4",
+    "aBad": 0,
+    "dBad": 2
+   },
+   {
+    "n": "5",
+    "aBad": 1,
+    "dBad": 4
+   },
+   {
+    "n": "6",
+    "aBad": 0,
+    "dBad": 0
+   },
+   {
+    "n": "7",
+    "aBad": 0,
+    "dBad": 1
+   },
+   {
+    "n": "8",
+    "aBad": 0,
+    "dBad": 0
+   },
+   {
+    "n": "9",
+    "aBad": 0,
+    "dBad": 0
+   },
+   {
+    "n": "H1",
+    "aBad": 0,
+    "dBad": 6
+   },
+   {
+    "n": "H2",
+    "aBad": 0,
+    "dBad": 0
+   },
+   {
+    "n": "H3",
+    "aBad": 0,
+    "dBad": 3
+   },
+   {
+    "n": "K1",
+    "aBad": 0,
+    "dBad": 2
+   },
+   {
+    "n": "K2",
+    "aBad": 0,
+    "dBad": 5
+   },
+   {
+    "n": "K3",
+    "aBad": 0,
+    "dBad": 1
+   },
+   {
+    "n": "K4",
+    "aBad": 3,
+    "dBad": 2
+   },
+   {
+    "n": "K5",
+    "aBad": 0,
+    "dBad": 0
+   }
+  ]
+ }
+}

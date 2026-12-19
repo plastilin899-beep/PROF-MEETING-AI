@@ -1,0 +1,21 @@
+{
+ "n": "K5",
+ "validatorIssues": [],
+ "flags": [
+  {
+   "flagId": "F-001",
+   "kind": "duplicate-candidate",
+   "taskIndex": 3,
+   "otherIndex": 2,
+   "proposal": {
+    "type": "merge"
+   },
+   "evidence": "Передать копию договора в ИТ-отдел ↔ Выдать доступы новому управляющему филиалом",
+   "message": "Задачи похожи до дубликата: №3 и №4"
+  }
+ ],
+ "fixApplied": [],
+ "flagCounts": {
+  "duplicate-candidate": 1
+ }
+}

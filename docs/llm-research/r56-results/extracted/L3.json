@@ -1,0 +1,43 @@
+{
+  "n": "L3",
+  "title": "Доработка при условии выгрузки аналитики (~520 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Виктор берётся за доработку мобильной версии при условии получения квартальной аналитики о",
+      "sourceQuote": "По мобильной версии готов взяться, но доработаю её при условии, что вы вышлете аналитику за квартал",
+      "assigneeMention": "Виктор",
+      "deadlineMention": null,
+      "condition": "при условии, что вы вышлете аналитику за квартал"
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Света выгружает квартальную аналитику",
+      "sourceQuote": "Выгружу квартальную аналитику завтра",
+      "assigneeMention": "Света",
+      "deadlineMention": "завтра",
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Виктор начинает доработку мобильной версии после получения выгрузки",
+      "sourceQuote": "тогда жду выгрузку и начинаю доработку",
+      "assigneeMention": "Виктор",
+      "deadlineMention": null,
+      "condition": "тогда жду выгрузку"
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 875,
+    "completionTokens": 669,
+    "latencyMs": 5437
+  },
+  "costRub": 0.0269574,
+  "totalMs": 5437,
+  "transcriptChars": 372
+}

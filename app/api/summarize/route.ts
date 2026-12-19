@@ -5,9 +5,11 @@ import {
   type ApiErrorBody,
   type ApiErrorCode,
 } from "@/lib/errors";
-import { LlmError, summarizeWithLlm } from "@/lib/llm";
+import { LlmError, repairWithLlm, summarizeWithLlm } from "@/lib/llm";
 import { checkRateLimit, getRateLimitConfig } from "@/lib/rate-limit";
+import { buildReviewFlags } from "@/lib/review-text";
 import { MAX_INPUT_CHARS, meetingInputSchema } from "@/lib/schemas";
+import { isValidationEnabled, outcomeToApiField, runValidation } from "@/lib/validation";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -115,12 +117,45 @@ export async function POST(request: Request) {
       );
     }
 
-    const result = await summarizeWithLlm(parsedInput.data.text);
+    const baseResult = await summarizeWithLlm(parsedInput.data.text);
 
-    return NextResponse.json(result, {
-      status: 200,
-      headers: { "Cache-Control": "no-store" },
-    });
+    // Поствалидация (R5.5): Tier 1 — детерминированные правки, Tier 2 —
+    // точечная LLM-коррекция с guard-диффом. При неудачной коррекции
+    // возвращается исходный результат со статусом unresolved. Отключается
+    // переменной окружения VALIDATION_DISABLED.
+    let result = baseResult;
+    let validationField: ReturnType<typeof outcomeToApiField> | undefined;
+    if (isValidationEnabled()) {
+      const outcome = await runValidation(parsedInput.data.text, baseResult, {
+        repair: repairWithLlm,
+      });
+      result = outcome.result;
+      validationField = outcomeToApiField(outcome);
+      if (outcome.status === "unresolved") {
+        console.error(
+          "[summarize] validation unresolved:",
+          outcome.repairRejectedReason ?? "high issues remain",
+          outcome.remainingIssues.map((i) => i.code).join(","),
+        );
+      }
+    }
+
+    // Детектор «зависимость → задача» (R5.11): помечает задачи, похожие на
+    // условие или внешнюю зависимость. Задачи не удаляются и не изменяются —
+    // блок «Требует проверки» в UI формируется по reviewFlags (0 ₽, без LLM).
+    const reviewFlags = buildReviewFlags(result.tasks, parsedInput.data.text);
+
+    return NextResponse.json(
+      {
+        ...result,
+        reviewFlags,
+        ...(validationField ? { validation: validationField } : {}),
+      },
+      {
+        status: 200,
+        headers: { "Cache-Control": "no-store" },
+      },
+    );
   } catch (error) {
     if (error instanceof LlmError) {
       switch (error.code) {

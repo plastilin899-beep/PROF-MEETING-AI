@@ -1,14 +1,16 @@
 import "server-only";
 
-import Anthropic from "@anthropic-ai/sdk";
-import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+import { z } from "zod";
 
 import { SYSTEM_PROMPT } from "./prompt";
+import { REPAIR_PROMPT, repairUserMessage } from "./repair";
 import {
   llmMeetingResultSchema,
   normalizeModelResult,
   type MeetingResult,
 } from "./schemas";
+import type { RepairFn } from "./validation";
+import type { ValidationIssue } from "./validate";
 
 export type LlmErrorCode =
   | "CONFIG"
@@ -26,50 +28,148 @@ export class LlmError extends Error {
   }
 }
 
-const DEFAULT_MODEL = "claude-opus-5-5";
+const ROUTERAI_CHAT_URL = "https://routerai.ru/api/v1/chat/completions";
+const DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash-1214";
 const REQUEST_TIMEOUT_MS = 30_000;
+const MAX_ATTEMPTS = 3;
+const RETRY_DELAY_MS = 700;
+
+type JsonObject = { [key: string]: unknown };
 
 /**
- * Один вызов языковой модели со structured outputs.
- * Ключ читается только на сервере и никогда не возвращается клиенту.
+ * Строгая JSON Schema: режим structured outputs у OpenAI-совместимых
+ * провайдеров требует additionalProperties: false на каждом объекте,
+ * Zod сам этого не добавляет.
  */
-export async function summarizeWithLlm(text: string): Promise<MeetingResult> {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) {
-    throw new LlmError("CONFIG", "ANTHROPIC_API_KEY is not configured");
+function makeStrict(schema: JsonObject): JsonObject {
+  const out: JsonObject = { ...schema };
+  if (out.type === "object") {
+    out.additionalProperties = false;
+    const props = out.properties;
+    if (props && typeof props === "object" && !Array.isArray(props)) {
+      const next: JsonObject = {};
+      for (const [key, value] of Object.entries(props)) {
+        next[key] =
+          value && typeof value === "object"
+            ? makeStrict(value as JsonObject)
+            : value;
+      }
+      out.properties = next;
+    }
   }
+  if (Array.isArray(out.items)) {
+    out.items = out.items.map((value) =>
+      value && typeof value === "object" ? makeStrict(value as JsonObject) : value,
+    );
+  } else if (out.items && typeof out.items === "object") {
+    out.items = makeStrict(out.items as JsonObject);
+  }
+  for (const key of ["anyOf", "oneOf", "allOf", "prefixItems"] as const) {
+    if (Array.isArray(out[key])) {
+      out[key] = (out[key] as unknown[]).map((value) =>
+        value && typeof value === "object" ? makeStrict(value as JsonObject) : value,
+      );
+    }
+  }
+  for (const key of ["$defs", "definitions"] as const) {
+    const defs = out[key];
+    if (defs && typeof defs === "object" && !Array.isArray(defs)) {
+      const next: JsonObject = {};
+      for (const [defKey, value] of Object.entries(defs)) {
+        next[defKey] =
+          value && typeof value === "object"
+            ? makeStrict(value as JsonObject)
+            : value;
+      }
+      out[key] = next;
+    }
+  }
+  return out;
+}
 
-  const client = new Anthropic({
-    apiKey,
-    timeout: REQUEST_TIMEOUT_MS,
-    maxRetries: 1,
-  });
+/**
+ * Один HTTP-вызов модели со structured outputs: транспорт, разбор и строгая
+ * валидация ответа. Используется базовым анализом и коррекцией (R5.5).
+ * Ключ читается только на сервере и никогда не возвращается клиенту.
+ * Модель задаётся переменной окружения LLM_MODEL без изменения кода.
+ */
+async function callChatOnce(
+  apiKey: string,
+  model: string,
+  messages: Array<{ role: "system" | "user"; content: string }>,
+): Promise<MeetingResult> {
+  const responseSchema = makeStrict(
+    z.toJSONSchema(llmMeetingResultSchema) as JsonObject,
+  );
 
-  try {
-    const response = await client.messages.parse({
-      model: process.env.ANTHROPIC_MODEL || DEFAULT_MODEL,
-      max_tokens: 8_000,
-      system: SYSTEM_PROMPT,
-      messages: [
-        {
-          role: "user",
-          content: `<transcript>\n${text}\n</transcript>`,
-        },
-      ],
-      output_config: {
-        effort: "low",
-        format: zodOutputFormat(llmMeetingResultSchema),
+  const requestBody = {
+    model,
+    max_tokens: 8_000,
+    messages,
+    response_format: {
+      type: "json_schema",
+      json_schema: {
+        name: "meeting_result",
+        strict: true,
+        schema: responseSchema,
       },
+    },
+  };
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    const response = await fetch(ROUTERAI_CHAT_URL, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(requestBody),
+      signal: controller.signal,
     });
 
-    if (!response.parsed_output) {
+    if (!response.ok) {
+      const status = response.status;
+      if (status === 400 || status === 401 || status === 403 || status === 404) {
+        throw new LlmError(
+          "CONFIG",
+          `Provider rejected the request (${status})`,
+        );
+      }
+      if (status === 408 || status === 409 || status === 429 || status >= 500) {
+        throw new LlmError(
+          "MODEL_UNAVAILABLE",
+          `Provider is temporarily unavailable (${status})`,
+        );
+      }
+      throw new LlmError("MODEL_UNAVAILABLE", `Provider error (${status})`);
+    }
+
+    const payload = (await response.json()) as {
+      choices?: Array<{ message?: { content?: string | null } }>;
+    };
+    const content = payload.choices?.[0]?.message?.content;
+    if (typeof content !== "string" || content.trim() === "") {
       throw new LlmError(
         "INVALID_MODEL_OUTPUT",
-        `Model response did not match the schema (stop_reason: ${response.stop_reason})`,
+        "Model response did not include message content",
       );
     }
 
-    const normalized = normalizeModelResult(response.parsed_output);
+    let raw: unknown;
+    try {
+      raw = JSON.parse(content);
+    } catch {
+      throw new LlmError("INVALID_MODEL_OUTPUT", "Model response is not valid JSON");
+    }
+
+    const parsedModelResult = llmMeetingResultSchema.safeParse(raw);
+    if (!parsedModelResult.success) {
+      throw new LlmError("INVALID_MODEL_OUTPUT", "Model response failed validation");
+    }
+
+    const normalized = normalizeModelResult(parsedModelResult.data);
     if (!normalized.success) {
       throw new LlmError("INVALID_MODEL_OUTPUT", "Model response failed validation");
     }
@@ -77,26 +177,80 @@ export async function summarizeWithLlm(text: string): Promise<MeetingResult> {
     return normalized.data;
   } catch (error) {
     if (error instanceof LlmError) throw error;
-
-    if (error instanceof Anthropic.APIConnectionTimeoutError) {
+    if (error instanceof Error && error.name === "AbortError") {
       throw new LlmError("MODEL_TIMEOUT", "Provider request timed out");
     }
-
-    if (error instanceof Anthropic.APIError) {
-      const status = error.status ?? 0;
-      if (status === 400 || status === 401 || status === 403 || status === 404) {
-        throw new LlmError("CONFIG", `Provider rejected the request (${status})`);
-      }
-      throw new LlmError(
-        "MODEL_UNAVAILABLE",
-        `Provider is temporarily unavailable (${status || "network"})`,
-      );
-    }
-
-    if (error instanceof Anthropic.APIConnectionError) {
-      throw new LlmError("MODEL_UNAVAILABLE", "Could not connect to provider");
-    }
-
-    throw error;
+    throw new LlmError("MODEL_UNAVAILABLE", "Could not connect to provider");
+  } finally {
+    clearTimeout(timer);
   }
 }
+
+function getApiKey(): string {
+  const apiKey = process.env.ROUTERAI_API_KEY;
+  if (!apiKey) {
+    throw new LlmError("CONFIG", "ROUTERAI_API_KEY is not configured");
+  }
+  return apiKey;
+}
+
+/**
+ * Базовый анализ встречи: один вызов модели через RouterAI с ретраями
+ * (пауза растёт с номером попытки: 700 мс, затем 1400 мс — короткие сетевые
+ * сбои роутера провайдера обычно проходят за это время).
+ */
+export async function summarizeWithLlm(text: string): Promise<MeetingResult> {
+  const apiKey = getApiKey();
+  const model = process.env.LLM_MODEL || DEFAULT_MODEL;
+
+  let lastError: unknown = null;
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+    if (attempt > 1) {
+      await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS * (attempt - 1)));
+    }
+    try {
+      return await callChatOnce(apiKey, model, [
+        { role: "system", content: SYSTEM_PROMPT },
+        { role: "user", content: `<transcript>\n${text}\n</transcript>` },
+      ]);
+    } catch (error) {
+      if (error instanceof LlmError) {
+        // Повтор уместен для временной недоступности и для невалидного
+        // ответа: на следующей попытке модель может уложиться в лимиты
+        // контракта. CONFIG (ключ, некорректный запрос) не повторяем.
+        if (error.code === "CONFIG") {
+          throw error;
+        }
+        lastError = error;
+        continue;
+      }
+      lastError = error;
+    }
+  }
+
+  throw lastError instanceof LlmError
+    ? lastError
+    : new LlmError("MODEL_UNAVAILABLE", "Provider is temporarily unavailable");
+}
+
+/**
+ * Точечная LLM-коррекция проблемного результата (R5.5 Tier 2): ровно одна
+ * попытка, без ретраев. Любая неудача — null: конвейер вернёт исходный
+ * результат со статусом unresolved, правильные поручения не изменятся.
+ */
+export const repairWithLlm: RepairFn = async (
+  transcript: string,
+  result: MeetingResult,
+  issues: ValidationIssue[],
+): Promise<MeetingResult | null> => {
+  const apiKey = getApiKey();
+  const model = process.env.LLM_MODEL || DEFAULT_MODEL;
+  try {
+    return await callChatOnce(apiKey, model, [
+      { role: "system", content: REPAIR_PROMPT },
+      { role: "user", content: repairUserMessage(transcript, result, issues) },
+    ]);
+  } catch {
+    return null;
+  }
+};

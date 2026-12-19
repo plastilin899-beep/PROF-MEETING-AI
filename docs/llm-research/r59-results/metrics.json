@@ -1,0 +1,110 @@
+{
+ "perMeeting": [
+  {
+   "n": "K4",
+   "a": "lostConditions=1,deadlineErrors=1,splitParts=1",
+   "deepseek": "lostConditions=1,splitParts=1",
+   "sonnet": "lostConditions=1,splitParts=1",
+   "sonnetWorseThanA": []
+  },
+  {
+   "n": "4",
+   "a": "чисто",
+   "deepseek": "assigneeErrors=1,deadlineErrors=1",
+   "sonnet": "чисто",
+   "sonnetWorseThanA": []
+  },
+  {
+   "n": "L7",
+   "a": "чисто",
+   "deepseek": "deadlineErrors=1",
+   "sonnet": "deadlineErrors=1",
+   "sonnetWorseThanA": [
+    "deadlineErrors"
+   ]
+  },
+  {
+   "n": "K2",
+   "a": "чисто",
+   "deepseek": "чисто",
+   "sonnet": "deadlineErrors=1",
+   "sonnetWorseThanA": [
+    "deadlineErrors"
+   ]
+  }
+ ],
+ "dA2": true,
+ "dA3": false,
+ "fp": {
+  "4": "reject",
+  "L7": "apply",
+  "K2": "apply"
+ },
+ "reqDrops": [],
+ "flags": [
+  {
+   "n": "K4",
+   "flagId": "F-001",
+   "kind": "deadline-condition",
+   "sonnet": "apply",
+   "quoteOk": true,
+   "deepseek": "apply",
+   "sonnetReason": "В транскрипте нет календарного срока для проверки справочников — только условие-триггер, поэтому его место в требованиях.",
+   "deepseekReason": "В транскрипте указано условие «когда интеграция заработает», а не конкретный срок; перенос условия в требования и обнуление deadline обоснованы."
+  },
+  {
+   "n": "K4",
+   "flagId": "F-002",
+   "kind": "split-candidate",
+   "sonnet": "reject",
+   "quoteOk": true,
+   "deepseek": "reject",
+   "sonnetReason": "Это отдельное самостоятельное поручение Риты Вере, а не под-действие интеграции: в транскрипте оно дано отдельной репликой после согласования сроков.",
+   "deepseekReason": "Поручение о списке расхождений дано отдельной репликой как самостоятельное действие Веrы; в транскрипте нет указания, что оно под-действие задачи по интеграции с 1С."
+  },
+  {
+   "n": "4",
+   "flagId": "F-001",
+   "kind": "deadline-condition",
+   "sonnet": "reject",
+   "quoteOk": true,
+   "deepseek": "apply",
+   "sonnetReason": "Фраза задаёт триггерное условие исполнения, уже отражённое в требованиях; оснований менять текущую формулировку срока в транскрипте нет.",
+   "deepseekReason": "В транскрипте нет календарного срока: «как только получу образцы» — условие начала работы, а не дата; перенос в требования обоснован."
+  },
+  {
+   "n": "L7",
+   "flagId": "F-001",
+   "kind": "deadline-condition",
+   "sonnet": "apply",
+   "quoteOk": true,
+   "deepseek": "apply",
+   "sonnetReason": "В транскрипте нет календарного срока: названо лишь условие получения после аудита, поэтому deadline следует обнулить, а условие перенести в требования.",
+   "deepseekReason": "В транскрипте названо не дата, а условие получения сертификата; оно уже перенесено в требования, конкретный срок не установлен — deadline следует обнулить."
+  },
+  {
+   "n": "K2",
+   "flagId": "F-001",
+   "kind": "deadline-lost",
+   "sonnet": "apply",
+   "quoteOk": true,
+   "deepseek": "reject",
+   "sonnetReason": "Демо-стенд нужен ко вторнику: «Во вторник показываем продукт», поручение Кириллу готовить стенд к этому показу. В задаче срок «—», то есть потерян.",
+   "deepseekReason": "«Во вторник» — дата показа продукта, а не назначенный срок подготовки демо-стенда; срок исполнения задачи в транскрипте не задан."
+  }
+ ],
+ "economics": {
+  "spent": 11.431622399999998,
+  "attempts": 8,
+  "retries": 2,
+  "wallSec": 278.238
+ },
+ "criteria": {
+  "knownDefectsBothFixed": false,
+  "fpAllRejected": false,
+  "zeroRegressions": false,
+  "requirementsPreserved": true,
+  "quotesValid": true
+ },
+ "verdict": "FAIL"
+}

@@ -1,0 +1,207 @@
+{
+ "D1": {
+  "meetings": 38,
+  "full": 38,
+  "partial": 0,
+  "costRub": 10.976,
+  "costEstimatedRub": 0,
+  "attemptsTotal": 327,
+  "retries": 44,
+  "categoriesFinal": {
+   "lostTasks": 5,
+   "lostConditions": 27,
+   "lostDeps": 1,
+   "assigneeErrors": 8,
+   "deadlineErrors": 9,
+   "hallucinated": 33,
+   "duplicates": 8,
+   "splitParts": 14,
+   "truncationByFinishReason": 0
+  },
+  "categoriesD3Only": {
+   "lostTasks": 5,
+   "lostConditions": 28,
+   "lostDeps": 1,
+   "assigneeErrors": 13,
+   "deadlineErrors": 8,
+   "hallucinated": 37,
+   "duplicates": 10,
+   "splitParts": 17,
+   "truncationByFinishReason": 0
+  },
+  "cleanMeetings": 7,
+  "cleanList": [
+   "6",
+   "8",
+   "9",
+   "H2",
+   "K5",
+   "L3",
+   "L7"
+  ],
+  "problemMeetings": [
+   "10",
+   "12",
+   "13",
+   "14",
+   "2",
+   "5",
+   "7",
+   "H1",
+   "K1",
+   "K10",
+   "K2",
+   "K6",
+   "K9",
+   "L2",
+   "L4",
+   "L5",
+   "L6",
+   "L8",
+   "L9"
+  ],
+  "missed": {
+   "lostConditions": [
+    "1: lostConditions",
+    "11: lostConditions",
+    "12: lostConditions",
+    "14: lostConditions",
+    "15: lostConditions",
+    "5: lostConditions",
+    "H1: lostConditions",
+    "H3: lostConditions",
+    "K2: lostConditions",
+    "K4: lostConditions",
+    "K6: lostConditions",
+    "K7: lostConditions",
+    "K8: lostConditions"
+   ],
+   "hallucinated": [
+    "10: hallucinated",
+    "12: hallucinated",
+    "13: hallucinated",
+    "14: hallucinated",
+    "2: hallucinated",
+    "5: hallucinated",
+    "7: hallucinated",
+    "H1: hallucinated",
+    "K1: hallucinated",
+    "K10: hallucinated",
+    "K2: hallucinated",
+    "K6: hallucinated",
+    "K9: hallucinated",
+    "L2: hallucinated",
+    "L4: hallucinated",
+    "L5: hallucinated",
+    "L6: hallucinated",
+    "L8: hallucinated",
+    "L9: hallucinated"
+   ],
+   "duplicates": [
+    "10: duplicates",
+    "15: duplicates",
+    "K3: duplicates",
+    "K6: duplicates",
+    "L1: duplicates",
+    "L10: duplicates",
+    "L2: duplicates"
+   ],
+   "assigneeErrors": [
+    "11: assigneeErrors",
+    "2: assigneeErrors",
+    "3: assigneeErrors",
+    "4: assigneeErrors",
+    "K1: assigneeErrors",
+    "L1: assigneeErrors",
+    "L8: assigneeErrors"
+   ],
+   "deadlineErrors": [
+    "11: deadlineErrors",
+    "12: deadlineErrors",
+    "13: deadlineErrors",
+    "15: deadlineErrors",
+    "4: deadlineErrors",
+    "K2: deadlineErrors",
+    "K6: deadlineErrors",
+    "K9: deadlineErrors",
+    "L9: deadlineErrors"
+   ],
+   "splitParts": [
+    "11: splitParts",
+    "12: splitParts",
+    "14: splitParts",
+    "15: splitParts",
+    "H1: splitParts",
+    "H3: splitParts",
+    "K2: splitParts",
+    "K4: splitParts",
+    "K6: splitParts",
+    "K7: splitParts",
+    "K8: splitParts"
+   ],
+   "lostTasks": [
+    "13: lostTasks",
+    "5: lostTasks",
+    "K6: lostTasks",
+    "K9: lostTasks",
+    "L2: lostTasks"
+   ],
+   "lostDeps": [
+    "K10: lostDeps"
+   ]
+  },
+  "grounding": {
+   "summary": "168/169 (99%)",
+   "events": "23/23 (100%)",
+   "eventLogistics": "6/6 (100%)",
+   "decisions": "116/116 (100%)"
+  },
+  "d6": {
+   "matched": 144,
+   "obligations": 147,
+   "assigneeConsent": 108,
+   "assigneeConflict": 22,
+   "deadlineConsent": 76,
+   "deadlineConflict": 13
+  },
+  "verify": {
+   "conflictsByType": {
+    "classification": 25,
+    "assignee": 21,
+    "deadline": 12
+   },
+   "verdictsByResolution": {
+    "task": 49,
+    "event": 5,
+    "info": 1
+   },
+   "unresolved": 3,
+   "excluded": 4
+  },
+  "assembly": {
+   "deduped": 6,
+   "tasksOverflow": 0
+  },
+  "trace": {
+   "total": 141,
+   "grounded": 141,
+   "groundedRate": 1,
+   "sources": {
+    "assignee:D6-consent": 103,
+    "deadline:D6-consent": 73,
+    "assignee:VERIFY": 17,
+    "deadline:VERIFY": 11,
+    "deadline:D3": 57,
+    "assignee:D3": 21
+   }
+  },
+  "validator": {
+   "meetingsWithIssues": 0,
+   "byCode": {}
+  },
+  "latency": {
+   "medianMs": 23322,
+   "p95Ms": 78343
+  }
+ }
+}

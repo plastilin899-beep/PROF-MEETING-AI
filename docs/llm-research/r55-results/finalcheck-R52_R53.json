@@ -1,0 +1,173 @@
+{
+  "runs": [
+    "R52",
+    "R53"
+  ],
+  "out": {
+    "R52": {
+      "base": {
+        "lostTasks": 1,
+        "lostConditions": 1,
+        "lostDeps": 0,
+        "assigneeErrors": 0,
+        "deadlineErrors": 2,
+        "hallucinated": 2,
+        "duplicates": 1,
+        "splitParts": 1,
+        "truncationByFinishReason": 0
+      },
+      "final": {
+        "lostTasks": 1,
+        "lostConditions": 1,
+        "lostDeps": 0,
+        "assigneeErrors": 0,
+        "deadlineErrors": 2,
+        "hallucinated": 2,
+        "duplicates": 1,
+        "splitParts": 1,
+        "truncationByFinishReason": 0
+      },
+      "meetings": 38,
+      "finalOk": 33
+    },
+    "R53": {
+      "base": {
+        "lostTasks": 1,
+        "lostConditions": 1,
+        "lostDeps": 0,
+        "assigneeErrors": 0,
+        "deadlineErrors": 3,
+        "hallucinated": 0,
+        "duplicates": 1,
+        "splitParts": 1,
+        "truncationByFinishReason": 0
+      },
+      "final": {
+        "lostTasks": 1,
+        "lostConditions": 1,
+        "lostDeps": 0,
+        "assigneeErrors": 0,
+        "deadlineErrors": 3,
+        "hallucinated": 0,
+        "duplicates": 1,
+        "splitParts": 1,
+        "truncationByFinishReason": 0
+      },
+      "meetings": 38,
+      "finalOk": 33
+    }
+  },
+  "details": [
+    {
+      "run": "R52",
+      "n": "5",
+      "base": [
+        "deadlineErrors=1"
+      ],
+      "final": [
+        "deadlineErrors=1"
+      ]
+    },
+    {
+      "run": "R52",
+      "n": "K4",
+      "base": [
+        "lostConditions=1",
+        "splitParts=1"
+      ],
+      "final": [
+        "lostConditions=1",
+        "splitParts=1"
+      ]
+    },
+    {
+      "run": "R52",
+      "n": "K6",
+      "base": [
+        "lostTasks=1",
+        "deadlineErrors=1",
+        "hallucinated=1"
+      ],
+      "final": [
+        "lostTasks=1",
+        "deadlineErrors=1",
+        "hallucinated=1"
+      ]
+    },
+    {
+      "run": "R52",
+      "n": "L8",
+      "base": [
+        "duplicates=1"
+      ],
+      "final": [
+        "duplicates=1"
+      ]
+    },
+    {
+      "run": "R52",
+      "n": "L9",
+      "base": [
+        "hallucinated=1"
+      ],
+      "final": [
+        "hallucinated=1"
+      ]
+    },
+    {
+      "run": "R53",
+      "n": "4",
+      "base": [
+        "deadlineErrors=1"
+      ],
+      "final": [
+        "deadlineErrors=1"
+      ]
+    },
+    {
+      "run": "R53",
+      "n": "5",
+      "base": [
+        "deadlineErrors=1"
+      ],
+      "final": [
+        "deadlineErrors=1"
+      ]
+    },
+    {
+      "run": "R53",
+      "n": "K4",
+      "base": [
+        "lostConditions=1",
+        "splitParts=1"
+      ],
+      "final": [
+        "lostConditions=1",
+        "splitParts=1"
+      ]
+    },
+    {
+      "run": "R53",
+      "n": "K6",
+      "base": [
+        "lostTasks=1",
+        "deadlineErrors=1"
+      ],
+      "final": [
+        "lostTasks=1",
+        "deadlineErrors=1"
+      ]
+    },
+    {
+      "run": "R53",
+      "n": "L5",
+      "base": [
+        "duplicates=1"
+      ],
+      "final": [
+        "duplicates=1"
+      ]
+    }
+  ],
+  "allZero": false
+}

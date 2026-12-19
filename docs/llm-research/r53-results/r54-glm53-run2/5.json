@@ -1,0 +1,19 @@
+{
+  "n": "5",
+  "title": "Планёрка перед релизом (~980 символов)",
+  "ok": false,
+  "error": "Error: Не удалось получить валидный ответ за 3 попытки: Таймаут 30000 мс",
+  "model": "z-ai/glm-5.3",
+  "params": {
+    "temperature": null,
+    "top_p": null,
+    "seed": null
+  },
+  "attempts": 3,
+  "latencyMs": 0,
+  "promptTokens": 0,
+  "completionTokens": 0,
+  "costRub": 0,
+  "finishReasons": [],
+  "attemptDetails": []
+}

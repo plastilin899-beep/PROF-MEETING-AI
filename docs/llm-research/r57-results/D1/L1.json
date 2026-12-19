@@ -1,0 +1,335 @@
+{
+ "n": "L1",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Подготовка медиаплана на квартал и запуск рассылки: утверждение бюджета на совете в четверг",
+   "participants": [
+    "Марина",
+    "Олег"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Марина готовит медиаплан на квартал и пришлёт его до пятницы.",
+    "sourceQuote": "Готовлю медиаплан на квартал — пришлю до пятницы."
+   },
+   {
+    "text": "Запуск рассылки стартует в понедельник при условии утверждения бюджета советом в четверг.",
+    "sourceQuote": "Если совет в четверг утвердит бюджет — стартуем в понедельник."
+   },
+   {
+    "text": "Если бюджет не утвердят, запуск рассылки переносится на следующий цикл.",
+    "sourceQuote": "Если не утвердят — откладываем запуск до следующего цикла."
+   },
+   {
+    "text": "Решение по бюджету принимается на совете в четверг.",
+    "sourceQuote": "тогда встречаемся на совете в четверг и решаем."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Прислать медиаплан на квартал до пятницы.",
+    "sourceQuote": "Готовлю медиаплан на квартал — пришлю до пятницы.",
+    "assigneeMention": "Марина",
+    "deadlineMention": "до пятницы",
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Запустить рассылку в понедельник.",
+    "sourceQuote": "Если совет в четверг утвердит бюджет — стартуем в понедельник.",
+    "assigneeMention": "Марина",
+    "deadlineMention": "в понедельник",
+    "condition": "Если совет в четверг утвердит бюджет"
+   },
+   {
+    "id": "o3",
+    "action": "Отложить запуск рассылки до следующего цикла.",
+    "sourceQuote": "Если не утвердят — откладываем запуск до следующего цикла.",
+    "assigneeMention": "Марина",
+    "deadlineMention": "до следующего цикла",
+    "condition": "Если не утвердят"
+   }
+  ],
+  "events": [
+   {
+    "id": "e1",
+    "description": "Совет в четверг — утверждение бюджета и решение о запуске рассылки.",
+    "sourceQuote": "тогда встречаемся на совете в четверг и решаем.",
+    "logistics": []
+   }
+  ],
+  "decisions": [],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Подготовить и прислать медиаплан на квартал",
+    "sourceQuote": "Готовлю медиаплан на квартал — пришлю до пятницы.",
+    "assignee": "Марина",
+    "deadline": "до пятницы",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "Вести запуск рассылки",
+    "sourceQuote": "Запуск рассылки тоже веду я.",
+    "assignee": "Марина",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a3",
+    "actionCore": "Запустить рассылку в понедельник",
+    "sourceQuote": "Если совет в четверг утвердит бюджет — стартуем в понедельник.",
+    "assignee": null,
+    "deadline": "в понедельник",
+    "condition": "Если совет в четверг утвердит бюджет",
+    "dependsOn": "совет в четверг утвердит бюджет"
+   },
+   {
+    "id": "a4",
+    "actionCore": "Отложить запуск рассылки до следующего цикла",
+    "sourceQuote": "Если не утвердят — откладываем запуск до следующего цикла.",
+    "assignee": null,
+    "deadline": "до следующего цикла",
+    "condition": "Если не утвердят",
+    "dependsOn": "Если не утвердят"
+   },
+   {
+    "id": "a5",
+    "actionCore": "Встретиться на совете в четверг и принять решение",
+    "sourceQuote": "Понял, тогда встречаемся на совете в четверг и решаем.",
+    "assignee": null,
+    "deadline": "в четверг",
+    "condition": null,
+    "dependsOn": null
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Марина готовит медиаплан на квартал и пришлёт его до пятницы.\n• Запуск рассылки стартует в понедельник при условии утверждения бюджета советом в четверг.\n• Если бюджет не утвердят, запуск рассылки переносится на следующий цикл.\n• Решение по бюджету принимается на совете в четверг.",
+  "tasks": [
+   {
+    "title": "Прислать медиаплан на квартал до пятницы.",
+    "description": "Готовлю медиаплан на квартал — пришлю до пятницы.",
+    "requirements": [],
+    "assignee": "Марина",
+    "deadline": "до пятницы"
+   },
+   {
+    "title": "Запустить рассылку в понедельник.",
+    "description": "Если совет в четверг утвердит бюджет — стартуем в понедельник.",
+    "requirements": [
+     "Если совет в четверг утвердит бюджет"
+    ],
+    "assignee": "я",
+    "deadline": "в понедельник"
+   },
+   {
+    "title": "Отложить запуск рассылки до следующего цикла.",
+    "description": "Если не утвердят — откладываем запуск до следующего цикла.",
+    "requirements": [
+     "Если не утвердят"
+    ],
+    "assignee": "Марина",
+    "deadline": "до следующего цикла"
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "conflictId": "c1",
+   "type": "classification",
+   "taskObId": "o2",
+   "action": "Запустить рассылку в понедельник.",
+   "opinionA": "task",
+   "opinionB": "event: Совет в четверг — утверждение бюджета и решение о запуске рассылки. (e1)",
+   "verdict": {
+    "conflictId": "c1",
+    "resolution": "task",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "Если совет в четверг утвердит бюджет — стартуем в понедельник. Если не утвердят — откладываем запуск до следующего цикла.",
+    "reason": "Марина прямо обещает запустить рассылку в понедельник при условии утверждения бюджета; совет в четверг — отдельное событие, а не суть утверждения."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c2",
+   "type": "assignee",
+   "taskObId": "o2",
+   "action": "Запустить рассылку в понедельник.",
+   "opinionA": "исполнитель по TASKS: Марина",
+   "opinionB": "исполнитель по ATTRIBUTION: — (a3)",
+   "verdict": {
+    "conflictId": "c2",
+    "resolution": "task",
+    "assigneeMention": "я",
+    "deadlineMention": "в понедельник",
+    "sourceQuote": "Запуск рассылки тоже веду я. Если совет в четверг утвердит бюджет — стартуем в понедельник.",
+    "reason": "Марина прямо говорит, что ведёт запуск рассылки; запуск в понедельник обусловлен утверждением бюджета советом в четверг."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c3",
+   "type": "assignee",
+   "taskObId": "o3",
+   "action": "Отложить запуск рассылки до следующего цикла.",
+   "opinionA": "исполнитель по TASKS: Марина",
+   "opinionB": "исполнитель по ATTRIBUTION: — (a4)",
+   "verdict": null,
+   "applied": false
+  }
+ ],
+ "unresolved": [
+  {
+   "conflictId": "c3",
+   "type": "assignee",
+   "taskObId": "o3",
+   "action": "Отложить запуск рассылки до следующего цикла.",
+   "opinionA": "исполнитель по TASKS: Марина",
+   "opinionB": "исполнитель по ATTRIBUTION: — (a4)",
+   "verdict": null,
+   "applied": false
+  }
+ ],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Прислать медиаплан на квартал до пятницы.",
+   "sourceQuote": "Готовлю медиаплан на квартал — пришлю до пятницы.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Запустить рассылку в понедельник.",
+   "sourceQuote": "Если совет в четверг утвердит бюджет — стартуем в понедельник.",
+   "quoteGrounded": true,
+   "assigneeSource": "VERIFY",
+   "deadlineSource": "D6-consent",
+   "dependsOn": "совет в четверг утвердит бюджет"
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o3",
+   "action": "Отложить запуск рассылки до следующего цикла.",
+   "sourceQuote": "Если не утвердят — откладываем запуск до следующего цикла.",
+   "quoteGrounded": true,
+   "assigneeSource": "D3",
+   "deadlineSource": "D6-consent",
+   "dependsOn": "Если не утвердят"
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 378,
+   "completionTokens": 84,
+   "costRub": 0.00480858,
+   "costEstimated": false,
+   "latencyMs": 433
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 456,
+   "completionTokens": 375,
+   "costRub": 0.014927610000000001,
+   "costEstimated": false,
+   "latencyMs": 1083
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 728,
+   "completionTokens": 4470,
+   "costRub": 0.15294018,
+   "costEstimated": false,
+   "latencyMs": 1125
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 607,
+   "completionTokens": 531,
+   "costRub": 0.020932020000000003,
+   "costEstimated": false,
+   "latencyMs": 1276
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 439,
+   "completionTokens": 107,
+   "costRub": 0.00589954,
+   "costEstimated": false,
+   "latencyMs": 1128
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 732,
+   "completionTokens": 1888,
+   "costRub": 0.06685172,
+   "costEstimated": false,
+   "latencyMs": 389
+  }
+ ],
+ "verifyAttempts": [
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 599,
+   "completionTokens": 644,
+   "costRub": 0.02465809,
+   "costEstimated": false,
+   "latencyMs": 337
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 596,
+   "completionTokens": 1200,
+   "costRub": 0.04318476,
+   "costEstimated": false,
+   "latencyMs": 396
+  }
+ ],
+ "costRub": 0.33420250000000007,
+ "costEstimatedRub": 0,
+ "wallMs": 58373,
+ "perOpLatencyMs": {
+  "meta": 433,
+  "summary": 1083,
+  "tasks": 1125,
+  "events": 1276,
+  "decisions": 1128,
+  "attribution": 389
+ }
+}

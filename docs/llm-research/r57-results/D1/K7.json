@@ -1,0 +1,253 @@
+{
+ "n": "K7",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Подготовка макетов баннеров и текстов для лендинга с новыми тарифами",
+   "participants": [
+    "Коля",
+    "Оля"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Все шесть макетов баннеров отданы в печать; забрать их планируется в среду и сразу завезти в новый офис.",
+    "sourceQuote": "Да, все шесть отдал в печать. Заберу в среду и сразу завезу в новый офис."
+   },
+   {
+    "text": "Первый вариант текстов для лендинга будет отправлен завтра к обеду.",
+    "sourceQuote": "Первый вариант пришлю завтра к обеду."
+   },
+   {
+    "text": "В тексты для лендинга решено добавить новые тарифы — всего их теперь пять.",
+    "sourceQuote": "И добавь в тексты новые тарифы — их теперь пять."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Забрать макеты баннеров в среду",
+    "sourceQuote": "Заберу в среду",
+    "assigneeMention": "Коля",
+    "deadlineMention": "в среду",
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Завезти макеты баннеров в новый офис",
+    "sourceQuote": "Заберу в среду и сразу завезу в новый офис.",
+    "assigneeMention": "Коля",
+    "deadlineMention": "в среду",
+    "condition": "сразу"
+   },
+   {
+    "id": "o3",
+    "action": "Прислать первый вариант текстов для лендинга",
+    "sourceQuote": "Первый вариант пришлю завтра к обеду.",
+    "assigneeMention": "Оля",
+    "deadlineMention": "завтра к обеду",
+    "condition": null
+   },
+   {
+    "id": "o4",
+    "action": "Добавить в тексты новые тарифы",
+    "sourceQuote": "И добавь в тексты новые тарифы — их теперь пять.",
+    "assigneeMention": "Оля",
+    "deadlineMention": null,
+    "condition": null
+   }
+  ],
+  "events": [],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "В тексты для лендинга нужно добавить новые тарифы — всего пять тарифов.",
+    "sourceQuote": "И добавь в тексты новые тарифы — их теперь пять."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "забрать макеты баннеров из печати",
+    "sourceQuote": "Заберу в среду",
+    "assignee": "Коля",
+    "deadline": "в среду",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "завезти макеты баннеров в новый офис",
+    "sourceQuote": "сразу завезу в новый офис",
+    "assignee": "Коля",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": "Заберу в среду"
+   },
+   {
+    "id": "a3",
+    "actionCore": "прислать первый вариант текстов для лендинга",
+    "sourceQuote": "Первый вариант пришлю завтра к обеду.",
+    "assignee": "Оля",
+    "deadline": "завтра к обеду",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a4",
+    "actionCore": "добавить в тексты новые тарифы, все пять",
+    "sourceQuote": "И добавь в тексты новые тарифы — их теперь пять.",
+    "assignee": "Оля",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Все шесть макетов баннеров отданы в печать; забрать их планируется в среду и сразу завезти в новый офис.\n• Первый вариант текстов для лендинга будет отправлен завтра к обеду.\n• В тексты для лендинга решено добавить новые тарифы — всего их теперь пять.",
+  "tasks": [
+   {
+    "title": "Забрать макеты баннеров в среду",
+    "description": "Заберу в среду",
+    "requirements": [],
+    "assignee": "Коля",
+    "deadline": "в среду"
+   },
+   {
+    "title": "Прислать первый вариант текстов для лендинга",
+    "description": "Первый вариант пришлю завтра к обеду.",
+    "requirements": [],
+    "assignee": "Оля",
+    "deadline": "завтра к обеду"
+   },
+   {
+    "title": "Добавить в тексты новые тарифы",
+    "description": "И добавь в тексты новые тарифы — их теперь пять.",
+    "requirements": [],
+    "assignee": "Оля",
+    "deadline": null
+   }
+  ]
+ },
+ "conflicts": [],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Забрать макеты баннеров в среду",
+   "sourceQuote": "Заберу в среду",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o3",
+   "action": "Прислать первый вариант текстов для лендинга",
+   "sourceQuote": "Первый вариант пришлю завтра к обеду.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o4",
+   "action": "Добавить в тексты новые тарифы",
+   "sourceQuote": "И добавь в тексты новые тарифы — их теперь пять.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  }
+ ],
+ "deduped": [
+  {
+   "sourceObId": "o2",
+   "action": "Завезти макеты баннеров в новый офис"
+  }
+ ],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 422,
+   "completionTokens": 298,
+   "costRub": 0.012179119999999998,
+   "costEstimated": false,
+   "latencyMs": 400
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 500,
+   "completionTokens": 332,
+   "costRub": 0.0137272,
+   "costEstimated": false,
+   "latencyMs": 334
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 772,
+   "completionTokens": 1508,
+   "costRub": 0.05439112,
+   "costEstimated": false,
+   "latencyMs": 389
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 651,
+   "completionTokens": 30,
+   "costRub": 0.00445731,
+   "costEstimated": false,
+   "latencyMs": 380
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 483,
+   "completionTokens": 304,
+   "costRub": 0.01270313,
+   "costEstimated": false,
+   "latencyMs": 382
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 776,
+   "completionTokens": 1814,
+   "costRub": 0.06461746,
+   "costEstimated": false,
+   "latencyMs": 351
+  }
+ ],
+ "verifyAttempts": [],
+ "costRub": 0.16207534,
+ "costEstimatedRub": 0,
+ "wallMs": 11822,
+ "perOpLatencyMs": {
+  "meta": 400,
+  "summary": 334,
+  "tasks": 389,
+  "events": 380,
+  "decisions": 382,
+  "attribution": 351
+ }
+}

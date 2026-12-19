@@ -1,0 +1,159 @@
+{
+ "n": "8",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Подписанный договор с типографией: передача юристам в архив",
+   "participants": [
+    "Света",
+    "Артём"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Договор с типографией подписан и находится у Артёма.",
+    "sourceQuote": "Да, подписан, лежит у меня."
+   },
+   {
+    "text": "Принято решение отправить подписанный договор сегодня юристам в архив.",
+    "sourceQuote": "Отправь его сегодня юристам в архив, и всё на сегодня."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Отправить подписанный договор с типографией сегодня юристам в архив",
+    "sourceQuote": "Отправь его сегодня юристам в архив, и всё на сегодня.",
+    "assigneeMention": "Артём",
+    "deadlineMention": "сегодня",
+    "condition": null
+   }
+  ],
+  "events": [],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Подписанный договор с типографией отправить сегодня юристам в архив.",
+    "sourceQuote": "Отправь его сегодня юристам в архив, и всё на сегодня."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Отправить подписанный договор с типографией юристам в архив",
+    "sourceQuote": "Отправь его сегодня юристам в архив, и всё на сегодня.",
+    "assignee": "Артём",
+    "deadline": "сегодня",
+    "condition": null,
+    "dependsOn": null
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Договор с типографией подписан и находится у Артёма.\n• Принято решение отправить подписанный договор сегодня юристам в архив.",
+  "tasks": [
+   {
+    "title": "Отправить подписанный договор с типографией сегодня юристам в архив",
+    "description": "Отправь его сегодня юристам в архив, и всё на сегодня.",
+    "requirements": [],
+    "assignee": "Артём",
+    "deadline": "сегодня"
+   }
+  ]
+ },
+ "conflicts": [],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Отправить подписанный договор с типографией сегодня юристам в архив",
+   "sourceQuote": "Отправь его сегодня юристам в архив, и всё на сегодня.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 348,
+   "completionTokens": 77,
+   "costRub": 0.00441583,
+   "costEstimated": false,
+   "latencyMs": 381
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 426,
+   "completionTokens": 287,
+   "costRub": 0.01183351,
+   "costEstimated": false,
+   "latencyMs": 365
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 698,
+   "completionTokens": 132,
+   "costRub": 0.00810858,
+   "costEstimated": false,
+   "latencyMs": 395
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 577,
+   "completionTokens": 22,
+   "costRub": 0.0037975699999999997,
+   "costEstimated": false,
+   "latencyMs": 812
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 409,
+   "completionTokens": 152,
+   "costRub": 0.00724099,
+   "costEstimated": false,
+   "latencyMs": 414
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 702,
+   "completionTokens": 277,
+   "costRub": 0.01296557,
+   "costEstimated": false,
+   "latencyMs": 367
+  }
+ ],
+ "verifyAttempts": [],
+ "costRub": 0.048362050000000004,
+ "costEstimatedRub": 0,
+ "wallMs": 3070,
+ "perOpLatencyMs": {
+  "meta": 381,
+  "summary": 365,
+  "tasks": 395,
+  "events": 812,
+  "decisions": 414,
+  "attribution": 367
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "n": "K1",
+ "validatorIssues": [],
+ "flags": [
+  {
+   "flagId": "F-001",
+   "kind": "lost-task",
+   "taskIndex": null,
+   "proposal": {
+    "type": "task-add",
+    "task": {
+     "title": "Прислать участникам ссылку на вебинар",
+     "description": "ссылку участникам пришлю завтра",
+     "requirements": [],
+     "assignee": null,
+     "deadline": "завтра"
+    }
+   },
+   "evidence": "ссылку участникам пришлю завтра",
+   "message": "Поручение из транскрипта не отражено в результате: Прислать участникам ссылку на вебинар"
+  }
+ ],
+ "fixApplied": [],
+ "flagCounts": {
+  "lost-task": 1
+ }
+}

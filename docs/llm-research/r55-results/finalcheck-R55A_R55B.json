@@ -1,0 +1,225 @@
+{
+  "runs": [
+    "R55A",
+    "R55B"
+  ],
+  "out": {
+    "R55A": {
+      "base": {
+        "lostTasks": 0,
+        "lostConditions": 2,
+        "lostDeps": 1,
+        "assigneeErrors": 2,
+        "deadlineErrors": 0,
+        "hallucinated": 0,
+        "duplicates": 1,
+        "splitParts": 2,
+        "truncationByFinishReason": 0
+      },
+      "final": {
+        "lostTasks": 0,
+        "lostConditions": 2,
+        "lostDeps": 1,
+        "assigneeErrors": 2,
+        "deadlineErrors": 0,
+        "hallucinated": 0,
+        "duplicates": 1,
+        "splitParts": 2,
+        "truncationByFinishReason": 0
+      },
+      "meetings": 38,
+      "finalOk": 32
+    },
+    "R55B": {
+      "base": {
+        "lostTasks": 4,
+        "lostConditions": 1,
+        "lostDeps": 1,
+        "assigneeErrors": 0,
+        "deadlineErrors": 3,
+        "hallucinated": 4,
+        "duplicates": 0,
+        "splitParts": 1,
+        "truncationByFinishReason": 0
+      },
+      "final": {
+        "lostTasks": 4,
+        "lostConditions": 1,
+        "lostDeps": 1,
+        "assigneeErrors": 0,
+        "deadlineErrors": 2,
+        "hallucinated": 4,
+        "duplicates": 0,
+        "splitParts": 1,
+        "truncationByFinishReason": 0
+      },
+      "meetings": 38,
+      "finalOk": 30
+    }
+  },
+  "details": [
+    {
+      "run": "R55A",
+      "n": "11",
+      "base": [
+        "assigneeErrors=1"
+      ],
+      "final": [
+        "assigneeErrors=1"
+      ]
+    },
+    {
+      "run": "R55A",
+      "n": "5",
+      "base": [
+        "assigneeErrors=1"
+      ],
+      "final": [
+        "assigneeErrors=1"
+      ]
+    },
+    {
+      "run": "R55A",
+      "n": "K4",
+      "base": [
+        "lostConditions=1",
+        "splitParts=1"
+      ],
+      "final": [
+        "lostConditions=1",
+        "splitParts=1"
+      ]
+    },
+    {
+      "run": "R55A",
+      "n": "K6",
+      "base": [
+        "lostConditions=1",
+        "splitParts=1"
+      ],
+      "final": [
+        "lostConditions=1",
+        "splitParts=1"
+      ]
+    },
+    {
+      "run": "R55A",
+      "n": "L3",
+      "base": [
+        "lostDeps=1"
+      ],
+      "final": [
+        "lostDeps=1"
+      ]
+    },
+    {
+      "run": "R55A",
+      "n": "L9",
+      "base": [
+        "duplicates=1"
+      ],
+      "final": [
+        "duplicates=1"
+      ]
+    },
+    {
+      "run": "R55B",
+      "n": "3",
+      "base": [
+        "lostTasks=1"
+      ],
+      "final": [
+        "lostTasks=1"
+      ]
+    },
+    {
+      "run": "R55B",
+      "n": "4",
+      "base": [
+        "lostTasks=1",
+        "deadlineErrors=1",
+        "hallucinated=1"
+      ],
+      "final": [
+        "lostTasks=1",
+        "deadlineErrors=1",
+        "hallucinated=1"
+      ]
+    },
+    {
+      "run": "R55B",
+      "n": "5",
+      "base": [
+        "deadlineErrors=1"
+      ],
+      "final": []
+    },
+    {
+      "run": "R55B",
+      "n": "K4",
+      "base": [
+        "lostConditions=1",
+        "deadlineErrors=1",
+        "splitParts=1"
+      ],
+      "final": [
+        "lostConditions=1",
+        "deadlineErrors=1",
+        "splitParts=1"
+      ]
+    },
+    {
+      "run": "R55B",
+      "n": "K6",
+      "base": [
+        "lostTasks=1",
+        "hallucinated=1"
+      ],
+      "final": [
+        "lostTasks=1",
+        "hallucinated=1"
+      ]
+    },
+    {
+      "run": "R55B",
+      "n": "L10",
+      "base": [
+        "hallucinated=1"
+      ],
+      "final": [
+        "hallucinated=1"
+      ]
+    },
+    {
+      "run": "R55B",
+      "n": "L3",
+      "base": [
+        "lostDeps=1"
+      ],
+      "final": [
+        "lostDeps=1"
+      ]
+    },
+    {
+      "run": "R55B",
+      "n": "L5",
+      "base": [
+        "lostTasks=1"
+      ],
+      "final": [
+        "lostTasks=1"
+      ]
+    },
+    {
+      "run": "R55B",
+      "n": "L9",
+      "base": [
+        "hallucinated=1"
+      ],
+      "final": [
+        "hallucinated=1"
+      ]
+    }
+  ],
+  "allZero": false
+}

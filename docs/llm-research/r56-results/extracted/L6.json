@@ -1,0 +1,43 @@
+{
+  "n": "L6",
+  "title": "Брендбук, если клиент подтвердит палитру (~500 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Собрать референсы для новой палитры.",
+      "sourceQuote": "Референсы для новой палитры соберу до вторника, это независимо от клиента.",
+      "assigneeMention": "Аня",
+      "deadlineMention": "до вторника",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Обновить брендбук.",
+      "sourceQuote": "А вот обновление брендбука сделаю, если клиент письменно подтвердит новую палитру — их ответ жду до среды.",
+      "assigneeMention": "Аня",
+      "deadlineMention": "до среды",
+      "condition": "если клиент письменно подтвердит новую палитру"
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Снять брендбук с этой итерации.",
+      "sourceQuote": "Ок, если подтверждения к среде нет — брендбук снимаем с этой итерации.",
+      "assigneeMention": null,
+      "deadlineMention": "к среде",
+      "condition": "если подтверждения к среде нет"
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 853,
+    "completionTokens": 1813,
+    "latencyMs": 11857
+  },
+  "costRub": 0.06499297999999999,
+  "totalMs": 11857,
+  "transcriptChars": 337
+}

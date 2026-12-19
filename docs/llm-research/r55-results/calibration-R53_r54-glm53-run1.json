@@ -1,0 +1,466 @@
+{
+  "runs": [
+    "R53",
+    "r54-glm53-run1"
+  ],
+  "records": 59,
+  "stats": {
+    "LOST_DL": {
+      "defectMeetings": 1,
+      "detected": 1,
+      "missed": 0,
+      "fpHigh": 0,
+      "fpMedium": 1
+    },
+    "UNGROUNDED_DL": {
+      "defectMeetings": 1,
+      "detected": 1,
+      "missed": 0,
+      "fpHigh": 0,
+      "fpMedium": 1
+    },
+    "UNGROUNDED_ASSIGNEE": {
+      "defectMeetings": 0,
+      "detected": 0,
+      "missed": 0,
+      "fpHigh": 0,
+      "fpMedium": 0
+    },
+    "MERGE": {
+      "defectMeetings": 0,
+      "detected": 0,
+      "missed": 0,
+      "fpHigh": 0,
+      "fpMedium": 0
+    },
+    "ASSIGNEE_MISSING": {
+      "defectMeetings": 0,
+      "detected": 0,
+      "missed": 0,
+      "fpHigh": 0,
+      "fpMedium": 0
+    },
+    "ASSIGNEE_WRONG": {
+      "defectMeetings": 0,
+      "detected": 0,
+      "missed": 0,
+      "fpHigh": 0,
+      "fpMedium": 0
+    },
+    "DL_FOREIGN": {
+      "defectMeetings": 0,
+      "detected": 0,
+      "missed": 0,
+      "fpHigh": 0,
+      "fpMedium": 0
+    },
+    "EXTRA_TASK": {
+      "defectMeetings": 0,
+      "detected": 0,
+      "missed": 0,
+      "fpHigh": 0,
+      "fpMedium": 0
+    }
+  },
+  "rows": [
+    {
+      "run": "R53",
+      "n": "1",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "10",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "11",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "12",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "13",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "14",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "15",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "2",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "3",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "4",
+      "issues": [
+        {
+          "code": "DEADLINE_UNGROUNDED",
+          "severity": "medium",
+          "taskIndex": 2,
+          "message": "Срок «как только будут получены образцы» задачи 3 не найден в тексте встречи."
+        }
+      ],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "5",
+      "issues": [
+        {
+          "code": "LOST_DEADLINE",
+          "severity": "high",
+          "taskIndex": 3,
+          "message": "Срок «завтра в 16:00» из текста не попал ни в один deadline; однозначно восстановим для задачи 4.",
+          "fix": "task 3 ← «завтра в 16:00»"
+        }
+      ],
+      "defects": [
+        {
+          "class": "LOST_DL",
+          "detail": "m5-call: срок «завтра в 16:00» потерян (deadline null)"
+        }
+      ]
+    },
+    {
+      "run": "R53",
+      "n": "6",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "7",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "8",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "9",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "H1",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "H2",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "H3",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "K1",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "K10",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "K2",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "K3",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "K4",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "K5",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "K6",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "K7",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "K8",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "K9",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "L1",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "L10",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "L2",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "L3",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "L4",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "L5",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "L6",
+      "issues": [
+        {
+          "code": "LOST_DEADLINE",
+          "severity": "medium",
+          "taskIndex": null,
+          "message": "Срок «до среды» из текста не попал ни в одно поле deadline."
+        },
+        {
+          "code": "LOST_DEADLINE",
+          "severity": "medium",
+          "taskIndex": null,
+          "message": "Срок «к среде» из текста не попал ни в одно поле deadline."
+        }
+      ],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "L7",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "L8",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "R53",
+      "n": "L9",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "1",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "10",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "11",
+      "issues": [
+        {
+          "code": "DEADLINE_UNGROUNDED",
+          "severity": "medium",
+          "taskIndex": 1,
+          "message": "Срок «после получения финальной версии отчёта, не раньше» задачи 2 не найден в тексте встречи."
+        }
+      ],
+      "defects": [
+        {
+          "class": "UNGROUNDED_DL",
+          "detail": "m11-regulation: недопустимый срок «после получения финальной версии отчёта, не раньше» отсутствует в тексте"
+        }
+      ]
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "12",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "13",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "14",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "15",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "2",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "3",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "6",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "7",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "8",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "H1",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "H2",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "H3",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "K1",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "K2",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "K3",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "K4",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "K5",
+      "issues": [],
+      "defects": []
+    },
+    {
+      "run": "r54-glm53-run1",
+      "n": "K6",
+      "issues": [],
+      "defects": []
+    }
+  ]
+}

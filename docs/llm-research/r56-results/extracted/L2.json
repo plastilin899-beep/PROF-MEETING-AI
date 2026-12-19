@@ -1,0 +1,52 @@
+{
+  "n": "L2",
+  "title": "Рассылка только после согласия юриста (~480 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Дмитрий активирует базу.",
+      "sourceQuote": "Текст рассылки готов, активирую базу.",
+      "assigneeMention": "Дмитрий",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Дмитрий включает рассылку после подтверждения юристом формулировок по персональным данным.",
+      "sourceQuote": "Но включать рассылку я могу только после того, как юрист подтвердит формулировки по персональным данным.",
+      "assigneeMention": "Дмитрий",
+      "deadlineMention": null,
+      "condition": "после того, как юрист подтвердит формулировки по персональным данным"
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Ирина вернёт согласие с правками.",
+      "sourceQuote": "Я юрист, верну согласие с правками до среды.",
+      "assigneeMention": "Ирина",
+      "deadlineMention": "до среды",
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Дмитрий активирует рассылку после согласия Ирины.",
+      "sourceQuote": "Тогда после твоего согласия активирую рассылку.",
+      "assigneeMention": "Дмитрий",
+      "deadlineMention": null,
+      "condition": "после твоего согласия"
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 843,
+    "completionTokens": 762,
+    "latencyMs": 4904
+  },
+  "costRub": 0.02988903,
+  "totalMs": 4904,
+  "transcriptChars": 311
+}

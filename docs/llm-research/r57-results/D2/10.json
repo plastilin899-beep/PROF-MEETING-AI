@@ -1,0 +1,470 @@
+{
+ "n": "10",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Оформление нового сотрудника Глеба Алексеева и ввод в команду",
+   "participants": [
+    "Светлана",
+    "Глеб"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Глеб принесёт паспорт завтра, СНИЛС у него на месте; все документы он заполнит до понедельника.",
+    "sourceQuote": "Завтра принесу паспорт, СНИЛС на месте. Все документы заполню до понедельника."
+   },
+   {
+    "text": "Светлана создаст учётные записи в рабочих системах сегодня до вечера, доступ к базе знаний появится автоматически.",
+    "sourceQuote": "Учётные записи в рабочих системах я создам сегодня до вечера. Доступ к базе знаний появится автоматически."
+   },
+   {
+    "text": "Знакомство с командой пройдёт на общем завтраке в пятницу в 10:00, приглашение Светлана пришлёт.",
+    "sourceQuote": "Общий завтрак в пятницу в 10:00, приглашение пришлю."
+   },
+   {
+    "text": "Наставник Глеба — Регина Степановна, она зайдёт к нему после обеда сегодня.",
+    "sourceQuote": "Твоего наставника зовут Регина Степановна, она зайдёт к тебе после обеда сегодня."
+   },
+   {
+    "text": "Глебу нужно подписать согласие на обработку данных вместе с остальными документами до понедельника.",
+    "sourceQuote": "Ещё прошу тебя подписать согласие на обработку данных вместе с остальными документами до понедельника."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Принести паспорт",
+    "sourceQuote": "Завтра принесу паспорт, СНИЛС на месте.",
+    "assigneeMention": "Глеб",
+    "deadlineMention": "Завтра",
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Заполнить все документы",
+    "sourceQuote": "Все документы заполню до понедельника.",
+    "assigneeMention": "Глеб",
+    "deadlineMention": "до понедельника",
+    "condition": null
+   },
+   {
+    "id": "o3",
+    "action": "Создать учётные записи в рабочих системах",
+    "sourceQuote": "Учётные записи в рабочих системах я создам сегодня до вечера.",
+    "assigneeMention": "Светлана",
+    "deadlineMention": "сегодня до вечера",
+    "condition": null
+   },
+   {
+    "id": "o4",
+    "action": "Прислать приглашение",
+    "sourceQuote": "Общий завтрак в пятницу в 10:00, приглашение пришлю.",
+    "assigneeMention": "Светлана",
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o5",
+    "action": "Зайти к Глебу после обеда сегодня",
+    "sourceQuote": "Твоего наставника зовут Регина Степановна, она зайдёт к тебе после обеда сегодня.",
+    "assigneeMention": "Регина Степановна",
+    "deadlineMention": "после обеда сегодня",
+    "condition": null
+   },
+   {
+    "id": "o6",
+    "action": "Подписать согласие на обработку данных вместе с остальными документами",
+    "sourceQuote": "Ещё прошу тебя подписать согласие на обработку данных вместе с остальными документами до понедельника.",
+    "assigneeMention": "Глеб",
+    "deadlineMention": "до понедельника",
+    "condition": null
+   }
+  ],
+  "events": [
+   {
+    "id": "e1",
+    "description": "Общий завтрак с командой в пятницу в 10:00",
+    "sourceQuote": "Общий завтрак в пятницу в 10:00, приглашение пришлю.",
+    "logistics": [
+     "приглашение пришлю"
+    ]
+   },
+   {
+    "id": "e2",
+    "description": "Наставник Регина Степановна зайдёт к Глебу после обеда сегодня",
+    "sourceQuote": "Твоего наставника зовут Регина Степановна, она зайдёт к тебе после обеда сегодня.",
+    "logistics": []
+   }
+  ],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Глеб принесёт паспорт завтра, СНИЛС предоставит на месте и заполнит все документы до понедельника.",
+    "sourceQuote": "Завтра принесу паспорт, СНИЛС на месте. Все документы заполню до понедельника."
+   },
+   {
+    "id": "d2",
+    "text": "Светлана создаст учётные записи в рабочих системах сегодня до вечера.",
+    "sourceQuote": "Учётные записи в рабочих системах я создам сегодня до вечера."
+   },
+   {
+    "id": "d3",
+    "text": "Общий завтрак команды назначен на пятницу в 10:00; Светлана пришлёт приглашение.",
+    "sourceQuote": "Общий завтрак в пятницу в 10:00, приглашение пришлю."
+   },
+   {
+    "id": "d4",
+    "text": "Наставником Глеба назначена Регина Степановна; она зайдёт к нему после обеда сегодня.",
+    "sourceQuote": "Твоего наставника зовут Регина Степановна, она зайдёт к тебе после обеда сегодня."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Принести паспорт и СНИЛС для оформления",
+    "sourceQuote": "Глеб Алексеев, паспорт и СНИЛС принесите?",
+    "assignee": "Глеб Алексеев",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "Принести паспорт",
+    "sourceQuote": "Завтра принесу паспорт, СНИЛС на месте.",
+    "assignee": "Глеб",
+    "deadline": "Завтра",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a3",
+    "actionCore": "Заполнить все документы",
+    "sourceQuote": "Все документы заполню до понедельника.",
+    "assignee": "Глеб",
+    "deadline": "до понедельника",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a4",
+    "actionCore": "Создать учётные записи в рабочих системах",
+    "sourceQuote": "Учётные записи в рабочих системах я создам сегодня до вечера.",
+    "assignee": "Светлана",
+    "deadline": "сегодня до вечера",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a5",
+    "actionCore": "Прислать приглашение на общий завтрак в пятницу в 10:00",
+    "sourceQuote": "Общий завтрак в пятницу в 10:00, приглашение пришлю.",
+    "assignee": "Светлана",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a6",
+    "actionCore": "Зайти к Глебу (наставник Регина Степановна)",
+    "sourceQuote": "Твоего наставника зовут Регина Степановна, она зайдёт к тебе после обеда сегодня.",
+    "assignee": "Регина Степановна",
+    "deadline": "после обеда сегодня",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a7",
+    "actionCore": "Подписать согласие на обработку данных вместе с остальными документами",
+    "sourceQuote": "Ещё прошу тебя подписать согласие на обработку данных вместе с остальными документами до понедельника.",
+    "assignee": "Глеб",
+    "deadline": "до понедельника",
+    "condition": null,
+    "dependsOn": null
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Глеб принесёт паспорт завтра, СНИЛС у него на месте; все документы он заполнит до понедельника.\n• Светлана создаст учётные записи в рабочих системах сегодня до вечера, доступ к базе знаний появится автоматически.\n• Знакомство с командой пройдёт на общем завтраке в пятницу в 10:00, приглашение Светлана пришлёт.\n• Наставник Глеба — Регина Степановна, она зайдёт к нему после обеда сегодня.\n• Глебу нужно подписать согласие на обработку данных вместе с остальными документами до понедельника.",
+  "tasks": [
+   {
+    "title": "Принести паспорт",
+    "description": "Завтра принесу паспорт, СНИЛС на месте.",
+    "requirements": [],
+    "assignee": "Глеб",
+    "deadline": "Завтра"
+   },
+   {
+    "title": "Заполнить все документы",
+    "description": "Все документы заполню до понедельника.",
+    "requirements": [],
+    "assignee": "Глеб",
+    "deadline": "до понедельника"
+   },
+   {
+    "title": "Создать учётные записи в рабочих системах",
+    "description": "Учётные записи в рабочих системах я создам сегодня до вечера.",
+    "requirements": [],
+    "assignee": "Светлана",
+    "deadline": "сегодня до вечера"
+   },
+   {
+    "title": "Прислать приглашение",
+    "description": "Общий завтрак в пятницу в 10:00, приглашение пришлю.",
+    "requirements": [],
+    "assignee": "Светлана",
+    "deadline": null
+   },
+   {
+    "title": "Подписать согласие на обработку данных вместе с остальными документами",
+    "description": "Ещё прошу тебя подписать согласие на обработку данных вместе с остальными документами до понедельника.",
+    "requirements": [],
+    "assignee": "Глеб",
+    "deadline": "до понедельника"
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "conflictId": "c1",
+   "type": "classification",
+   "taskObId": "o4",
+   "action": "Прислать приглашение",
+   "opinionA": "task",
+   "opinionB": "event: Общий завтрак с командой в пятницу в 10:00 (e1)",
+   "verdict": {
+    "conflictId": "c1",
+    "resolution": "task",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "Общий завтрак в пятницу в 10:00, приглашение пришлю.",
+    "reason": "Светлана прямо берёт на себя действие: «приглашение пришлю» — это обязательство отправить приглашение, а не просто фиксация события завтрака."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c2",
+   "type": "classification",
+   "taskObId": "o5",
+   "action": "Зайти к Глебу после обеда сегодня",
+   "opinionA": "task",
+   "opinionB": "event: Наставник Регина Степановна зайдёт к Глебу после обеда сегодня (e2)",
+   "verdict": {
+    "conflictId": "c2",
+    "resolution": "event",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "Твоего наставника зовут Регина Степановна, она зайдёт к тебе после обеда сегодня.",
+    "reason": "Сообщение о запланированном визите наставника в конкретное время; никто из участников не берёт на себя обязательство — это календарное событие."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c3",
+   "type": "deadline",
+   "taskObId": "o1",
+   "action": "Принести паспорт",
+   "opinionA": "срок по TASKS: Завтра",
+   "opinionB": "срок по ATTRIBUTION: — (a1)",
+   "verdict": {
+    "conflictId": "c3",
+    "resolution": "task",
+    "assigneeMention": "Глеб",
+    "deadlineMention": "Завтра",
+    "sourceQuote": "Завтра принесу паспорт, СНИЛС на месте. Все документы заполню до понедельника.",
+    "reason": "Глеб прямо берёт на себя обязательство принести паспорт и называет срок «Завтра», поэтому срок подтверждён транскриптом."
+   },
+   "applied": true
+  }
+ ],
+ "unresolved": [],
+ "excluded": [
+  {
+   "finalId": "T-005",
+   "sourceObId": "o5",
+   "action": "Зайти к Глебу после обеда сегодня",
+   "verdict": {
+    "conflictId": "c2",
+    "resolution": "event",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "Твоего наставника зовут Регина Степановна, она зайдёт к тебе после обеда сегодня.",
+    "reason": "Сообщение о запланированном визите наставника в конкретное время; никто из участников не берёт на себя обязательство — это календарное событие."
+   }
+  }
+ ],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Принести паспорт",
+   "sourceQuote": "Завтра принесу паспорт, СНИЛС на месте.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "VERIFY",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Заполнить все документы",
+   "sourceQuote": "Все документы заполню до понедельника.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o3",
+   "action": "Создать учётные записи в рабочих системах",
+   "sourceQuote": "Учётные записи в рабочих системах я создам сегодня до вечера.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-004",
+   "sourceObId": "o4",
+   "action": "Прислать приглашение",
+   "sourceQuote": "Общий завтрак в пятницу в 10:00, приглашение пришлю.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-005",
+   "sourceObId": "o5",
+   "action": "Зайти к Глебу после обеда сегодня",
+   "sourceQuote": "Твоего наставника зовут Регина Степановна, она зайдёт к тебе после обеда сегодня.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-006",
+   "sourceObId": "o6",
+   "action": "Подписать согласие на обработку данных вместе с остальными документами",
+   "sourceQuote": "Ещё прошу тебя подписать согласие на обработку данных вместе с остальными документами до понедельника.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 515,
+   "completionTokens": 266,
+   "costRub": 0.011605750000000001,
+   "costEstimated": false,
+   "latencyMs": 464
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 593,
+   "completionTokens": 350,
+   "costRub": 0.01482133,
+   "costEstimated": false,
+   "latencyMs": 460
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 865,
+   "completionTokens": 4301,
+   "costRub": 0.1480315,
+   "costEstimated": false,
+   "latencyMs": 461
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 744,
+   "completionTokens": 673,
+   "costRub": 0.02639519,
+   "costEstimated": false,
+   "latencyMs": 469
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 576,
+   "completionTokens": 1614,
+   "costRub": 0.056885460000000006,
+   "costEstimated": false,
+   "latencyMs": 492
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 869,
+   "completionTokens": 1580,
+   "costRub": 0.05730739,
+   "costEstimated": false,
+   "latencyMs": 471
+  }
+ ],
+ "verifyAttempts": [
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 731,
+   "completionTokens": 432,
+   "costRub": 0.01828881,
+   "costEstimated": false,
+   "latencyMs": 393
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 739,
+   "completionTokens": 352,
+   "costRub": 0.01566329,
+   "costEstimated": false,
+   "latencyMs": 368
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 725,
+   "completionTokens": 368,
+   "costRub": 0.01612255,
+   "costEstimated": false,
+   "latencyMs": 361
+  }
+ ],
+ "costRub": 0.36512127,
+ "costEstimatedRub": 0,
+ "wallMs": 28100,
+ "perOpLatencyMs": {
+  "meta": 464,
+  "summary": 460,
+  "tasks": 461,
+  "events": 469,
+  "decisions": 492,
+  "attribution": 471
+ }
+}

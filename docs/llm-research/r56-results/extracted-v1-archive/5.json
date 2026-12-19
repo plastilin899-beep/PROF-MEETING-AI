@@ -1,0 +1,136 @@
+{
+  "n": "5",
+  "title": "Планёрка перед релизом (~980 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "event",
+      "action": "Релиз назначен на 24 декабря и переносу не подлежит",
+      "sourceQuote": "релиз назначен на 24 декабря, переносить его больше нельзя",
+      "speaker": "Роман",
+      "assigneeMention": null,
+      "deadlineMention": "24 декабря",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "info",
+      "action": "Тестирование первой очереди завершено, критических багов нет",
+      "sourceQuote": "Тестирование первой очереди закончили, багов критических нет",
+      "speaker": "Света",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Закрыть вторую очередь тестирования",
+      "sourceQuote": "Вторую очередь закрываем послезавтра",
+      "speaker": "Света",
+      "assigneeMention": null,
+      "deadlineMention": "послезавтра",
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "info",
+      "action": "Осталось переписать раздел про новые отчёты в документации",
+      "sourceQuote": "Осталось переписать раздел про новые отчёты",
+      "speaker": "Виктор",
+      "assigneeMention": "Виктор",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "Обновить пользовательскую документацию",
+      "sourceQuote": "Обновлю документацию к четвергу, как договаривались",
+      "speaker": "Виктор",
+      "assigneeMention": "Виктор",
+      "deadlineMention": "к четвергу",
+      "condition": null
+    },
+    {
+      "id": "o6",
+      "kind": "info",
+      "action": "Каталог готов, но финальные цены утвердит финансовый отдел только после релиза",
+      "sourceQuote": "Каталог готов, но финальные цены утвердит финансовый отдел только после релиза",
+      "speaker": "Юлия",
+      "assigneeMention": "финансовый отдел",
+      "deadlineMention": "только после релиза",
+      "condition": null
+    },
+    {
+      "id": "o7",
+      "kind": "task",
+      "action": "Пересобрать каталог с новыми ценами",
+      "sourceQuote": "Пересоберу каталог с новыми ценами после 24-го, когда придёт подтверждение",
+      "speaker": "Юлия",
+      "assigneeMention": "Юлия",
+      "deadlineMention": "после 24-го",
+      "condition": "когда придёт подтверждение"
+    },
+    {
+      "id": "o8",
+      "kind": "info",
+      "action": "У подрядчика по дизайну есть замечания по иконкам",
+      "sourceQuote": "У них замечания по иконкам",
+      "speaker": "Тимур",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o9",
+      "kind": "event",
+      "action": "Созвон с подрядчиком по дизайну",
+      "sourceQuote": "Я созвонюсь с ними завтра в 16:00",
+      "speaker": "Тимур",
+      "assigneeMention": "Тимур",
+      "deadlineMention": "завтра в 16:00",
+      "condition": null
+    },
+    {
+      "id": "o10",
+      "kind": "task",
+      "action": "Зафиксировать правки по иконкам",
+      "sourceQuote": "зафиксирую правки",
+      "speaker": "Тимур",
+      "assigneeMention": "Тимур",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o11",
+      "kind": "event",
+      "action": "В день релиза дежурит вся команда поддержки",
+      "sourceQuote": "в этот день дежурит вся команда поддержки",
+      "speaker": "Роман",
+      "assigneeMention": "вся команда поддержки",
+      "deadlineMention": "в этот день",
+      "condition": null
+    },
+    {
+      "id": "o12",
+      "kind": "task",
+      "action": "Разослать график дежурств",
+      "sourceQuote": "график дежурств Ким разошлёт в пятницу",
+      "speaker": "Роман",
+      "assigneeMention": "Ким",
+      "deadlineMention": "в пятницу",
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 1191,
+    "completionTokens": 2287,
+    "latencyMs": 9595
+  },
+  "costRub": 0.08259566,
+  "totalMs": 9596,
+  "transcriptChars": 902
+}

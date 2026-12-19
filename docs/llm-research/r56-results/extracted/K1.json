@@ -1,0 +1,61 @@
+{
+  "n": "K1",
+  "title": "Обещания без срока (~780 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Дописать статью для блога и отдать её на вычитку",
+      "sourceQuote": "Допишу и отдам на вычитку.",
+      "assigneeMention": "Сергей",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Сделать все двенадцать карточек для соцсетей",
+      "sourceQuote": "Сделаю все двенадцать карточек к пятнице.",
+      "assigneeMention": "Мария",
+      "deadlineMention": "к пятнице",
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "event",
+      "action": "Провести вебинар (запланированное событие)",
+      "sourceQuote": "вебинар в четверг в 17:00",
+      "assigneeMention": null,
+      "deadlineMention": "в четверг в 17:00",
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Прислать участникам ссылку на вебинар",
+      "sourceQuote": "ссылку участникам пришлю завтра",
+      "assigneeMention": null,
+      "deadlineMention": "завтра",
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "Посчитать отчёт по старым лидам",
+      "sourceQuote": "И отчёт по старым лидам я тоже сам посчитаю, данные уже собрал.",
+      "assigneeMention": "Сергей",
+      "deadlineMention": null,
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 961,
+    "completionTokens": 898,
+    "latencyMs": 5149
+  },
+  "costRub": 0.035051210000000006,
+  "totalMs": 5150,
+  "transcriptChars": 578
+}

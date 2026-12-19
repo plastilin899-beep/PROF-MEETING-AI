@@ -1,0 +1,410 @@
+{
+ "n": "K1",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Контент-план на месяц: статья, карточки, вебинар и рассылка",
+   "participants": [
+    "Лена",
+    "Сергей",
+    "Мария"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Сергей: черновик статьи для блога готов примерно на 70%; он допишет его и передаст на вычитку.",
+    "sourceQuote": "Черновик готов процентов на семьдесят. Допишу и отдам на вычитку."
+   },
+   {
+    "text": "Мария сделает все двенадцать карточек для соцсетей к пятнице.",
+    "sourceQuote": "Сделаю все двенадцать карточек к пятнице."
+   },
+   {
+    "text": "Вебинар назначен на четверг в 17:00; ссылку участникам Лена отправит завтра.",
+    "sourceQuote": "Напоминаю: вебинар в четверг в 17:00, ссылку участникам пришлю завтра."
+   },
+   {
+    "text": "Запуск рассылки по новым лидам отложили: сначала оценят конверсию вебинара и вернутся к вопросу на следующей неделе.",
+    "sourceQuote": "Идея хорошая, но сначала посмотрим конверсию вебинара. Вернёмся к этому на следующей неделе."
+   },
+   {
+    "text": "Сергей сам подготовит отчёт по старым лидам; данные для него уже собраны.",
+    "sourceQuote": "И отчёт по старым лидам я тоже сам посчитаю, данные уже собрал."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Дописать статью для блога и отдать на вычитку",
+    "sourceQuote": "Допишу и отдам на вычитку.",
+    "assigneeMention": "Сереж",
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Сделать все двенадцать карточек для соцсетей",
+    "sourceQuote": "Сделаю все двенадцать карточек к пятнице.",
+    "assigneeMention": "Маша",
+    "deadlineMention": "к пятнице",
+    "condition": null
+   },
+   {
+    "id": "o3",
+    "action": "Прислать участникам ссылку на вебинар",
+    "sourceQuote": "ссылку участникам пришлю завтра",
+    "assigneeMention": "Лена",
+    "deadlineMention": "завтра",
+    "condition": null
+   },
+   {
+    "id": "o4",
+    "action": "Посчитать отчёт по старым лидам",
+    "sourceQuote": "И отчёт по старым лидам я тоже сам посчитаю, данные уже собрал.",
+    "assigneeMention": "Сергей",
+    "deadlineMention": null,
+    "condition": null
+   }
+  ],
+  "events": [
+   {
+    "id": "e1",
+    "description": "Вебинар в четверг в 17:00",
+    "sourceQuote": "Напоминаю: вебинар в четверг в 17:00, ссылку участникам пришлю завтра.",
+    "logistics": [
+     "ссылку участникам пришлю завтра"
+    ]
+   }
+  ],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Сергей допишет статью для блога и передаст её на вычитку.",
+    "sourceQuote": "Черновик готов процентов на семьдесят. Допишу и отдам на вычитку."
+   },
+   {
+    "id": "d2",
+    "text": "Мария подготовит все двенадцать карточек для соцсетей к пятнице.",
+    "sourceQuote": "Сделаю все двенадцать карточек к пятнице."
+   },
+   {
+    "id": "d3",
+    "text": "Рассылку по новым лидам сейчас не запускать; вернуться к вопросу на следующей неделе после оценки конверсии вебинара.",
+    "sourceQuote": "Идея хорошая, но сначала посмотрим конверсию вебинара. Вернёмся к этому на следующей неделе."
+   },
+   {
+    "id": "d4",
+    "text": "Сергей сам подготовит отчёт по старым лидам, данные уже собраны.",
+    "sourceQuote": "И отчёт по старым лидам я тоже сам посчитаю, данные уже собрал."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Дописать статью для блога и отдать на вычитку",
+    "sourceQuote": "Допишу и отдам на вычитку.",
+    "assignee": "Сергей",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "Сделать все двенадцать карточек для соцсетей",
+    "sourceQuote": "Сделаю все двенадцать карточек к пятнице.",
+    "assignee": "Мария",
+    "deadline": "к пятнице",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a3",
+    "actionCore": "Прислать участникам ссылку на вебинар",
+    "sourceQuote": "ссылку участникам пришлю завтра",
+    "assignee": "Лена",
+    "deadline": "завтра",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a4",
+    "actionCore": "Посмотреть конверсию вебинара",
+    "sourceQuote": "сначала посмотрим конверсию вебинара",
+    "assignee": null,
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a5",
+    "actionCore": "Вернуться к вопросу о рассылке по новым лидам",
+    "sourceQuote": "Идея хорошая, но сначала посмотрим конверсию вебинара. Вернёмся к этому на следующей неделе.",
+    "assignee": null,
+    "deadline": "на следующей неделе",
+    "condition": "сначала посмотрим конверсию вебинара",
+    "dependsOn": "посмотрим конверсию вебинара"
+   },
+   {
+    "id": "a6",
+    "actionCore": "Посчитать отчёт по старым лидам",
+    "sourceQuote": "отчёт по старым лидам я тоже сам посчитаю, данные уже собрал",
+    "assignee": "Сергей",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Сергей: черновик статьи для блога готов примерно на 70%; он допишет его и передаст на вычитку.\n• Мария сделает все двенадцать карточек для соцсетей к пятнице.\n• Вебинар назначен на четверг в 17:00; ссылку участникам Лена отправит завтра.\n• Запуск рассылки по новым лидам отложили: сначала оценят конверсию вебинара и вернутся к вопросу на следующей неделе.\n• Сергей сам подготовит отчёт по старым лидам; данные для него уже собраны.",
+  "tasks": [
+   {
+    "title": "Дописать статью для блога и отдать на вычитку",
+    "description": "Допишу и отдам на вычитку.",
+    "requirements": [],
+    "assignee": "Сереж",
+    "deadline": null
+   },
+   {
+    "title": "Сделать все двенадцать карточек для соцсетей",
+    "description": "Сделаю все двенадцать карточек к пятнице.",
+    "requirements": [],
+    "assignee": "Маша, карточки для соцсетей? ... Мария: Сделаю все двенадцат",
+    "deadline": "к пятнице"
+   },
+   {
+    "title": "Прислать участникам ссылку на вебинар",
+    "description": "ссылку участникам пришлю завтра",
+    "requirements": [],
+    "assignee": "Лена",
+    "deadline": "завтра"
+   },
+   {
+    "title": "Посчитать отчёт по старым лидам",
+    "description": "И отчёт по старым лидам я тоже сам посчитаю, данные уже собрал.",
+    "requirements": [],
+    "assignee": "Сергей",
+    "deadline": null
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "conflictId": "c1",
+   "type": "classification",
+   "taskObId": "o3",
+   "action": "Прислать участникам ссылку на вебинар",
+   "opinionA": "task",
+   "opinionB": "event: Вебинар в четверг в 17:00 (e1)",
+   "verdict": {
+    "conflictId": "c1",
+    "resolution": "task",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "Напоминаю: вебинар в четверг в 17:00, ссылку участникам пришлю завтра.",
+    "reason": "Лена сообщает о вебинаре, но отдельно берёт на себя действие: «ссылку участникам пришлю завтра», то есть принятое обязательство отправить ссылку."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c2",
+   "type": "assignee",
+   "taskObId": "o1",
+   "action": "Дописать статью для блога и отдать на вычитку",
+   "opinionA": "исполнитель по TASKS: Сереж",
+   "opinionB": "исполнитель по ATTRIBUTION: Сергей (a1)",
+   "verdict": {
+    "conflictId": "c2",
+    "resolution": "task",
+    "assigneeMention": "Сереж",
+    "deadlineMention": null,
+    "sourceQuote": "Сереж, что по статье для блога? Сергей: Черновик готов процентов на семьдесят. Допишу и отдам на вычитку.",
+    "reason": "Сергей отвечает на вопрос о статье и берет на себя действие: «Допишу и отдам на вычитку». Срок не назван."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c3",
+   "type": "assignee",
+   "taskObId": "o2",
+   "action": "Сделать все двенадцать карточек для соцсетей",
+   "opinionA": "исполнитель по TASKS: Маша",
+   "opinionB": "исполнитель по ATTRIBUTION: Мария (a2)",
+   "verdict": {
+    "conflictId": "c3",
+    "resolution": "task",
+    "assigneeMention": "Маша, карточки для соцсетей? ... Мария: Сделаю все двенадцат",
+    "deadlineMention": "к пятнице",
+    "sourceQuote": "Маша, карточки для соцсетей? Мария: Сделаю все двенадцать карточек к пятнице.",
+    "reason": "Лена адресует вопрос «Маша», а обязательство берёт говорящая «Мария» — это одно лицо; исполнитель назван, срок «к пятнице»."
+   },
+   "applied": true
+  }
+ ],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Дописать статью для блога и отдать на вычитку",
+   "sourceQuote": "Допишу и отдам на вычитку.",
+   "quoteGrounded": true,
+   "assigneeSource": "VERIFY",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Сделать все двенадцать карточек для соцсетей",
+   "sourceQuote": "Сделаю все двенадцать карточек к пятнице.",
+   "quoteGrounded": true,
+   "assigneeSource": "VERIFY",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o3",
+   "action": "Прислать участникам ссылку на вебинар",
+   "sourceQuote": "ссылку участникам пришлю завтра",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-004",
+   "sourceObId": "o4",
+   "action": "Посчитать отчёт по старым лидам",
+   "sourceQuote": "И отчёт по старым лидам я тоже сам посчитаю, данные уже собрал.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 505,
+   "completionTokens": 197,
+   "costRub": 0.0092515,
+   "costEstimated": false,
+   "latencyMs": 376
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 583,
+   "completionTokens": 626,
+   "costRub": 0.02397283,
+   "costEstimated": false,
+   "latencyMs": 354
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 855,
+   "completionTokens": 918,
+   "costRub": 0.03515535,
+   "costEstimated": false,
+   "latencyMs": 393
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 734,
+   "completionTokens": 407,
+   "costRub": 0.01747099,
+   "costEstimated": false,
+   "latencyMs": 375
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 566,
+   "completionTokens": 857,
+   "costRub": 0.03158641,
+   "costEstimated": false,
+   "latencyMs": 399
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": false,
+   "error": "invalid JSON",
+   "promptTokens": 859,
+   "completionTokens": 4800,
+   "costRub": 0.16464129,
+   "costEstimated": false,
+   "latencyMs": 375
+  },
+  {
+   "op": "attribution",
+   "attempt": 2,
+   "ok": true,
+   "promptTokens": 859,
+   "completionTokens": 3710,
+   "costRub": 0.12828979000000001,
+   "costEstimated": false,
+   "latencyMs": 485
+  }
+ ],
+ "verifyAttempts": [
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 721,
+   "completionTokens": 273,
+   "costRub": 0.01293306,
+   "costEstimated": false,
+   "latencyMs": 386
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 731,
+   "completionTokens": 889,
+   "costRub": 0.03352976,
+   "costEstimated": false,
+   "latencyMs": 338
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 730,
+   "completionTokens": 520,
+   "costRub": 0.0212183,
+   "costEstimated": false,
+   "latencyMs": 377
+  }
+ ],
+ "costRub": 0.4780492800000001,
+ "costEstimatedRub": 0,
+ "wallMs": 51222,
+ "perOpLatencyMs": {
+  "meta": 376,
+  "summary": 354,
+  "tasks": 393,
+  "events": 375,
+  "decisions": 399,
+  "attribution": 485
+ }
+}

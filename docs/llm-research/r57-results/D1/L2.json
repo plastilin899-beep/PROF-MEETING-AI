@@ -1,0 +1,278 @@
+{
+ "n": "L2",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Активация рассылки после юридического подтверждения формулировок по персональным данным",
+   "participants": [
+    "Дмитрий",
+    "Ирина"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Текст рассылки готов.",
+    "sourceQuote": "Текст рассылки готов, активирую базу."
+   },
+   {
+    "text": "Включение рассылки возможно только после подтверждения юристом формулировок по персональным данным.",
+    "sourceQuote": "Но включать рассылку я могу только после того, как юрист подтвердит формулировки по персональным данным."
+   },
+   {
+    "text": "Юрист вернёт согласие с правками до среды.",
+    "sourceQuote": "Я юрист, верну согласие с правками до среды."
+   },
+   {
+    "text": "После согласия юриста Дмитрий активирует рассылку.",
+    "sourceQuote": "Тогда после твоего согласия активирую рассылку."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Активировать базу.",
+    "sourceQuote": "Текст рассылки готов, активирую базу.",
+    "assigneeMention": "Дмитрий",
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Включать рассылку.",
+    "sourceQuote": "Но включать рассылку я могу только после того, как юрист подтвердит формулировки по персональным данным.",
+    "assigneeMention": "Дмитрий",
+    "deadlineMention": null,
+    "condition": "после того, как юрист подтвердит формулировки по персональным данным"
+   },
+   {
+    "id": "o3",
+    "action": "Вернуть согласие с правками.",
+    "sourceQuote": "Я юрист, верну согласие с правками до среды.",
+    "assigneeMention": "Ирина",
+    "deadlineMention": "до среды",
+    "condition": null
+   },
+   {
+    "id": "o4",
+    "action": "Активировать рассылку.",
+    "sourceQuote": "Тогда после твоего согласия активирую рассылку.",
+    "assigneeMention": "Дмитрий",
+    "deadlineMention": null,
+    "condition": "после твоего согласия"
+   }
+  ],
+  "events": [],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Рассылка активируется после подтверждения юристом формулировок по персональным данным.",
+    "sourceQuote": "Тогда после твоего согласия активирую рассылку."
+   },
+   {
+    "id": "d2",
+    "text": "Юрист вернёт согласие с правками до среды.",
+    "sourceQuote": "верну согласие с правками до среды."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "активировать базу",
+    "sourceQuote": "Текст рассылки готов, активирую базу.",
+    "assignee": "Дмитрий",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "включить рассылку",
+    "sourceQuote": "Но включать рассылку я могу только после того, как юрист подтвердит формулировки по персональным данным.",
+    "assignee": "Дмитрий",
+    "deadline": null,
+    "condition": "только после того, как юрист подтвердит формулировки по персональным данным",
+    "dependsOn": "юрист подтвердит формулировки по персональным данным"
+   },
+   {
+    "id": "a3",
+    "actionCore": "вернуть согласие с правками",
+    "sourceQuote": "Я юрист, верну согласие с правками до среды.",
+    "assignee": "Ирина",
+    "deadline": "до среды",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a4",
+    "actionCore": "активировать рассылку",
+    "sourceQuote": "Тогда после твоего согласия активирую рассылку.",
+    "assignee": "Дмитрий",
+    "deadline": null,
+    "condition": "после твоего согласия",
+    "dependsOn": "твоего согласия"
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Текст рассылки готов.\n• Включение рассылки возможно только после подтверждения юристом формулировок по персональным данным.\n• Юрист вернёт согласие с правками до среды.\n• После согласия юриста Дмитрий активирует рассылку.",
+  "tasks": [
+   {
+    "title": "Активировать базу.",
+    "description": "Текст рассылки готов, активирую базу.",
+    "requirements": [],
+    "assignee": "Дмитрий",
+    "deadline": null
+   },
+   {
+    "title": "Включать рассылку.",
+    "description": "Но включать рассылку я могу только после того, как юрист подтвердит формулировки по персональным данным.",
+    "requirements": [
+     "после того, как юрист подтвердит формулировки по персональным данным"
+    ],
+    "assignee": "Дмитрий",
+    "deadline": null
+   },
+   {
+    "title": "Вернуть согласие с правками.",
+    "description": "Я юрист, верну согласие с правками до среды.",
+    "requirements": [],
+    "assignee": "Ирина",
+    "deadline": "до среды"
+   },
+   {
+    "title": "Активировать рассылку.",
+    "description": "Тогда после твоего согласия активирую рассылку.",
+    "requirements": [
+     "после твоего согласия"
+    ],
+    "assignee": "Дмитрий",
+    "deadline": null
+   }
+  ]
+ },
+ "conflicts": [],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Активировать базу.",
+   "sourceQuote": "Текст рассылки готов, активирую базу.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Включать рассылку.",
+   "sourceQuote": "Но включать рассылку я могу только после того, как юрист подтвердит формулировки по персональным данным.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": "юрист подтвердит формулировки по персональным данным"
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o3",
+   "action": "Вернуть согласие с правками.",
+   "sourceQuote": "Я юрист, верну согласие с правками до среды.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-004",
+   "sourceObId": "o4",
+   "action": "Активировать рассылку.",
+   "sourceQuote": "Тогда после твоего согласия активирую рассылку.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": "твоего согласия"
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 387,
+   "completionTokens": 187,
+   "costRub": 0.00829142,
+   "costEstimated": false,
+   "latencyMs": 376
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 465,
+   "completionTokens": 534,
+   "costRub": 0.02027805,
+   "costEstimated": false,
+   "latencyMs": 328
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 737,
+   "completionTokens": 3587,
+   "costRub": 0.12353992,
+   "costEstimated": false,
+   "latencyMs": 371
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 616,
+   "completionTokens": 230,
+   "costRub": 0.01094146,
+   "costEstimated": false,
+   "latencyMs": 381
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 448,
+   "completionTokens": 1201,
+   "costRub": 0.04243223,
+   "costEstimated": false,
+   "latencyMs": 685
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 741,
+   "completionTokens": 2517,
+   "costRub": 0.08787666000000001,
+   "costEstimated": false,
+   "latencyMs": 785
+  }
+ ],
+ "verifyAttempts": [],
+ "costRub": 0.29335974000000004,
+ "costEstimatedRub": 0,
+ "wallMs": 20044,
+ "perOpLatencyMs": {
+  "meta": 376,
+  "summary": 328,
+  "tasks": 371,
+  "events": 381,
+  "decisions": 685,
+  "attribution": 785
+ }
+}

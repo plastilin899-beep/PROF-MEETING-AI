@@ -1,0 +1,402 @@
+{
+ "n": "12",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Выбор завода для второй партии: расчёт полной стоимости",
+   "participants": [
+    "Аркадий",
+    "Лариса"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Лариса начала расчёт двух вариантов размещения второй партии: завод А — 4,2 рубля за штуку при партии 50 тысяч, завод Б — 4,6 рубля.",
+    "sourceQuote": "завод А — цена за штуку 4,2 рубля при партии 50 тысяч, завод Б — 4,6 рубля."
+   },
+   {
+    "text": "Принято считать полную стоимость партии с учётом транспорта до склада, рисков срыва сроков и контроля качества на месте.",
+    "sourceQuote": "В расчёт возьми транспортные расходы до склада, риски срыва сроков у каждого завода и стоимость контроля качества на месте."
+   },
+   {
+    "text": "Лариса подготовит сводную таблицу по вариантам к среде.",
+    "sourceQuote": "Сводную таблицу сделаю к среде."
+   },
+   {
+    "text": "В сводной таблице решено выделить строку с итогом по каждому варианту.",
+    "sourceQuote": "выдели строчку с итогом по каждому варианту"
+   },
+   {
+    "text": "Установлено ограничение бюджета партии — не более 260 тысяч рублей.",
+    "sourceQuote": "Бюджет партии не должен выйти за 260 тысяч рублей."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Посчитать два варианта размещения второй партии.",
+    "sourceQuote": "Лариса, посчитай два варианта.",
+    "assigneeMention": "Лариса",
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Сравнивать варианты не только по цене за штуку.",
+    "sourceQuote": "Сравнивай не только цену за штуку.",
+    "assigneeMention": "Лариса",
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o3",
+    "action": "Включить в расчёт транспортные расходы до склада, риски срыва сроков у каждого завода и стоимость контроля качества на месте.",
+    "sourceQuote": "В расчёт возьми транспортные расходы до склада, риски срыва сроков у каждого завода и стоимость контроля качества на месте.",
+    "assigneeMention": "Лариса",
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o4",
+    "action": "Подготовить сводный расчёт полной стоимости партии.",
+    "sourceQuote": "Итог — сводный расчёт полной стоимости партии.",
+    "assigneeMention": "Лариса",
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o5",
+    "action": "Сделать сводную таблицу с полной картиной по каждому заводу.",
+    "sourceQuote": "Сводную таблицу сделаю к среде.",
+    "assigneeMention": "Лариса",
+    "deadlineMention": "к среде",
+    "condition": null
+   },
+   {
+    "id": "o6",
+    "action": "Выделить в таблице строку с итогом по каждому варианту.",
+    "sourceQuote": "Да, и в таблице выдели строчку с итогом по каждому варианту.",
+    "assigneeMention": "Лариса",
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o7",
+    "action": "Удержать бюджет партии в пределах 260 тысяч рублей.",
+    "sourceQuote": "Бюджет партии не должен выйти за 260 тысяч рублей.",
+    "assigneeMention": "Лариса",
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o8",
+    "action": "Учесть ограничение 260 тысяч рублей в итоговой строке.",
+    "sourceQuote": "Ограничение 260 тысяч учту в итоговой строке.",
+    "assigneeMention": "Лариса",
+    "deadlineMention": null,
+    "condition": null
+   }
+  ],
+  "events": [],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Ларисе поручено рассчитать два варианта размещения второй партии: завод А и завод Б.",
+    "sourceQuote": "Решаем, где размещать вторую партию. Лариса, посчитай два варианта."
+   },
+   {
+    "id": "d2",
+    "text": "Сравнение вариантов вести по полной стоимости партии, включая транспорт, риски срыва сроков и контроль качества.",
+    "sourceQuote": "В расчёт возьми транспортные расходы до склада, риски срыва сроков у каждого завода и стоимость контроля качества на месте."
+   },
+   {
+    "id": "d3",
+    "text": "Лариса подготовит сводную таблицу сравнения вариантов к среде.",
+    "sourceQuote": "Сводную таблицу сделаю к среде."
+   },
+   {
+    "id": "d4",
+    "text": "В сводной таблице выделить строку с итогом по каждому варианту.",
+    "sourceQuote": "Да, и в таблице выдели строчку с итогом по каждому варианту."
+   },
+   {
+    "id": "d5",
+    "text": "Установлен бюджетный предел партии — не более 260 тысяч рублей.",
+    "sourceQuote": "Бюджет партии не должен выйти за 260 тысяч рублей."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Посчитать два варианта размещения второй партии",
+    "sourceQuote": "Лариса, посчитай два варианта.",
+    "assignee": "Лариса",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "Учесть транспорт, риски и контроль качества, рассчитать полную стоимость партии",
+    "sourceQuote": "В расчёт возьми транспортные расходы до склада, риски срыва сроков у каждого завода и стоимость контроля качества на месте.",
+    "assignee": "Лариса",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a3",
+    "actionCore": "Сделать сводную таблицу с полной картиной по каждому заводу",
+    "sourceQuote": "Сводную таблицу сделаю к среде.",
+    "assignee": "Лариса",
+    "deadline": "к среде",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a4",
+    "actionCore": "Выделить в таблице строку с итогом по каждому варианту",
+    "sourceQuote": "Да, и в таблице выдели строчку с итогом по каждому варианту.",
+    "assignee": "Лариса",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a5",
+    "actionCore": "Учесть ограничение 260 тысяч рублей в итоговой строке",
+    "sourceQuote": "Ограничение 260 тысяч учту в итоговой строке.",
+    "assignee": "Лариса",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Лариса начала расчёт двух вариантов размещения второй партии: завод А — 4,2 рубля за штуку при партии 50 тысяч, завод Б — 4,6 рубля.\n• Принято считать полную стоимость партии с учётом транспорта до склада, рисков срыва сроков и контроля качества на месте.\n• Лариса подготовит сводную таблицу по вариантам к среде.\n• В сводной таблице решено выделить строку с итогом по каждому варианту.\n• Установлено ограничение бюджета партии — не более 260 тысяч рублей.",
+  "tasks": [
+   {
+    "title": "Посчитать два варианта размещения второй партии.",
+    "description": "Лариса, посчитай два варианта.",
+    "requirements": [],
+    "assignee": "Лариса",
+    "deadline": null
+   },
+   {
+    "title": "Сравнивать варианты не только по цене за штуку.",
+    "description": "Сравнивай не только цену за штуку.",
+    "requirements": [],
+    "assignee": "Лариса",
+    "deadline": null
+   },
+   {
+    "title": "Включить в расчёт транспортные расходы до склада, риски срыва сроков у каждого завода и стоимость контроля качества на месте.",
+    "description": "В расчёт возьми транспортные расходы до склада, риски срыва сроков у каждого завода и стоимость контроля качества на месте.",
+    "requirements": [],
+    "assignee": "Лариса",
+    "deadline": null
+   },
+   {
+    "title": "Подготовить сводный расчёт полной стоимости партии.",
+    "description": "Итог — сводный расчёт полной стоимости партии.",
+    "requirements": [],
+    "assignee": "Лариса",
+    "deadline": null
+   },
+   {
+    "title": "Сделать сводную таблицу с полной картиной по каждому заводу.",
+    "description": "Сводную таблицу сделаю к среде.",
+    "requirements": [],
+    "assignee": "Лариса",
+    "deadline": "к среде"
+   },
+   {
+    "title": "Выделить в таблице строку с итогом по каждому варианту.",
+    "description": "Да, и в таблице выдели строчку с итогом по каждому варианту.",
+    "requirements": [],
+    "assignee": "Лариса",
+    "deadline": null
+   },
+   {
+    "title": "Удержать бюджет партии в пределах 260 тысяч рублей.",
+    "description": "Бюджет партии не должен выйти за 260 тысяч рублей.",
+    "requirements": [],
+    "assignee": "Лариса",
+    "deadline": null
+   },
+   {
+    "title": "Учесть ограничение 260 тысяч рублей в итоговой строке.",
+    "description": "Ограничение 260 тысяч учту в итоговой строке.",
+    "requirements": [],
+    "assignee": "Лариса",
+    "deadline": null
+   }
+  ]
+ },
+ "conflicts": [],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Посчитать два варианта размещения второй партии.",
+   "sourceQuote": "Лариса, посчитай два варианта.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Сравнивать варианты не только по цене за штуку.",
+   "sourceQuote": "Сравнивай не только цену за штуку.",
+   "quoteGrounded": true,
+   "assigneeSource": "D3",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o3",
+   "action": "Включить в расчёт транспортные расходы до склада, риски срыва сроков у каждого завода и стоимость контроля качества на месте.",
+   "sourceQuote": "В расчёт возьми транспортные расходы до склада, риски срыва сроков у каждого завода и стоимость контроля качества на месте.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-004",
+   "sourceObId": "o4",
+   "action": "Подготовить сводный расчёт полной стоимости партии.",
+   "sourceQuote": "Итог — сводный расчёт полной стоимости партии.",
+   "quoteGrounded": true,
+   "assigneeSource": "D3",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-005",
+   "sourceObId": "o5",
+   "action": "Сделать сводную таблицу с полной картиной по каждому заводу.",
+   "sourceQuote": "Сводную таблицу сделаю к среде.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-006",
+   "sourceObId": "o6",
+   "action": "Выделить в таблице строку с итогом по каждому варианту.",
+   "sourceQuote": "Да, и в таблице выдели строчку с итогом по каждому варианту.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-007",
+   "sourceObId": "o7",
+   "action": "Удержать бюджет партии в пределах 260 тысяч рублей.",
+   "sourceQuote": "Бюджет партии не должен выйти за 260 тысяч рублей.",
+   "quoteGrounded": true,
+   "assigneeSource": "D3",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-008",
+   "sourceObId": "o8",
+   "action": "Учесть ограничение 260 тысяч рублей в итоговой строке.",
+   "sourceQuote": "Ограничение 260 тысяч учту в итоговой строке.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 548,
+   "completionTokens": 91,
+   "costRub": 0.0059447300000000005,
+   "costEstimated": false,
+   "latencyMs": 1219
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 626,
+   "completionTokens": 1234,
+   "costRub": 0.044477960000000004,
+   "costEstimated": false,
+   "latencyMs": 1259
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 898,
+   "completionTokens": 4464,
+   "costRub": 0.15364278,
+   "costEstimated": false,
+   "latencyMs": 1141
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 777,
+   "completionTokens": 124,
+   "costRub": 0.008261270000000001,
+   "costEstimated": false,
+   "latencyMs": 1138
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 609,
+   "completionTokens": 872,
+   "costRub": 0.03231499,
+   "costEstimated": false,
+   "latencyMs": 1358
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 902,
+   "completionTokens": 4022,
+   "costRub": 0.13892332000000002,
+   "costEstimated": false,
+   "latencyMs": 1379
+  }
+ ],
+ "verifyAttempts": [],
+ "costRub": 0.38356505,
+ "costEstimatedRub": 0,
+ "wallMs": 26714,
+ "perOpLatencyMs": {
+  "meta": 1219,
+  "summary": 1259,
+  "tasks": 1141,
+  "events": 1138,
+  "decisions": 1358,
+  "attribution": 1379
+ }
+}

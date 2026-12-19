@@ -1,0 +1,279 @@
+{
+ "n": "L9",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Выгрузка базы клиентов и отчёт по расхождениям",
+   "participants": [
+    "Руслан",
+    "Зоя"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Выгрузку базы клиентов из 3 200 записей с сервера обещали сделать до обеда.",
+    "sourceQuote": "С сервера выгрузят базу клиентов — 3 200 записей, обещали до обеда."
+   },
+   {
+    "text": "Руслан проверит целостность данных и подготовит отчёт по расхождениям к вечеру.",
+    "sourceQuote": "Как только данные придут, проверю целостность и напишу отчёт по расхождениям к вечеру."
+   },
+   {
+    "text": "План обзвона не строят до получения отчёта Руслана.",
+    "sourceQuote": "Ждём твой отчёт, без него не строим план обзвона."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Выгрузить базу клиентов — 3 200 записей",
+    "sourceQuote": "С сервера выгрузят базу клиентов — 3 200 записей, обещали до обеда.",
+    "assigneeMention": null,
+    "deadlineMention": "до обеда",
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Проверить целостность данных",
+    "sourceQuote": "Как только данные придут, проверю целостность и напишу отчёт по расхождениям к вечеру.",
+    "assigneeMention": "Руслан",
+    "deadlineMention": null,
+    "condition": "Как только данные придут"
+   },
+   {
+    "id": "o3",
+    "action": "Написать отчёт по расхождениям",
+    "sourceQuote": "Как только данные придут, проверю целостность и напишу отчёт по расхождениям к вечеру.",
+    "assigneeMention": "Руслан",
+    "deadlineMention": "к вечеру",
+    "condition": "Как только данные придут"
+   },
+   {
+    "id": "o4",
+    "action": "Не строить план обзвона без отчёта",
+    "sourceQuote": "Ждём твой отчёт, без него не строим план обзвона.",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "condition": "без него"
+   }
+  ],
+  "events": [],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Базу клиентов из 3 200 записей выгрузят с сервера до обеда.",
+    "sourceQuote": "С сервера выгрузят базу клиентов — 3 200 записей, обещали до обеда."
+   },
+   {
+    "id": "d2",
+    "text": "Руслан проверит целостность данных и подготовит отчёт по расхождениям к вечеру.",
+    "sourceQuote": "Как только данные придут, проверю целостность и напишу отчёт по расхождениям к вечеру."
+   },
+   {
+    "id": "d3",
+    "text": "План обзвона не строят до получения отчёта Руслана.",
+    "sourceQuote": "Ждём твой отчёт, без него не строим план обзвона."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "выгрузить базу клиентов — 3 200 записей",
+    "sourceQuote": "С сервера выгрузят базу клиентов — 3 200 записей, обещали до обеда.",
+    "assignee": null,
+    "deadline": "до обеда",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "проверить целостность данных",
+    "sourceQuote": "Как только данные придут, проверю целостность и напишу отчёт по расхождениям к вечеру.",
+    "assignee": "Руслан",
+    "deadline": null,
+    "condition": "Как только данные придут",
+    "dependsOn": "данные придут"
+   },
+   {
+    "id": "a3",
+    "actionCore": "написать отчёт по расхождениям",
+    "sourceQuote": "Как только данные придут, проверю целостность и напишу отчёт по расхождениям к вечеру.",
+    "assignee": "Руслан",
+    "deadline": "к вечеру",
+    "condition": "Как только данные придут",
+    "dependsOn": "данные придут"
+   },
+   {
+    "id": "a4",
+    "actionCore": "не строить план обзвона без отчёта",
+    "sourceQuote": "Ждём твой отчёт, без него не строим план обзвона.",
+    "assignee": null,
+    "deadline": null,
+    "condition": "без него",
+    "dependsOn": "твой отчёт"
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Выгрузку базы клиентов из 3 200 записей с сервера обещали сделать до обеда.\n• Руслан проверит целостность данных и подготовит отчёт по расхождениям к вечеру.\n• План обзвона не строят до получения отчёта Руслана.",
+  "tasks": [
+   {
+    "title": "Выгрузить базу клиентов — 3 200 записей",
+    "description": "С сервера выгрузят базу клиентов — 3 200 записей, обещали до обеда.",
+    "requirements": [],
+    "assignee": null,
+    "deadline": "до обеда"
+   },
+   {
+    "title": "Проверить целостность данных",
+    "description": "Как только данные придут, проверю целостность и напишу отчёт по расхождениям к вечеру.",
+    "requirements": [
+     "Как только данные придут"
+    ],
+    "assignee": "Руслан",
+    "deadline": null
+   },
+   {
+    "title": "Не строить план обзвона без отчёта",
+    "description": "Ждём твой отчёт, без него не строим план обзвона.",
+    "requirements": [
+     "без него",
+     "твой отчёт"
+    ],
+    "assignee": null,
+    "deadline": null
+   }
+  ]
+ },
+ "conflicts": [],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Выгрузить базу клиентов — 3 200 записей",
+   "sourceQuote": "С сервера выгрузят базу клиентов — 3 200 записей, обещали до обеда.",
+   "quoteGrounded": true,
+   "assigneeSource": "D3",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Проверить целостность данных",
+   "sourceQuote": "Как только данные придут, проверю целостность и напишу отчёт по расхождениям к вечеру.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": "данные придут"
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o4",
+   "action": "Не строить план обзвона без отчёта",
+   "sourceQuote": "Ждём твой отчёт, без него не строим план обзвона.",
+   "quoteGrounded": true,
+   "assigneeSource": "D3",
+   "deadlineSource": "D3",
+   "dependsOn": "твой отчёт"
+  }
+ ],
+ "deduped": [
+  {
+   "sourceObId": "o3",
+   "action": "Написать отчёт по расхождениям"
+  }
+ ],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 384,
+   "completionTokens": 124,
+   "costRub": 0.00617444,
+   "costEstimated": false,
+   "latencyMs": 332
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 462,
+   "completionTokens": 405,
+   "costRub": 0.01595997,
+   "costEstimated": false,
+   "latencyMs": 367
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": false,
+   "error": "invalid JSON",
+   "promptTokens": 734,
+   "completionTokens": 4800,
+   "costRub": 0.16397754,
+   "costEstimated": false,
+   "latencyMs": 350
+  },
+  {
+   "op": "tasks",
+   "attempt": 2,
+   "ok": true,
+   "promptTokens": 734,
+   "completionTokens": 2053,
+   "costRub": 0.07236509,
+   "costEstimated": false,
+   "latencyMs": 381
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 613,
+   "completionTokens": 96,
+   "costRub": 0.00645663,
+   "costEstimated": false,
+   "latencyMs": 381
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 445,
+   "completionTokens": 658,
+   "costRub": 0.02430725,
+   "costEstimated": false,
+   "latencyMs": 334
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 738,
+   "completionTokens": 2082,
+   "costRub": 0.07335348,
+   "costEstimated": false,
+   "latencyMs": 375
+  }
+ ],
+ "verifyAttempts": [],
+ "costRub": 0.3625944,
+ "costEstimatedRub": 0,
+ "wallMs": 39526,
+ "perOpLatencyMs": {
+  "meta": 332,
+  "summary": 367,
+  "tasks": 381,
+  "events": 381,
+  "decisions": 334,
+  "attribution": 375
+ }
+}

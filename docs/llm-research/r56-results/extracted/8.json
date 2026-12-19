@@ -1,0 +1,34 @@
+{
+  "n": "8",
+  "title": "Короткая (~180 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "info",
+      "action": "Договор с типографией подписан и находится у Артёма",
+      "sourceQuote": "Да, подписан, лежит у меня.",
+      "assigneeMention": "Артём",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Отправить подписанный договор юристам в архив",
+      "sourceQuote": "Отправь его сегодня юристам в архив, и всё на сегодня.",
+      "assigneeMention": "Артём",
+      "deadlineMention": "сегодня",
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 804,
+    "completionTokens": 473,
+    "latencyMs": 4816
+  },
+  "costRub": 0.020043790000000002,
+  "totalMs": 4817,
+  "transcriptChars": 159
+}

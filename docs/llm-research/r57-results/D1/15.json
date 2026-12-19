@@ -1,0 +1,440 @@
+{
+ "n": "15",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Подготовка к переезду офиса: подбор подрядчика и инвентаризация техники",
+   "participants": [
+    "Витя",
+    "Оля"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Переезд офиса намечен на март, но его обсуждение не входит в задачи текущей встречи.",
+    "sourceQuote": "по офису переезд намечен на март, но это не задача сегодняшнего дня."
+   },
+   {
+    "text": "Вите поручено подобрать подрядчика по переезду: собрать три коммерческих предложения и сравнить их по цене и страховке.",
+    "sourceQuote": "Витя, займись подбором подрядчика по переезду: три коммерческих предложения, сравни по цене и страховке."
+   },
+   {
+    "text": "Витя обязался собрать и сравнить три предложения, а к концу месяца показать шорт-лист.",
+    "sourceQuote": "Принял, три предложения соберу и сравню, к концу месяца покажу шорт-лист."
+   },
+   {
+    "text": "Оля сделает инвентаризацию техники до 15 января и передаст Витье список для подрядчика.",
+    "sourceQuote": "Сделаю инвентаризацию до 15 января, передам Витье список для подрядчика."
+   },
+   {
+    "text": "Решение по мебели отложено до завершения инвентаризации.",
+    "sourceQuote": "Про мебель пока не решаем, вернёмся после инвентаризации."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Заняться подбором подрядчика по переезду: собрать три коммерческих предложения и сравнить их по цене и страховке",
+    "sourceQuote": "Витя, займись подбором подрядчика по переезду: три коммерческих предложения, сравни по цене и страховке.",
+    "assigneeMention": "Витя",
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Собрать три предложения, сравнить их и показать шорт-лист подрядчиков",
+    "sourceQuote": "Принял, три предложения соберу и сравню, к концу месяца покажу шорт-лист.",
+    "assigneeMention": null,
+    "deadlineMention": "к концу месяца",
+    "condition": null
+   },
+   {
+    "id": "o3",
+    "action": "Провести инвентаризацию техники перед переездом",
+    "sourceQuote": "И второе: инвентаризация техники перед переездом. Оля, это твоё.",
+    "assigneeMention": "Оля",
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o4",
+    "action": "Сделать инвентаризацию техники до 15 января и передать Витье список для подрядчика",
+    "sourceQuote": "Сделаю инвентаризацию до 15 января, передам Витье список для подрядчика.",
+    "assigneeMention": null,
+    "deadlineMention": "до 15 января",
+    "condition": null
+   }
+  ],
+  "events": [
+   {
+    "id": "e1",
+    "description": "Переезд офиса намечен на март",
+    "sourceQuote": "по офису переезд намечен на март, но это не задача сегодняшнего дня.",
+    "logistics": []
+   }
+  ],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Витя подбирает подрядчика по переезду: соберёт три коммерческих предложения, сравнит цену и страховку и к концу месяца покажет шорт-лист.",
+    "sourceQuote": "Витя, займись подбором подрядчика по переезду: три коммерческих предложения, сравни по цене и страховке."
+   },
+   {
+    "id": "d2",
+    "text": "Оля проведёт инвентаризацию техники до 15 января и передаст Витье список для подрядчика.",
+    "sourceQuote": "Сделаю инвентаризацию до 15 января, передам Витье список для подрядчика."
+   },
+   {
+    "id": "d3",
+    "text": "Вопрос по мебели отложен до завершения инвентаризации.",
+    "sourceQuote": "Про мебель пока не решаем, вернёмся после инвентаризации."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Подобрать подрядчика: три КП, сравнить по цене и страховке",
+    "sourceQuote": "Витя, займись подбором подрядчика по переезду: три коммерческих предложения, сравни по цене и страховке.",
+    "assignee": "Витя",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "Собрать три предложения, сравнить и показать шорт-лист",
+    "sourceQuote": "Принял, три предложения соберу и сравню, к концу месяца покажу шорт-лист.",
+    "assignee": "Витя",
+    "deadline": "к концу месяца",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a3",
+    "actionCore": "Провести инвентаризацию техники перед переездом",
+    "sourceQuote": "И второе: инвентаризация техники перед переездом. Оля, это твоё.",
+    "assignee": "Оля",
+    "deadline": "перед переездом",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a4",
+    "actionCore": "Сделать инвентаризацию техники до 15 января",
+    "sourceQuote": "Сделаю инвентаризацию до 15 января, передам Витье список для подрядчика.",
+    "assignee": "Оля",
+    "deadline": "до 15 января",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a5",
+    "actionCore": "Передать Витье список для подрядчика",
+    "sourceQuote": "передам Витье список для подрядчика",
+    "assignee": "Оля",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": "Сделаю инвентаризацию до 15 января"
+   },
+   {
+    "id": "a6",
+    "actionCore": "Вернуться к вопросу мебели после инвентаризации",
+    "sourceQuote": "Про мебель пока не решаем, вернёмся после инвентаризации.",
+    "assignee": null,
+    "deadline": null,
+    "condition": "после инвентаризации",
+    "dependsOn": "инвентаризации"
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Переезд офиса намечен на март, но его обсуждение не входит в задачи текущей встречи.\n• Вите поручено подобрать подрядчика по переезду: собрать три коммерческих предложения и сравнить их по цене и страховке.\n• Витя обязался собрать и сравнить три предложения, а к концу месяца показать шорт-лист.\n• Оля сделает инвентаризацию техники до 15 января и передаст Витье список для подрядчика.\n• Решение по мебели отложено до завершения инвентаризации.",
+  "tasks": [
+   {
+    "title": "Заняться подбором подрядчика по переезду: собрать три коммерческих предложения и сравнить их по цене и страховке",
+    "description": "Витя, займись подбором подрядчика по переезду: три коммерческих предложения, сравни по цене и страховке.",
+    "requirements": [],
+    "assignee": "Витя",
+    "deadline": null
+   },
+   {
+    "title": "Собрать три предложения, сравнить их и показать шорт-лист подрядчиков",
+    "description": "Принял, три предложения соберу и сравню, к концу месяца покажу шорт-лист.",
+    "requirements": [],
+    "assignee": "Витя",
+    "deadline": "к концу месяца"
+   },
+   {
+    "title": "Провести инвентаризацию техники перед переездом",
+    "description": "И второе: инвентаризация техники перед переездом. Оля, это твоё.",
+    "requirements": [],
+    "assignee": "Оля",
+    "deadline": "до 15 января"
+   },
+   {
+    "title": "Сделать инвентаризацию техники до 15 января и передать Витье список для подрядчика",
+    "description": "Сделаю инвентаризацию до 15 января, передам Витье список для подрядчика.",
+    "requirements": [],
+    "assignee": "Оля",
+    "deadline": "до 15 января"
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "conflictId": "c1",
+   "type": "assignee",
+   "taskObId": "o2",
+   "action": "Собрать три предложения, сравнить их и показать шорт-лист подрядчиков",
+   "opinionA": "исполнитель по TASKS: —",
+   "opinionB": "исполнитель по ATTRIBUTION: Витя (a2)",
+   "verdict": {
+    "conflictId": "c1",
+    "resolution": "task",
+    "assigneeMention": "Витя",
+    "deadlineMention": "к концу месяца",
+    "sourceQuote": "Витя, займись подбором подрядчика по переезду: три коммерческих предложения, сравни по цене и страховке.",
+    "reason": "Витя прямо назначен исполнителем и принял обязательство собрать и сравнить три предложения, показав шорт-лист к концу месяца."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c2",
+   "type": "deadline",
+   "taskObId": "o3",
+   "action": "Провести инвентаризацию техники перед переездом",
+   "opinionA": "срок по TASKS: —",
+   "opinionB": "срок по ATTRIBUTION: перед переездом (a3)",
+   "verdict": {
+    "conflictId": "c2",
+    "resolution": "task",
+    "assigneeMention": "Оля",
+    "deadlineMention": "до 15 января",
+    "sourceQuote": "— Сделаю инвентаризацию до 15 января, передам Витье список для подрядчика.",
+    "reason": "Оля прямо приняла обязательство по инвентаризации и назвала срок «до 15 января»; «перед переездом» — контекст, а не заявленный срок."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c3",
+   "type": "assignee",
+   "taskObId": "o4",
+   "action": "Сделать инвентаризацию техники до 15 января и передать Витье список для подрядчика",
+   "opinionA": "исполнитель по TASKS: —",
+   "opinionB": "исполнитель по ATTRIBUTION: Оля (a4)",
+   "verdict": {
+    "conflictId": "c3",
+    "resolution": "task",
+    "assigneeMention": "Оля",
+    "deadlineMention": "до 15 января",
+    "sourceQuote": "Оля, это твоё.\n— Сделаю инвентаризацию до 15 января, передам Витье список для подрядчика.",
+    "reason": "В транскрипте инвентаризация техники прямо поручена Оле; она приняла обязательство сделать её до 15 января и передать список Витье."
+   },
+   "applied": true
+  }
+ ],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Заняться подбором подрядчика по переезду: собрать три коммерческих предложения и сравнить их по цене и страховке",
+   "sourceQuote": "Витя, займись подбором подрядчика по переезду: три коммерческих предложения, сравни по цене и страховке.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Собрать три предложения, сравнить их и показать шорт-лист подрядчиков",
+   "sourceQuote": "Принял, три предложения соберу и сравню, к концу месяца покажу шорт-лист.",
+   "quoteGrounded": true,
+   "assigneeSource": "VERIFY",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o3",
+   "action": "Провести инвентаризацию техники перед переездом",
+   "sourceQuote": "И второе: инвентаризация техники перед переездом. Оля, это твоё.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "VERIFY",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-004",
+   "sourceObId": "o4",
+   "action": "Сделать инвентаризацию техники до 15 января и передать Витье список для подрядчика",
+   "sourceQuote": "Сделаю инвентаризацию до 15 января, передам Витье список для подрядчика.",
+   "quoteGrounded": true,
+   "assigneeSource": "VERIFY",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 462,
+   "completionTokens": 167,
+   "costRub": 0.008022669999999999,
+   "costEstimated": false,
+   "latencyMs": 1234
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 540,
+   "completionTokens": 885,
+   "costRub": 0.032382150000000005,
+   "costEstimated": false,
+   "latencyMs": 1586
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 1199
+  },
+  {
+   "op": "tasks",
+   "attempt": 2,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 727
+  },
+  {
+   "op": "tasks",
+   "attempt": 3,
+   "ok": true,
+   "promptTokens": 812,
+   "completionTokens": 1462,
+   "costRub": 0.05306942,
+   "costEstimated": false,
+   "latencyMs": 352
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 691,
+   "completionTokens": 394,
+   "costRub": 0.01680911,
+   "costEstimated": false,
+   "latencyMs": 1206
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 523,
+   "completionTokens": 610,
+   "costRub": 0.02312063,
+   "costEstimated": false,
+   "latencyMs": 1631
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": false,
+   "error": "invalid JSON",
+   "promptTokens": 816,
+   "completionTokens": 4800,
+   "costRub": 0.16441296,
+   "costEstimated": false,
+   "latencyMs": 1206
+  },
+  {
+   "op": "attribution",
+   "attempt": 2,
+   "ok": false,
+   "error": "invalid JSON",
+   "promptTokens": 816,
+   "completionTokens": 4800,
+   "costRub": 0.16441296,
+   "costEstimated": false,
+   "latencyMs": 376
+  },
+  {
+   "op": "attribution",
+   "attempt": 3,
+   "ok": true,
+   "promptTokens": 816,
+   "completionTokens": 3179,
+   "costRub": 0.11035261,
+   "costEstimated": false,
+   "latencyMs": 405
+  }
+ ],
+ "verifyAttempts": [
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 383
+  },
+  {
+   "op": "verify",
+   "attempt": 2,
+   "ok": true,
+   "promptTokens": 691,
+   "completionTokens": 350,
+   "costRub": 0.01534171,
+   "costEstimated": false,
+   "latencyMs": 414
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 681,
+   "completionTokens": 333,
+   "costRub": 0.014721660000000001,
+   "costEstimated": false,
+   "latencyMs": 359
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 694,
+   "completionTokens": 1130,
+   "costRub": 0.04137063999999999,
+   "costEstimated": false,
+   "latencyMs": 1237
+  }
+ ],
+ "costRub": 0.64401652,
+ "costEstimatedRub": 0,
+ "wallMs": 76752,
+ "perOpLatencyMs": {
+  "meta": 1234,
+  "summary": 1586,
+  "tasks": 352,
+  "events": 1206,
+  "decisions": 1631,
+  "attribution": 405
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "n": "H3",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Обновление справочника API и проверка примеров запросов",
+   "participants": [
+    "Женя"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Женя берёт на себя обновление справочника эндпоинтов и попутную перепроверку примеров запросов.",
+    "sourceQuote": "Женя: беру. Обновлю справочник и заодно перепроверю примеры запросов — чтобы работали один в один."
+   },
+   {
+    "text": "Примеры запросов в справочнике должны быть рабочими.",
+    "sourceQuote": "Да, примеры должны быть рабочими."
+   },
+   {
+    "text": "Срок обновления справочника — до конца месяца, к релизу документации.",
+    "sourceQuote": "Срок — до конца месяца, к релизу документации."
+   },
+   {
+    "text": "Женя подтвердил, что успеет в срок.",
+    "sourceQuote": "Успею до конца месяца."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Обновить справочник эндпоинтов",
+    "sourceQuote": "Обновлю справочник",
+    "assigneeMention": "Женя",
+    "deadlineMention": "до конца месяца",
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Перепроверить примеры запросов — чтобы работали один в один",
+    "sourceQuote": "перепроверю примеры запросов — чтобы работали один в один.",
+    "assigneeMention": "Женя",
+    "deadlineMention": "до конца месяца",
+    "condition": null
+   }
+  ],
+  "events": [],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Женя берёт на себя обновление справочника эндпоинтов API и перепроверит примеры запросов, чтобы они были рабочими.",
+    "sourceQuote": "Женя: беру. Обновлю справочник и заодно перепроверю примеры запросов — чтобы работали один в один."
+   },
+   {
+    "id": "d2",
+    "text": "Срок выполнения работ по документации API — до конца месяца, к релизу документации.",
+    "sourceQuote": "Срок — до конца месяца, к релизу документации."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Обновить справочник эндпоинтов",
+    "sourceQuote": "Женя: беру. Обновлю справочник",
+    "assignee": "Женя",
+    "deadline": "до конца месяца, к релизу документации",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "Перепроверить примеры запросов, чтобы работали один в один",
+    "sourceQuote": "заодно перепроверю примеры запросов — чтобы работали один в один.",
+    "assignee": "Женя",
+    "deadline": "до конца месяца, к релизу документации",
+    "condition": null,
+    "dependsOn": null
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Женя берёт на себя обновление справочника эндпоинтов и попутную перепроверку примеров запросов.\n• Примеры запросов в справочнике должны быть рабочими.\n• Срок обновления справочника — до конца месяца, к релизу документации.\n• Женя подтвердил, что успеет в срок.",
+  "tasks": [
+   {
+    "title": "Обновить справочник эндпоинтов",
+    "description": "Обновлю справочник",
+    "requirements": [],
+    "assignee": "Женя",
+    "deadline": "до конца месяца"
+   },
+   {
+    "title": "Перепроверить примеры запросов — чтобы работали один в один",
+    "description": "перепроверю примеры запросов — чтобы работали один в один.",
+    "requirements": [],
+    "assignee": "Женя",
+    "deadline": "до конца месяца"
+   }
+  ]
+ },
+ "conflicts": [],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Обновить справочник эндпоинтов",
+   "sourceQuote": "Обновлю справочник",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Перепроверить примеры запросов — чтобы работали один в один",
+   "sourceQuote": "перепроверю примеры запросов — чтобы работали один в один.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 424,
+   "completionTokens": 155,
+   "costRub": 0.007420690000000001,
+   "costEstimated": false,
+   "latencyMs": 367
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 502,
+   "completionTokens": 509,
+   "costRub": 0.019640770000000002,
+   "costEstimated": false,
+   "latencyMs": 395
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 774,
+   "completionTokens": 3162,
+   "costRub": 0.10956263999999999,
+   "costEstimated": false,
+   "latencyMs": 375
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 653,
+   "completionTokens": 233,
+   "costRub": 0.01123798,
+   "costEstimated": false,
+   "latencyMs": 385
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 485,
+   "completionTokens": 350,
+   "costRub": 0.014247850000000001,
+   "costEstimated": false,
+   "latencyMs": 396
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 778,
+   "completionTokens": 1504,
+   "costRub": 0.05428958,
+   "costEstimated": false,
+   "latencyMs": 395
+  }
+ ],
+ "verifyAttempts": [],
+ "costRub": 0.21639951000000002,
+ "costEstimatedRub": 0,
+ "wallMs": 20081,
+ "perOpLatencyMs": {
+  "meta": 367,
+  "summary": 395,
+  "tasks": 375,
+  "events": 385,
+  "decisions": 396,
+  "attribution": 395
+ }
+}

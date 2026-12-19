@@ -1,0 +1,96 @@
+{
+  "n": "14",
+  "title": "Переносы сроков (~1300 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Упростить форму оплаты — убрать необязательные поля",
+      "sourceQuote": "Тимур, упрощай форму: убери необязательные поля, оставь только контакт, адрес и способ оплаты.",
+      "speaker": "Соня",
+      "assigneeMention": "Тимур",
+      "deadlineMention": "к следующей среде",
+      "condition": "раз затронута вёрстка корзины"
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Оставить в форме только контакт, адрес и способ оплаты",
+      "sourceQuote": "оставь только контакт, адрес и способ оплаты",
+      "speaker": "Соня",
+      "assigneeMention": "Тимур",
+      "deadlineMention": "к следующей среде",
+      "condition": "раз затронута вёрстка корзины"
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Упростить форму оплаты к следующей среде",
+      "sourceQuote": "Принял, к следующей среде упрощу форму",
+      "speaker": "Тимур",
+      "assigneeMention": "Тимур",
+      "deadlineMention": "к следующей среде",
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Показать сравнение «до-после» по конверсии",
+      "sourceQuote": "покажу до-после по конверсии",
+      "speaker": "Тимур",
+      "assigneeMention": "Тимур",
+      "deadlineMention": "к следующей среде",
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "Собрать метрики по новой форме за неделю после релиза",
+      "sourceQuote": "Даша, метрики по новой форме собери за неделю после релиза",
+      "speaker": "Соня",
+      "assigneeMention": "Даша",
+      "deadlineMention": "за неделю после релиза",
+      "condition": null
+    },
+    {
+      "id": "o6",
+      "kind": "task",
+      "action": "Сравнить метрики новой формы с 4,8 процента",
+      "sourceQuote": "сравни с 4,8 процента",
+      "speaker": "Соня",
+      "assigneeMention": "Даша",
+      "deadlineMention": "за неделю после релиза",
+      "condition": null
+    },
+    {
+      "id": "o7",
+      "kind": "task",
+      "action": "Подготовить отчёт по метрикам",
+      "sourceQuote": "Ок, отчёт по метрикам через неделю после релиза.",
+      "speaker": "Даша",
+      "assigneeMention": "Даша",
+      "deadlineMention": "через неделю после релиза",
+      "condition": null
+    },
+    {
+      "id": "o8",
+      "kind": "info",
+      "action": "Катить форму тихо, без анонса клиентам",
+      "sourceQuote": "Решение фиксируем: форму катим тихо, без анонса.",
+      "speaker": "Соня",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 1138,
+    "completionTokens": 2719,
+    "latencyMs": 12023
+  },
+  "costRub": 0.09672143,
+  "totalMs": 12023,
+  "transcriptChars": 728
+}

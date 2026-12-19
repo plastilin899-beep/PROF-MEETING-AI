@@ -1,0 +1,27 @@
+{
+ "n": "K3",
+ "validatorIssues": [
+  {
+   "code": "DEADLINE_UNGROUNDED",
+   "taskIndex": 1,
+   "message": "Срок «когда вернётся из отпуска» задачи 2 не найден в тексте встречи.",
+   "fixApplied": false
+  }
+ ],
+ "flags": [
+  {
+   "flagId": "F-001",
+   "kind": "deadline-condition",
+   "taskIndex": 1,
+   "proposal": {
+    "type": "deadline-to-requirement"
+   },
+   "evidence": "когда вернётся из отпуска",
+   "message": "Поле deadline выглядит условием, а не сроком: «когда вернётся из отпуска»"
+  }
+ ],
+ "fixApplied": [],
+ "flagCounts": {
+  "deadline-condition": 1
+ }
+}

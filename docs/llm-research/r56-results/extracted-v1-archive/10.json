@@ -1,0 +1,106 @@
+{
+  "n": "10",
+  "title": "Онбординг (~600 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Принести паспорт и СНИЛС для оформления",
+      "sourceQuote": "Глеб Алексеев, паспорт и СНИЛС принесите?",
+      "speaker": "Светлана",
+      "assigneeMention": "Глеб Алексеев",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Принести паспорт",
+      "sourceQuote": "Завтра принесу паспорт, СНИЛС на месте.",
+      "speaker": "Глеб",
+      "assigneeMention": "Глеб",
+      "deadlineMention": "Завтра",
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Заполнить все документы",
+      "sourceQuote": "Все документы заполню до понедельника.",
+      "speaker": "Глеб",
+      "assigneeMention": "Глеб",
+      "deadlineMention": "до понедельника",
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Создать учётные записи в рабочих системах",
+      "sourceQuote": "Учётные записи в рабочих системах я создам сегодня до вечера.",
+      "speaker": "Светлана",
+      "assigneeMention": "Светлана",
+      "deadlineMention": "сегодня до вечера",
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "info",
+      "action": "Доступ к базе знаний появится автоматически",
+      "sourceQuote": "Доступ к базе знаний появится автоматически.",
+      "speaker": "Светлана",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o6",
+      "kind": "event",
+      "action": "Общий завтрак",
+      "sourceQuote": "Общий завтрак в пятницу в 10:00",
+      "speaker": "Светлана",
+      "assigneeMention": null,
+      "deadlineMention": "в пятницу в 10:00",
+      "condition": null
+    },
+    {
+      "id": "o7",
+      "kind": "task",
+      "action": "Прислать приглашение",
+      "sourceQuote": "приглашение пришлю",
+      "speaker": "Светлана",
+      "assigneeMention": "Светлана",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o8",
+      "kind": "event",
+      "action": "Наставник зайдёт к Глебу",
+      "sourceQuote": "она зайдёт к тебе после обеда сегодня",
+      "speaker": "Светлана",
+      "assigneeMention": "Регина Степановна",
+      "deadlineMention": "после обеда сегодня",
+      "condition": null
+    },
+    {
+      "id": "o9",
+      "kind": "task",
+      "action": "Подписать согласие на обработку данных вместе с остальными документами",
+      "sourceQuote": "Ещё прошу тебя подписать согласие на обработку данных вместе с остальными документами до понедельника.",
+      "speaker": "Светлана",
+      "assigneeMention": "Глеб",
+      "deadlineMention": "до понедельника",
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 1106,
+    "completionTokens": 2095,
+    "latencyMs": 9384
+  },
+  "costRub": 0.07574111,
+  "totalMs": 9385,
+  "transcriptChars": 629
+}

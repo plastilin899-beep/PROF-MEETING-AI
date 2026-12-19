@@ -1,0 +1,86 @@
+{
+  "n": "6",
+  "title": "Статус без задач (~560 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "info",
+      "action": "Приёмка товара идёт по графику, все позиции из последней поставки разместили",
+      "sourceQuote": "Приёмка товара идёт по графику, все позиции из последней поставки разместили.",
+      "speaker": "Костя",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "info",
+      "action": "Несоответствий нет",
+      "sourceQuote": "Несоответствий нет.",
+      "speaker": "Костя",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "info",
+      "action": "Смены укомплектованы, план по выручке на декабрь выполняем",
+      "sourceQuote": "Смены укомплектованы, план по выручке на декабрь выполняем.",
+      "speaker": "Лена",
+      "assigneeMention": null,
+      "deadlineMention": "на декабрь",
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "info",
+      "action": "Возвратов за неделю почти не было, все обработали в срок",
+      "sourceQuote": "Возвратов за неделю почти не было, все обработали в срок.",
+      "speaker": "Лена",
+      "assigneeMention": null,
+      "deadlineMention": "за неделю",
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "info",
+      "action": "Ответила на вопрос про подарочную упаковку, человек доволен",
+      "sourceQuote": "Один вопрос про подарочную упаковку, я ответила, человек доволен.",
+      "speaker": "Лена",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o6",
+      "kind": "info",
+      "action": "Зафиксировали статус, ничего не меняем",
+      "sourceQuote": "Тогда сегодня только зафиксировали статус, ничего не меняем.",
+      "speaker": "Олег",
+      "assigneeMention": null,
+      "deadlineMention": "сегодня",
+      "condition": null
+    },
+    {
+      "id": "o7",
+      "kind": "event",
+      "action": "Обсудить январский план",
+      "sourceQuote": "На следующей неделе обсудим январский план.",
+      "speaker": "Олег",
+      "assigneeMention": null,
+      "deadlineMention": "На следующей неделе",
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 1062,
+    "completionTokens": 1356,
+    "latencyMs": 7658
+  },
+  "costRub": 0.05086182,
+  "totalMs": 7658,
+  "transcriptChars": 538
+}

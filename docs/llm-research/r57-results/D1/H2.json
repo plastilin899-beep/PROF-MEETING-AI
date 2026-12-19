@@ -1,0 +1,339 @@
+{
+ "n": "H2",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Перенос демонстрации клиенту на вторник и подготовка стенда и сценария",
+   "participants": [
+    "Рустам",
+    "Алиса",
+    "Марат"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Демонстрацию клиенту перенесли на вторник.",
+    "sourceQuote": "Демонстрацию клиенту переносим: была в четверг, потом говорили «в понедельник», останавливаемся на вторнике."
+   },
+   {
+    "text": "Алиса обновит демо-стенд с новыми тарифами и переключателем валют ко вторнику к утру.",
+    "sourceQuote": "Стенд с тарифами и валютами будет готов во вторник к утру."
+   },
+   {
+    "text": "Марат подготовит сценарий демонстрации к понедельнику.",
+    "sourceQuote": "Марат, сценарий демонстрации напиши к понедельнику, чтобы во вторник было что показывать."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Перенести демонстрацию клиенту на вторник",
+    "sourceQuote": "Демонстрацию клиенту переносим: была в четверг, потом говорили «в понедельник», останавливаемся на вторнике.",
+    "assigneeMention": null,
+    "deadlineMention": "на вторнике",
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Обновить демо-стенд: новые тарифы и переключатель валют",
+    "sourceQuote": "Алиса, обнови демо-стенд: новые тарифы и переключатель валют. Именно к стенду — ко вторнику, не к презентации в целом.",
+    "assigneeMention": "Алиса",
+    "deadlineMention": "ко вторнику",
+    "condition": null
+   },
+   {
+    "id": "o3",
+    "action": "Написать сценарий демонстрации",
+    "sourceQuote": "Марат, сценарий демонстрации напиши к понедельнику, чтобы во вторник было что показывать.",
+    "assigneeMention": "Марат",
+    "deadlineMention": "к понедельнику",
+    "condition": null
+   }
+  ],
+  "events": [
+   {
+    "id": "e1",
+    "description": "Демонстрация клиенту перенесена: была в четверг, затем понедельник, финально — вторник.",
+    "sourceQuote": "Демонстрацию клиенту переносим: была в четверг, потом говорили «в понедельник», останавливаемся на вторнике.",
+    "logistics": []
+   }
+  ],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Демонстрацию клиенту перенести на вторник (вместо четверга и понедельника).",
+    "sourceQuote": "Демонстрацию клиенту переносим: была в четверг, потом говорили «в понедельник», останавливаемся на вторнике."
+   },
+   {
+    "id": "d2",
+    "text": "Алиса обновляет демо-стенд: новые тарифы и переключатель валют — к утру вторника.",
+    "sourceQuote": "Алиса, обнови демо-стенд: новые тарифы и переключатель валют. Именно к стенду — ко вторнику, не к презентации в целом."
+   },
+   {
+    "id": "d3",
+    "text": "Марат пишет сценарий демонстрации к понедельнику.",
+    "sourceQuote": "Марат, сценарий демонстрации напиши к понедельнику, чтобы во вторник было что показывать."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Перенести демонстрацию клиенту на вторник",
+    "sourceQuote": "Демонстрацию клиенту переносим: была в четверг, потом говорили «в понедельник», останавливаемся на вторнике.",
+    "assignee": null,
+    "deadline": "на вторнике",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "Зафиксировать вторник как день демонстрации",
+    "sourceQuote": "Ок, вторник фиксируем.",
+    "assignee": "Алиса",
+    "deadline": "вторник",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a3",
+    "actionCore": "Обновить демо-стенд: новые тарифы и переключатель валют",
+    "sourceQuote": "Алиса, обнови демо-стенд: новые тарифы и переключатель валют. Именно к стенду — ко вторнику, не к презентации в целом.",
+    "assignee": "Алиса",
+    "deadline": "ко вторнику",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a4",
+    "actionCore": "Подготовить стенд с тарифами и валютами",
+    "sourceQuote": "Стенд с тарифами и валютами будет готов во вторник к утру.",
+    "assignee": "Алиса",
+    "deadline": "во вторник к утру",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a5",
+    "actionCore": "Написать сценарий демонстрации",
+    "sourceQuote": "Марат, сценарий демонстрации напиши к понедельнику, чтобы во вторник было что показывать.",
+    "assignee": "Марат",
+    "deadline": "к понедельнику",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a6",
+    "actionCore": "Сделать сценарий к понедельнику",
+    "sourceQuote": "Сценарий к понедельнику сделаю.",
+    "assignee": "Марат",
+    "deadline": "к понедельнику",
+    "condition": null,
+    "dependsOn": null
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Демонстрацию клиенту перенесли на вторник.\n• Алиса обновит демо-стенд с новыми тарифами и переключателем валют ко вторнику к утру.\n• Марат подготовит сценарий демонстрации к понедельнику.",
+  "tasks": [
+   {
+    "title": "Обновить демо-стенд: новые тарифы и переключатель валют",
+    "description": "Алиса, обнови демо-стенд: новые тарифы и переключатель валют. Именно к стенду — ко вторнику, не к презентации в целом.",
+    "requirements": [],
+    "assignee": "Алиса",
+    "deadline": "ко вторнику"
+   },
+   {
+    "title": "Написать сценарий демонстрации",
+    "description": "Марат, сценарий демонстрации напиши к понедельнику, чтобы во вторник было что показывать.",
+    "requirements": [],
+    "assignee": "Марат",
+    "deadline": "к понедельнику"
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "conflictId": "c1",
+   "type": "classification",
+   "taskObId": "o1",
+   "action": "Перенести демонстрацию клиенту на вторник",
+   "opinionA": "task",
+   "opinionB": "event: Демонстрация клиенту перенесена: была в четверг, затем понедельник, финально — вторник. (e1)",
+   "verdict": {
+    "conflictId": "c1",
+    "resolution": "event",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "Демонстрацию клиенту переносим: была в четверг, потом говорили «в понедельник», останавливаемся на вторнике.",
+    "reason": "Речь о переносе календарного события — демонстрации клиенту; обязательство по действию не формулируется, фиксируется дата вторник."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c2",
+   "type": "classification",
+   "taskObId": "o3",
+   "action": "Написать сценарий демонстрации",
+   "opinionA": "task",
+   "opinionB": "event: Демонстрация клиенту перенесена: была в четверг, затем понедельник, финально — вторник. (e1)",
+   "verdict": {
+    "conflictId": "c2",
+    "resolution": "task",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "Рустам: Марат, сценарий демонстрации напиши к понедельнику, чтобы во вторник было что показывать.\nМарат: Сценарий к понедельнику сделаю.",
+    "reason": "Есть прямое поручение написать сценарий и подтверждение исполнителя, то есть принятое обязательство о действии, а не только событие демонстрации."
+   },
+   "applied": true
+  }
+ ],
+ "unresolved": [],
+ "excluded": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Перенести демонстрацию клиенту на вторник",
+   "verdict": {
+    "conflictId": "c1",
+    "resolution": "event",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "Демонстрацию клиенту переносим: была в четверг, потом говорили «в понедельник», останавливаемся на вторнике.",
+    "reason": "Речь о переносе календарного события — демонстрации клиенту; обязательство по действию не формулируется, фиксируется дата вторник."
+   }
+  }
+ ],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Перенести демонстрацию клиенту на вторник",
+   "sourceQuote": "Демонстрацию клиенту переносим: была в четверг, потом говорили «в понедельник», останавливаемся на вторнике.",
+   "quoteGrounded": true,
+   "assigneeSource": "D3",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Обновить демо-стенд: новые тарифы и переключатель валют",
+   "sourceQuote": "Алиса, обнови демо-стенд: новые тарифы и переключатель валют. Именно к стенду — ко вторнику, не к презентации в целом.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o3",
+   "action": "Написать сценарий демонстрации",
+   "sourceQuote": "Марат, сценарий демонстрации напиши к понедельнику, чтобы во вторник было что показывать.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 463,
+   "completionTokens": 118,
+   "costRub": 0.00639383,
+   "costEstimated": false,
+   "latencyMs": 362
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 541,
+   "completionTokens": 778,
+   "costRub": 0.028819010000000003,
+   "costEstimated": false,
+   "latencyMs": 391
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 813,
+   "completionTokens": 1431,
+   "costRub": 0.05204088,
+   "costEstimated": false,
+   "latencyMs": 376
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 692,
+   "completionTokens": 512,
+   "costRub": 0.02074972,
+   "costEstimated": false,
+   "latencyMs": 359
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 524,
+   "completionTokens": 287,
+   "costRub": 0.012353890000000001,
+   "costEstimated": false,
+   "latencyMs": 405
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 817,
+   "completionTokens": 890,
+   "costRub": 0.03401977,
+   "costEstimated": false,
+   "latencyMs": 781
+  }
+ ],
+ "verifyAttempts": [
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 699,
+   "completionTokens": 375,
+   "costRub": 0.01621794,
+   "costEstimated": false,
+   "latencyMs": 413
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 696,
+   "completionTokens": 266,
+   "costRub": 0.012566860000000001,
+   "costEstimated": false,
+   "latencyMs": 436
+  }
+ ],
+ "costRub": 0.18316190000000004,
+ "costEstimatedRub": 0,
+ "wallMs": 12603,
+ "perOpLatencyMs": {
+  "meta": 362,
+  "summary": 391,
+  "tasks": 376,
+  "events": 359,
+  "decisions": 405,
+  "attribution": 781
+ }
+}

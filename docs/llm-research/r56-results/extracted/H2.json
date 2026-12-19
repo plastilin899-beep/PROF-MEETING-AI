@@ -1,0 +1,61 @@
+{
+  "n": "H2",
+  "title": "Двойной перенос срока (~950 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "event",
+      "action": "Демонстрацию клиенту переносят на вторник",
+      "sourceQuote": "Демонстрацию клиенту переносим: была в четверг, потом говорили «в понедельник», останавливаемся на вторнике.",
+      "assigneeMention": null,
+      "deadlineMention": "на вторнике",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Обновить демо-стенд: новые тарифы и переключатель валют",
+      "sourceQuote": "Алиса, обнови демо-стенд: новые тарифы и переключатель валют.",
+      "assigneeMention": "Алиса",
+      "deadlineMention": "ко вторнику",
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Стенд с тарифами и валютами будет готов",
+      "sourceQuote": "Стенд с тарифами и валютами будет готов во вторник к утру.",
+      "assigneeMention": null,
+      "deadlineMention": "во вторник к утру",
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Написать сценарий демонстрации",
+      "sourceQuote": "Марат, сценарий демонстрации напиши к понедельнику, чтобы во вторник было что показывать.",
+      "assigneeMention": "Марат",
+      "deadlineMention": "к понедельнику",
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "Сделать сценарий",
+      "sourceQuote": "Сценарий к понедельнику сделаю.",
+      "assigneeMention": null,
+      "deadlineMention": "к понедельнику",
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 919,
+    "completionTokens": 1175,
+    "latencyMs": 6088
+  },
+  "costRub": 0.044066140000000004,
+  "totalMs": 6088,
+  "transcriptChars": 476
+}

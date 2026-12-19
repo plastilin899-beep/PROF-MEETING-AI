@@ -1,0 +1,52 @@
+{
+  "n": "K4",
+  "title": "Перенос и отмена (~900 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Показать готовую интеграцию с 1С в срок до 20-го числа (срок сдвинут с 15-го).",
+      "sourceQuote": "Реально показать до 20-го.",
+      "assigneeMention": "Вера",
+      "deadlineMention": "до 20-го",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "info",
+      "action": "Миграция справочников откладывается до завершения интеграции.",
+      "sourceQuote": "Нет, миграцию откладываем, сначала интеграция.",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Подключиться только к проверке справочников.",
+      "sourceQuote": "Тогда я подключусь только к проверке справочников, когда интеграция заработает.",
+      "assigneeMention": "Света",
+      "deadlineMention": null,
+      "condition": "когда интеграция заработает"
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Включить в финальный отчёт список расхождений с учётной системой.",
+      "sourceQuote": "Вера, и включи в финальный отчёт список расхождений с нашей учётной системой.",
+      "assigneeMention": "Вера",
+      "deadlineMention": null,
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 928,
+    "completionTokens": 1339,
+    "latencyMs": 8023
+  },
+  "costRub": 0.049583329999999995,
+  "totalMs": 8024,
+  "transcriptChars": 533
+}

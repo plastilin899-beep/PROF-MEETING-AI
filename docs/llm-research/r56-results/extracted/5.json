@@ -1,0 +1,115 @@
+{
+  "n": "5",
+  "title": "Планёрка перед релизом (~980 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "event",
+      "action": "Провести релиз 24 декабря без переноса",
+      "sourceQuote": "Напоминаю, релиз назначен на 24 декабря, переносить его больше нельзя.",
+      "assigneeMention": null,
+      "deadlineMention": "24 декабря",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "info",
+      "action": "Сообщить, что тестирование первой очереди закончено без критических багов",
+      "sourceQuote": "Тестирование первой очереди закончили, багов критических нет.",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Закрыть вторую очередь тестирования",
+      "sourceQuote": "Вторую очередь закрываем послезавтра.",
+      "assigneeMention": null,
+      "deadlineMention": "послезавтра",
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Обновить документацию, переписав раздел про новые отчёты",
+      "sourceQuote": "Обновлю документацию к четвергу, как договаривались.",
+      "assigneeMention": "Виктор",
+      "deadlineMention": "к четвергу",
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "info",
+      "action": "Сообщить, что каталог тарифов готов",
+      "sourceQuote": "Каталог готов, но финальные цены утвердит финансовый отдел только после релиза.",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o6",
+      "kind": "info",
+      "action": "Утвердить финальные цены каталога",
+      "sourceQuote": "финальные цены утвердит финансовый отдел только после релиза",
+      "assigneeMention": "финансовый отдел",
+      "deadlineMention": null,
+      "condition": "после релиза"
+    },
+    {
+      "id": "o7",
+      "kind": "task",
+      "action": "Пересобрать каталог с новыми ценами",
+      "sourceQuote": "Пересоберу каталог с новыми ценами после 24-го, когда придёт подтверждение.",
+      "assigneeMention": "Юлия",
+      "deadlineMention": "после 24-го",
+      "condition": "когда придёт подтверждение"
+    },
+    {
+      "id": "o8",
+      "kind": "event",
+      "action": "Созвониться с подрядчиком по дизайну",
+      "sourceQuote": "Я созвонюсь с ними завтра в 16:00",
+      "assigneeMention": "Тимур",
+      "deadlineMention": "завтра в 16:00",
+      "condition": null
+    },
+    {
+      "id": "o9",
+      "kind": "task",
+      "action": "Зафиксировать правки по иконкам",
+      "sourceQuote": "зафиксирую правки",
+      "assigneeMention": "Тимур",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o10",
+      "kind": "task",
+      "action": "Разослать график дежурств",
+      "sourceQuote": "график дежурств Ким разошлёт в пятницу",
+      "assigneeMention": "Ким",
+      "deadlineMention": "в пятницу",
+      "condition": null
+    },
+    {
+      "id": "o11",
+      "kind": "task",
+      "action": "Дежурить в день релиза",
+      "sourceQuote": "в этот день дежурит вся команда поддержки",
+      "assigneeMention": "вся команда поддержки",
+      "deadlineMention": "в этот день",
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 1056,
+    "completionTokens": 2351,
+    "latencyMs": 11543
+  },
+  "costRub": 0.08401321,
+  "totalMs": 11544,
+  "transcriptChars": 902
+}

@@ -1,0 +1,38 @@
+{
+ "n": "K4",
+ "validatorIssues": [
+  {
+   "code": "DEADLINE_UNGROUNDED",
+   "taskIndex": 1,
+   "message": "Срок «после того, как интеграция заработает» задачи 2 не найден в тексте встречи.",
+   "fixApplied": false
+  }
+ ],
+ "flags": [
+  {
+   "flagId": "F-001",
+   "kind": "deadline-condition",
+   "taskIndex": 1,
+   "proposal": {
+    "type": "deadline-to-requirement"
+   },
+   "evidence": "после того, как интеграция заработает",
+   "message": "Поле deadline выглядит условием, а не сроком: «после того, как интеграция заработает»"
+  },
+  {
+   "flagId": "F-002",
+   "kind": "split-candidate",
+   "taskIndex": 2,
+   "proposal": {
+    "type": "merge"
+   },
+   "evidence": "Включить список расхождений в финальный отчёт",
+   "message": "Заголовок выглядит под-действием («Включить список расхождений в финальный отчёт») — возможна часть другого поручения"
+  }
+ ],
+ "fixApplied": [],
+ "flagCounts": {
+  "deadline-condition": 1,
+  "split-candidate": 1
+ }
+}

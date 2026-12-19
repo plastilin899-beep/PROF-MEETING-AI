@@ -1,0 +1,87 @@
+{
+  "runs": [
+    "R55A"
+  ],
+  "totals": {
+    "meetings": 38,
+    "ok": 38,
+    "clean": 38,
+    "fixed": 0,
+    "unresolved": 0,
+    "tier1Meetings": 0,
+    "tier2Attempted": 0,
+    "tier2Accepted": 0,
+    "tier2Rejected": 0,
+    "damagedMeetings": 0,
+    "errorMeetings": 0
+  },
+  "statsByRun": {
+    "R55A": {
+      "LOST_DL": {
+        "baseDefectMeetings": 0,
+        "detected": 0,
+        "fixed": 0,
+        "flaggedNotFixed": 0,
+        "missed": 0,
+        "falseFixed": 0
+      },
+      "UNGROUNDED_DL": {
+        "baseDefectMeetings": 0,
+        "detected": 0,
+        "fixed": 0,
+        "flaggedNotFixed": 0,
+        "missed": 0,
+        "falseFixed": 0
+      },
+      "UNGROUNDED_ASSIGNEE": {
+        "baseDefectMeetings": 0,
+        "detected": 0,
+        "fixed": 0,
+        "flaggedNotFixed": 0,
+        "missed": 0,
+        "falseFixed": 0
+      },
+      "MERGE": {
+        "baseDefectMeetings": 0,
+        "detected": 0,
+        "fixed": 0,
+        "flaggedNotFixed": 0,
+        "missed": 0,
+        "falseFixed": 0
+      },
+      "ASSIGNEE_MISSING": {
+        "baseDefectMeetings": 1,
+        "detected": 0,
+        "fixed": 0,
+        "flaggedNotFixed": 0,
+        "missed": 0,
+        "falseFixed": 0
+      },
+      "ASSIGNEE_WRONG": {
+        "baseDefectMeetings": 0,
+        "detected": 0,
+        "fixed": 0,
+        "flaggedNotFixed": 0,
+        "missed": 0,
+        "falseFixed": 0
+      },
+      "DL_FOREIGN": {
+        "baseDefectMeetings": 0,
+        "detected": 0,
+        "fixed": 0,
+        "flaggedNotFixed": 0,
+        "missed": 0,
+        "falseFixed": 0
+      },
+      "EXTRA_TASK": {
+        "baseDefectMeetings": 0,
+        "detected": 0,
+        "fixed": 0,
+        "flaggedNotFixed": 0,
+        "missed": 0,
+        "falseFixed": 0
+      }
+    }
+  },
+  "damageRows": []
+}

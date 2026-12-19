@@ -1,0 +1,126 @@
+{
+  "n": "12",
+  "title": "Сравнение производств (~1250 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Лариса должна посчитать два варианта размещения второй партии.",
+      "sourceQuote": "Решаем, где размещать вторую партию. Лариса, посчитай два варианта.",
+      "speaker": "Аркадий",
+      "assigneeMention": "Лариса",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "info",
+      "action": "Сообщение о начатом расчёте: цены заводов А и Б.",
+      "sourceQuote": "Уже начала: завод А — цена за штуку 4,2 рубля при партии 50 тысяч, завод Б — 4,6 рубля.",
+      "speaker": "Лариса",
+      "assigneeMention": "Лариса",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Сравнивать варианты не только по цене за штуку.",
+      "sourceQuote": "Сравнивай не только цену за штуку.",
+      "speaker": "Аркадий",
+      "assigneeMention": "Лариса",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Включить в расчёт транспортные расходы до склада.",
+      "sourceQuote": "В расчёт возьми транспортные расходы до склада",
+      "speaker": "Аркадий",
+      "assigneeMention": "Лариса",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "Включить в расчёт риски срыва сроков у каждого завода.",
+      "sourceQuote": "риски срыва сроков у каждого завода",
+      "speaker": "Аркадий",
+      "assigneeMention": "Лариса",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o6",
+      "kind": "task",
+      "action": "Включить в расчёт стоимость контроля качества на месте.",
+      "sourceQuote": "стоимость контроля качества на месте",
+      "speaker": "Аркадий",
+      "assigneeMention": "Лариса",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o7",
+      "kind": "task",
+      "action": "Подготовить сводный расчёт полной стоимости партии как итог.",
+      "sourceQuote": "Итог — сводный расчёт полной стоимости партии.",
+      "speaker": "Аркадий",
+      "assigneeMention": "Лариса",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o8",
+      "kind": "task",
+      "action": "Сделать сводную таблицу по каждому заводу.",
+      "sourceQuote": "Сводную таблицу сделаю к среде.",
+      "speaker": "Лариса",
+      "assigneeMention": "Лариса",
+      "deadlineMention": "к среде",
+      "condition": null
+    },
+    {
+      "id": "o9",
+      "kind": "task",
+      "action": "Выделить в таблице строчку с итогом по каждому варианту.",
+      "sourceQuote": "в таблице выдели строчку с итогом по каждому варианту",
+      "speaker": "Аркадий",
+      "assigneeMention": "Лариса",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o10",
+      "kind": "task",
+      "action": "Не выходить за бюджет партии 260 тысяч рублей.",
+      "sourceQuote": "Бюджет партии не должен выйти за 260 тысяч рублей.",
+      "speaker": "Аркадий",
+      "assigneeMention": "Лариса",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o11",
+      "kind": "task",
+      "action": "Учесть ограничение 260 тысяч рублей в итоговой строке.",
+      "sourceQuote": "Ограничение 260 тысяч учту в итоговой строке.",
+      "speaker": "Лариса",
+      "assigneeMention": "Лариса",
+      "deadlineMention": null,
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 1139,
+    "completionTokens": 2650,
+    "latencyMs": 12372
+  },
+  "costRub": 0.09442559,
+  "totalMs": 12372,
+  "transcriptChars": 788
+}

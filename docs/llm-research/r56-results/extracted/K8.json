@@ -1,0 +1,61 @@
+{
+  "n": "K8",
+  "title": "Гранулярность (~880 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Подготовить коммерческое предложение для «ГидроМонтажа»: три тарифа, сроки реализации, гар",
+      "sourceQuote": "Пётр, подготовь коммерческое предложение для «ГидроМонтажа»: три тарифа, сроки реализации, гарантийные условия.",
+      "assigneeMention": "Пётр",
+      "deadlineMention": "до конца недели",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Взять три кейса из портфолио прошлого года для обязательного блока отзывов.",
+      "sourceQuote": "И обязательный блок — отзывы: возьми три кейса из портфолио прошлого года.",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Добавить три кейса в блок отзывов.",
+      "sourceQuote": "Учту, три кейса добавлю.",
+      "assigneeMention": "Пётр",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Обновить прайс-лист на 2027 год с учётом новых позиций по сервису.",
+      "sourceQuote": "Отдельно: прайс-лист на 2027 год обнови, там появились новые позиции по сервису.",
+      "assigneeMention": null,
+      "deadlineMention": "к концу месяца",
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "Взять в работу обновление прайс-листа.",
+      "sourceQuote": "Прайс тоже возьму.",
+      "assigneeMention": "Пётр",
+      "deadlineMention": null,
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 889,
+    "completionTokens": 1048,
+    "latencyMs": 6530
+  },
+  "costRub": 0.03967139,
+  "totalMs": 6532,
+  "transcriptChars": 399
+}

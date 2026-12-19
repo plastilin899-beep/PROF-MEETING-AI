@@ -1,0 +1,147 @@
+{
+ "n": "6",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Статус по магазину: склад, продавцы и замечания покупателей",
+   "participants": [
+    "Олег",
+    "Костя",
+    "Лена"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Приёмка товара идёт по графику, все позиции последней поставки размещены, несоответствий нет.",
+    "sourceQuote": "Приёмка товара идёт по графику, все позиции из последней поставки разместили. Несоответствий нет."
+   },
+   {
+    "text": "Смены укомплектованы, план по выручке на декабрь выполняется, возвраты за неделю обработаны в срок.",
+    "sourceQuote": "Смены укомплектованы, план по выручке на декабрь выполняем. Возвратов за неделю почти не было, все обработали в срок."
+   },
+   {
+    "text": "Вопрос покупателя о подарочной упаковке закрыт, покупатель доволен.",
+    "sourceQuote": "Один вопрос про подарочную упаковку, я ответила, человек доволен."
+   },
+   {
+    "text": "Решено сегодня только зафиксировать статус без изменений, январский план обсудить на следующей неделе.",
+    "sourceQuote": "Тогда сегодня только зафиксировали статус, ничего не меняем. На следующей неделе обсудим январский план."
+   }
+  ],
+  "tasks": [],
+  "events": [
+   {
+    "id": "e1",
+    "description": "Обсуждение январского плана на следующей неделе",
+    "sourceQuote": "На следующей неделе обсудим январский план.",
+    "logistics": []
+   }
+  ],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Изменений по магазину сегодня не вносим — только фиксируем статус; обсуждение январского плана переносится на следующую неделю.",
+    "sourceQuote": "Тогда сегодня только зафиксировали статус, ничего не меняем. На следующей неделе обсудим январский план."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Обсудить январский план",
+    "sourceQuote": "На следующей неделе обсудим январский план.",
+    "assignee": null,
+    "deadline": "На следующей неделе",
+    "condition": null,
+    "dependsOn": null
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Приёмка товара идёт по графику, все позиции последней поставки размещены, несоответствий нет.\n• Смены укомплектованы, план по выручке на декабрь выполняется, возвраты за неделю обработаны в срок.\n• Вопрос покупателя о подарочной упаковке закрыт, покупатель доволен.\n• Решено сегодня только зафиксировать статус без изменений, январский план обсудить на следующей неделе.",
+  "tasks": []
+ },
+ "conflicts": [],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 471,
+   "completionTokens": 210,
+   "costRub": 0.00950451,
+   "costEstimated": false,
+   "latencyMs": 378
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 549,
+   "completionTokens": 660,
+   "costRub": 0.02492619,
+   "costEstimated": false,
+   "latencyMs": 354
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 821,
+   "completionTokens": 24,
+   "costRub": 0.005159909999999999,
+   "costEstimated": false,
+   "latencyMs": 382
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 700,
+   "completionTokens": 306,
+   "costRub": 0.013922100000000001,
+   "costEstimated": false,
+   "latencyMs": 375
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 532,
+   "completionTokens": 364,
+   "costRub": 0.014964320000000001,
+   "costEstimated": false,
+   "latencyMs": 376
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 825,
+   "completionTokens": 535,
+   "costRub": 0.022223,
+   "costEstimated": false,
+   "latencyMs": 401
+  }
+ ],
+ "verifyAttempts": [],
+ "costRub": 0.09070002999999999,
+ "costEstimatedRub": 0,
+ "wallMs": 4177,
+ "perOpLatencyMs": {
+  "meta": 378,
+  "summary": 354,
+  "tasks": 382,
+  "events": 375,
+  "decisions": 376,
+  "attribution": 401
+ }
+}

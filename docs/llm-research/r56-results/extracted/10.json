@@ -1,0 +1,97 @@
+{
+  "n": "10",
+  "title": "Онбординг (~600 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Принести паспорт и СНИЛС для оформления",
+      "sourceQuote": "Глеб Алексеев, паспорт и СНИЛС принесите?",
+      "assigneeMention": "Глеб Алексеев",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Принести паспорт",
+      "sourceQuote": "Завтра принесу паспорт, СНИЛС на месте.",
+      "assigneeMention": null,
+      "deadlineMention": "Завтра",
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Заполнить все документы",
+      "sourceQuote": "Все документы заполню до понедельника.",
+      "assigneeMention": null,
+      "deadlineMention": "до понедельника",
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Создать учётные записи в рабочих системах",
+      "sourceQuote": "Учётные записи в рабочих системах я создам сегодня до вечера.",
+      "assigneeMention": null,
+      "deadlineMention": "сегодня до вечера",
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "info",
+      "action": "Доступ к базе знаний появится автоматически",
+      "sourceQuote": "Доступ к базе знаний появится автоматически.",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o6",
+      "kind": "event",
+      "action": "Общий завтрак с командой",
+      "sourceQuote": "Общий завтрак в пятницу в 10:00",
+      "assigneeMention": null,
+      "deadlineMention": "в пятницу в 10:00",
+      "condition": null
+    },
+    {
+      "id": "o7",
+      "kind": "task",
+      "action": "Прислать приглашение",
+      "sourceQuote": "приглашение пришлю",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o8",
+      "kind": "event",
+      "action": "Регина Степановна зайдёт к Глебу после обеда",
+      "sourceQuote": "она зайдёт к тебе после обеда сегодня",
+      "assigneeMention": "Регина Степановна",
+      "deadlineMention": "после обеда сегодня",
+      "condition": null
+    },
+    {
+      "id": "o9",
+      "kind": "task",
+      "action": "Подписать согласие на обработку данных с остальными документами",
+      "sourceQuote": "прошу тебя подписать согласие на обработку данных вместе с остальными документами до понедельника",
+      "assigneeMention": null,
+      "deadlineMention": "до понедельника",
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 971,
+    "completionTokens": 1431,
+    "latencyMs": 7308
+  },
+  "costRub": 0.05287986,
+  "totalMs": 7308,
+  "transcriptChars": 629
+}

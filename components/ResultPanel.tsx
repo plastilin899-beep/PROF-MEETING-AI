@@ -2,10 +2,11 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 
-import { formatResultForCopy } from "@/lib/format";
+import { copyText } from "@/lib/clipboard";
+import { formatResultForCopy, formatResultForMarkdown } from "@/lib/format";
 import type { MeetingResult } from "@/lib/schemas";
 
-import { CheckIcon, CopyIcon } from "./Icons";
+import { AlertIcon, CheckIcon, CopyIcon, DownloadIcon } from "./Icons";
 
 type CopyState = "idle" | "copied" | "error";
 
@@ -14,8 +15,21 @@ interface ResultPanelProps {
   headingRef: RefObject<HTMLHeadingElement | null>;
 }
 
+/** Скачивание файла через Blob: работает и на plain HTTP (Tailscale-приёмка). */
+function downloadText(filename: string, text: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1_000);
+}
+
 export function ResultPanel({ result, headingRef }: ResultPanelProps) {
   const [copyState, setCopyState] = useState<CopyState>("idle");
+  const fallbackRef = useRef<HTMLTextAreaElement | null>(null);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -27,17 +41,27 @@ export function ResultPanel({ result, headingRef }: ResultPanelProps) {
 
   async function handleCopy() {
     if (resetTimer.current) clearTimeout(resetTimer.current);
-    try {
-      await navigator.clipboard.writeText(formatResultForCopy(result));
+    const outcome = await copyText(formatResultForCopy(result));
+    // «Скопировано» показываем только при фактическом успехе.
+    if (outcome.ok) {
       setCopyState("copied");
       resetTimer.current = setTimeout(() => setCopyState("idle"), 2_200);
-    } catch {
+    } else {
       setCopyState("error");
+      // Резерв: полный текст в выделяемом поле, выделение сразу.
+      requestAnimationFrame(() => {
+        const helper = fallbackRef.current;
+        if (helper) {
+          helper.focus();
+          helper.select();
+        }
+      });
     }
   }
 
   const taskCount = result.tasks.length;
   const hasTasks = taskCount > 0;
+  const reviewFlags = result.reviewFlags ?? [];
 
   return (
     <section className="result-panel" aria-label="Итоги встречи">
@@ -82,10 +106,43 @@ export function ResultPanel({ result, headingRef }: ResultPanelProps) {
           </div>
 
           {copyState === "error" && (
-            <p className="copy-note" role="status">
-              Не удалось скопировать автоматически. Выделите текст резюме и
-              задач вручную.
-            </p>
+            <div className="copy-fallback" role="status">
+              <p className="copy-note">
+                Автоматическое копирование недоступно (страница открыта по HTTP
+                либо браузер запретил доступ к буферу). Текст ниже выделен —
+                скопируйте вручную, или сохраните файлом:
+              </p>
+              <textarea
+                ref={fallbackRef}
+                className="copy-fallback__text"
+                readOnly
+                rows={8}
+                aria-label="Итоги встречи для ручного копирования"
+                defaultValue={formatResultForCopy(result)}
+              />
+              <div className="copy-fallback__actions">
+                <button
+                  type="button"
+                  className="btn-ghost btn-ghost--small"
+                  onClick={() =>
+                    downloadText("meeting-summary.txt", formatResultForCopy(result))
+                  }
+                >
+                  <DownloadIcon className="icon icon--sm" />
+                  <span>Скачать TXT</span>
+                </button>
+                <button
+                  type="button"
+                  className="btn-ghost btn-ghost--small"
+                  onClick={() =>
+                    downloadText("meeting-summary.md", formatResultForMarkdown(result))
+                  }
+                >
+                  <DownloadIcon className="icon icon--sm" />
+                  <span>Скачать Markdown</span>
+                </button>
+              </div>
+            </div>
           )}
 
           {hasTasks ? (
@@ -103,8 +160,18 @@ export function ResultPanel({ result, headingRef }: ResultPanelProps) {
                     key={`${task.title}-${index}`}
                     style={{ "--row-index": index } as CSSProperties}
                   >
-                    <td data-label="Задача" className="task-title">
-                      {task.title}
+                    <td data-label="Задача" className="task-cell">
+                      <span className="task-title">{task.title}</span>
+                      {task.description && (
+                        <span className="task-desc">{task.description}</span>
+                      )}
+                      {task.requirements.length > 0 && (
+                        <ul className="task-reqs">
+                          {task.requirements.map((requirement, reqIndex) => (
+                            <li key={reqIndex}>{requirement}</li>
+                          ))}
+                        </ul>
+                      )}
                     </td>
                     <td
                       data-label="Ответственный"
@@ -149,6 +216,52 @@ export function ResultPanel({ result, headingRef }: ResultPanelProps) {
                 </p>
               </div>
             </div>
+          )}
+
+          {reviewFlags.length > 0 && (
+            <section className="review-block" aria-labelledby="review-heading">
+              <div className="review-head">
+                <span className="review-badge" aria-hidden="true">
+                  <AlertIcon className="icon icon--sm" />
+                </span>
+                <div>
+                  <h3 id="review-heading" className="review-heading">
+                    Требует проверки
+                  </h3>
+                  <p className="review-note">
+                    Возможно, это условия или договорённости, а не поручения
+                    конкретным людям. Задачи не изменены — проверьте их перед
+                    постановкой в работу.
+                  </p>
+                </div>
+              </div>
+              <ul className="review-list">
+                {reviewFlags.map((flag, index) => (
+                  <li
+                    key={`${flag.taskIndex}-${flag.title}`}
+                    className="review-item"
+                    style={{ "--row-index": index } as CSSProperties}
+                  >
+                    <div className="review-item-head">
+                      <span className="review-item-title">{flag.title}</span>
+                      {flag.assignee && (
+                        <span className="review-item-assignee">{flag.assignee}</span>
+                      )}
+                    </div>
+                    <ul className="review-item-reasons">
+                      {flag.reasons.map((reason) => (
+                        <li key={reason}>{reason}</li>
+                      ))}
+                    </ul>
+                    {flag.dependentTasks.length > 0 && (
+                      <p className="review-item-dep">
+                        Связанные задачи: {flag.dependentTasks.join("; ")}
+                      </p>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
         </div>
       </div>

@@ -1,0 +1,305 @@
+{
+ "n": "L6",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Сбор референсов палитры и обновление брендбука: зависимости от подтверждения клиента",
+   "participants": [
+    "Аня",
+    "Марк"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Аня подготовит референсы для новой палитры до вторника; эта задача не зависит от клиента.",
+    "sourceQuote": "Референсы для новой палитры соберу до вторника, это независимо от клиента."
+   },
+   {
+    "text": "Обновление брендбука Аня сделает только при письменном подтверждении клиентом новой палитры; ответ клиента ожидается до среды.",
+    "sourceQuote": "обновление брендбука сделаю, если клиент письменно подтвердит новую палитру — их ответ жду до среды."
+   },
+   {
+    "text": "Принято решение: если письменного подтверждения к среде не будет, обновление брендбука снимается с текущей итерации.",
+    "sourceQuote": "Ок, если подтверждения к среде нет — брендбук снимаем с этой итерации."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Собрать референсы для новой палитры",
+    "sourceQuote": "Референсы для новой палитры соберу до вторника, это независимо от клиента.",
+    "assigneeMention": "Аня",
+    "deadlineMention": "до вторника",
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Обновить брендбук",
+    "sourceQuote": "А вот обновление брендбука сделаю, если клиент письменно подтвердит новую палитру — их ответ жду до среды.",
+    "assigneeMention": "Аня",
+    "deadlineMention": "до среды",
+    "condition": "если клиент письменно подтвердит новую палитру"
+   },
+   {
+    "id": "o3",
+    "action": "Снять брендбук с этой итерации",
+    "sourceQuote": "Ок, если подтверждения к среде нет — брендбук снимаем с этой итерации.",
+    "assigneeMention": null,
+    "deadlineMention": "к среде",
+    "condition": "если подтверждения к среде нет"
+   }
+  ],
+  "events": [],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Аня собирает референсы для новой палитры до вторника; эта работа не зависит от клиента.",
+    "sourceQuote": "Референсы для новой палитры соберу до вторника, это независимо от клиента."
+   },
+   {
+    "id": "d2",
+    "text": "Обновление брендбука выполняется только при письменном подтверждении клиентом новой палитры к среде; иначе оно снимается с текущей итерации.",
+    "sourceQuote": "Ок, если подтверждения к среде нет — брендбук снимаем с этой итерации."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "собрать референсы для новой палитры",
+    "sourceQuote": "Референсы для новой палитры соберу до вторника, это независимо от клиента.",
+    "assignee": "Аня",
+    "deadline": "до вторника",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "обновить брендбук",
+    "sourceQuote": "А вот обновление брендбука сделаю, если клиент письменно подтвердит новую палитру — их ответ жду до среды.",
+    "assignee": "Аня",
+    "deadline": null,
+    "condition": "если клиент письменно подтвердит новую палитру",
+    "dependsOn": "клиент письменно подтвердит новую палитру"
+   },
+   {
+    "id": "a3",
+    "actionCore": "снять брендбук с этой итерации",
+    "sourceQuote": "Ок, если подтверждения к среде нет — брендбук снимаем с этой итерации.",
+    "assignee": null,
+    "deadline": null,
+    "condition": "если подтверждения к среде нет",
+    "dependsOn": "подтверждения к среде нет"
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Аня подготовит референсы для новой палитры до вторника; эта задача не зависит от клиента.\n• Обновление брендбука Аня сделает только при письменном подтверждении клиентом новой палитры; ответ клиента ожидается до среды.\n• Принято решение: если письменного подтверждения к среде не будет, обновление брендбука снимается с текущей итерации.",
+  "tasks": [
+   {
+    "title": "Собрать референсы для новой палитры",
+    "description": "Референсы для новой палитры соберу до вторника, это независимо от клиента.",
+    "requirements": [],
+    "assignee": "Аня",
+    "deadline": "до вторника"
+   },
+   {
+    "title": "Обновить брендбук",
+    "description": "А вот обновление брендбука сделаю, если клиент письменно подтвердит новую палитру — их ответ жду до среды.",
+    "requirements": [
+     "если клиент письменно подтвердит новую палитру"
+    ],
+    "assignee": "Аня",
+    "deadline": "их ответ жду до среды"
+   },
+   {
+    "title": "Снять брендбук с этой итерации",
+    "description": "Ок, если подтверждения к среде нет — брендбук снимаем с этой итерации.",
+    "requirements": [
+     "если подтверждения к среде нет"
+    ],
+    "assignee": null,
+    "deadline": "к среде"
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "conflictId": "c1",
+   "type": "deadline",
+   "taskObId": "o2",
+   "action": "Обновить брендбук",
+   "opinionA": "срок по TASKS: до среды",
+   "opinionB": "срок по ATTRIBUTION: — (a2)",
+   "verdict": {
+    "conflictId": "c1",
+    "resolution": "task",
+    "assigneeMention": "Аня",
+    "deadlineMention": "их ответ жду до среды",
+    "sourceQuote": "Аня: А вот обновление брендбука сделаю, если клиент письменно подтвердит новую палитру — их ответ жду до среды.",
+    "reason": "«до среды» — срок ожидания письменного подтверждения клиента, а не срок выполнения обновления брендбука; само обновление — условное обязательство Ани, без подтверждения к среде снимается."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c2",
+   "type": "deadline",
+   "taskObId": "o3",
+   "action": "Снять брендбук с этой итерации",
+   "opinionA": "срок по TASKS: к среде",
+   "opinionB": "срок по ATTRIBUTION: — (a3)",
+   "verdict": {
+    "conflictId": "c2",
+    "resolution": "task",
+    "assigneeMention": null,
+    "deadlineMention": "к среде",
+    "sourceQuote": "Ок, если подтверждения к среде нет — брендбук снимаем с этой итерации.",
+    "reason": "Марк принимает условное обязательство снять брендбук с итерации; условие привязано к сроку «к среде», поэтому срок назван."
+   },
+   "applied": true
+  }
+ ],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Собрать референсы для новой палитры",
+   "sourceQuote": "Референсы для новой палитры соберу до вторника, это независимо от клиента.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Обновить брендбук",
+   "sourceQuote": "А вот обновление брендбука сделаю, если клиент письменно подтвердит новую палитру — их ответ жду до среды.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "VERIFY",
+   "dependsOn": "клиент письменно подтвердит новую палитру"
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o3",
+   "action": "Снять брендбук с этой итерации",
+   "sourceQuote": "Ок, если подтверждения к среде нет — брендбук снимаем с этой итерации.",
+   "quoteGrounded": true,
+   "assigneeSource": "D3",
+   "deadlineSource": "VERIFY",
+   "dependsOn": "подтверждения к среде нет"
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 397,
+   "completionTokens": 121,
+   "costRub": 0.00614342,
+   "costEstimated": false,
+   "latencyMs": 337
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 475,
+   "completionTokens": 669,
+   "costRub": 0.024833400000000002,
+   "costEstimated": false,
+   "latencyMs": 371
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 747,
+   "completionTokens": 1061,
+   "costRub": 0.039350920000000005,
+   "costEstimated": false,
+   "latencyMs": 339
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 626,
+   "completionTokens": 49,
+   "costRub": 0.004958209999999999,
+   "costEstimated": false,
+   "latencyMs": 372
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 458,
+   "completionTokens": 1415,
+   "costRub": 0.04962223,
+   "costEstimated": false,
+   "latencyMs": 763
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 751,
+   "completionTokens": 4157,
+   "costRub": 0.14262376000000002,
+   "costEstimated": false,
+   "latencyMs": 371
+  }
+ ],
+ "verifyAttempts": [
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 380
+  },
+  {
+   "op": "verify",
+   "attempt": 2,
+   "ok": true,
+   "promptTokens": 609,
+   "completionTokens": 1141,
+   "costRub": 0.041286140000000006,
+   "costEstimated": false,
+   "latencyMs": 367
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 614,
+   "completionTokens": 543,
+   "costRub": 0.021369390000000002,
+   "costEstimated": false,
+   "latencyMs": 364
+  }
+ ],
+ "costRub": 0.33018747000000004,
+ "costEstimatedRub": 0,
+ "wallMs": 42101,
+ "perOpLatencyMs": {
+  "meta": 337,
+  "summary": 371,
+  "tasks": 339,
+  "events": 372,
+  "decisions": 763,
+  "attribution": 371
+ }
+}

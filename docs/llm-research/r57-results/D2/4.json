@@ -1,0 +1,482 @@
+{
+ "n": "4",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Заказ корпоративных толстовок с вышивкой логотипа",
+   "participants": [
+    "Наталья",
+    "Ирина"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Заказ — 150 корпоративных толстовок с вышивкой логотипа.",
+    "sourceQuote": "Хотим 150 штук с вышивкой логотипа."
+   },
+   {
+    "text": "Срок пошива после утверждения образца составляет три недели.",
+    "sourceQuote": "После утверждения образца пошив занимает три недели."
+   },
+   {
+    "text": "Для старта нужны образцы ткани и утверждённый макет.",
+    "sourceQuote": "Чтобы начать, нам нужны образцы ткани и утверждённый макет."
+   },
+   {
+    "text": "Ирина пришлёт образцы ткани до среды.",
+    "sourceQuote": "Успею до среды."
+   },
+   {
+    "text": "Макет согласовывает Марк; он вернётся из командировки в четверг, тогда макет и утвердят.",
+    "sourceQuote": "Макет у нас согласовывает Марк, он вернётся из командировки в четверг, тогда и утвердим."
+   },
+   {
+    "text": "Примерка назначена на понедельник в 12:00 в ателье.",
+    "sourceQuote": "И давайте назначим примерку на понедельник, в 12:00, у вас в ателье."
+   },
+   {
+    "text": "Наталья подготовит и отправит точную смету после получения образцов.",
+    "sourceQuote": "Как только получу образцы, посчитаю точную смету и отправлю вам."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Прислать образцы ткани до среды",
+    "sourceQuote": "Успею до среды.",
+    "assigneeMention": "Ирина",
+    "deadlineMention": "до среды",
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Согласовать (утвердить) макет",
+    "sourceQuote": "Макет у нас согласовывает Марк, он вернётся из командировки в четверг, тогда и утвердим.",
+    "assigneeMention": "Марк",
+    "deadlineMention": "в четверг",
+    "condition": "он вернётся из командировки в четверг"
+   },
+   {
+    "id": "o3",
+    "action": "Посчитать точную смету",
+    "sourceQuote": "Как только получу образцы, посчитаю точную смету и отправлю вам.",
+    "assigneeMention": "Наталья",
+    "deadlineMention": null,
+    "condition": "Как только получу образцы"
+   },
+   {
+    "id": "o4",
+    "action": "Отправить смету заказчику",
+    "sourceQuote": "посчитаю точную смету и отправлю вам",
+    "assigneeMention": "Наталья",
+    "deadlineMention": null,
+    "condition": "Как только получу образцы"
+   },
+   {
+    "id": "o5",
+    "action": "Подготовить стойку для примерок заранее",
+    "sourceQuote": "Стойку для примерок мы подготовим заранее.",
+    "assigneeMention": "Наталья",
+    "deadlineMention": "заранее",
+    "condition": null
+   },
+   {
+    "id": "o6",
+    "action": "Назначить и провести примерку в ателье",
+    "sourceQuote": "давайте назначим примерку на понедельник, в 12:00, у вас в ателье",
+    "assigneeMention": null,
+    "deadlineMention": "на понедельник, в 12:00",
+    "condition": null
+   }
+  ],
+  "events": [
+   {
+    "id": "e1",
+    "description": "Примерка заказа (150 толстовок с вышивкой логотипа) в понедельник в 12:00 в ателье",
+    "sourceQuote": "И давайте назначим примерку на понедельник, в 12:00, у вас в ателье.",
+    "logistics": [
+     "Стойку для примерок мы подготовим заранее"
+    ]
+   }
+  ],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Ирина пришлёт образцы ткани до среды.",
+    "sourceQuote": "Успею до среды."
+   },
+   {
+    "id": "d2",
+    "text": "Макет согласует и утвердит Марк в четверг после возвращения из командировки.",
+    "sourceQuote": "Макет у нас согласовывает Марк, он вернётся из командировки в четверг, тогда и утвердим."
+   },
+   {
+    "id": "d3",
+    "text": "Наталья рассчитает и отправит точную смету после получения образцов.",
+    "sourceQuote": "Как только получу образцы, посчитаю точную смету и отправлю вам."
+   },
+   {
+    "id": "d4",
+    "text": "Примерка назначена на понедельник в 12:00 в ателье.",
+    "sourceQuote": "Записала, ждём вас в понедельник в 12:00."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Прислать образцы ткани для заказа",
+    "sourceQuote": "Пришлёте образцы до среды?\nИрина: Успею до среды.",
+    "assignee": "Ирина",
+    "deadline": "до среды",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "Согласовать и утвердить макет",
+    "sourceQuote": "Макет у нас согласовывает Марк, он вернётся из командировки в четверг, тогда и утвердим.",
+    "assignee": "Марк",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": "он вернётся из командировки в четверг"
+   },
+   {
+    "id": "a3",
+    "actionCore": "Посчитать точную смету и отправить её",
+    "sourceQuote": "Как только получу образцы, посчитаю точную смету и отправлю вам.",
+    "assignee": "Наталья",
+    "deadline": null,
+    "condition": "Как только получу образцы",
+    "dependsOn": "Как только получу образцы"
+   },
+   {
+    "id": "a4",
+    "actionCore": "Подготовить стойку для примерок заранее",
+    "sourceQuote": "Стойку для примерок мы подготовим заранее.",
+    "assignee": "мы",
+    "deadline": "заранее",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a5",
+    "actionCore": "Провести примерку в ателье",
+    "sourceQuote": "давайте назначим примерку на понедельник, в 12:00, у вас в ателье.",
+    "assignee": null,
+    "deadline": "на понедельник, в 12:00",
+    "condition": null,
+    "dependsOn": null
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Заказ — 150 корпоративных толстовок с вышивкой логотипа.\n• Срок пошива после утверждения образца составляет три недели.\n• Для старта нужны образцы ткани и утверждённый макет.\n• Ирина пришлёт образцы ткани до среды.\n• Макет согласовывает Марк; он вернётся из командировки в четверг, тогда макет и утвердят.\n• Примерка назначена на понедельник в 12:00 в ателье.\n• Наталья подготовит и отправит точную смету после получения образцов.",
+  "tasks": [
+   {
+    "title": "Прислать образцы ткани до среды",
+    "description": "Успею до среды.",
+    "requirements": [],
+    "assignee": "Ирина",
+    "deadline": "до среды"
+   },
+   {
+    "title": "Согласовать (утвердить) макет",
+    "description": "Макет у нас согласовывает Марк, он вернётся из командировки в четверг, тогда и утвердим.",
+    "requirements": [
+     "он вернётся из командировки в четверг"
+    ],
+    "assignee": "Марк",
+    "deadline": "в четверг"
+   },
+   {
+    "title": "Посчитать точную смету",
+    "description": "Как только получу образцы, посчитаю точную смету и отправлю вам.",
+    "requirements": [
+     "Как только получу образцы"
+    ],
+    "assignee": "Наталья",
+    "deadline": null
+   },
+   {
+    "title": "Подготовить стойку для примерок заранее",
+    "description": "Стойку для примерок мы подготовим заранее.",
+    "requirements": [],
+    "assignee": "мы",
+    "deadline": "заранее"
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "conflictId": "c1",
+   "type": "classification",
+   "taskObId": "o5",
+   "action": "Подготовить стойку для примерок заранее",
+   "opinionA": "task",
+   "opinionB": "event-logistics: Стойку для примерок мы подготовим заранее (e1)",
+   "verdict": {
+    "conflictId": "c1",
+    "resolution": "task",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "Стойку для примерок мы подготовим заранее.",
+    "reason": "Наталья прямо берёт на себя обязательство заранее подготовить стойку для примерок; это не календарное событие, а действие со стороны исполнителя."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c2",
+   "type": "classification",
+   "taskObId": "o6",
+   "action": "Назначить и провести примерку в ателье",
+   "opinionA": "task",
+   "opinionB": "event: Примерка заказа (150 толстовок с вышивкой логотипа) в понедельник в 12:00 в ателье (e1)",
+   "verdict": {
+    "conflictId": "c2",
+    "resolution": "event",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "И давайте назначим примерку на понедельник, в 12:00, у вас в ателье. — Записала, ждём вас в понедельник в 12:00.",
+    "reason": "Примерка лишь назначена на конкретное время; в транскрипте нет обязательства выполнить действие, кроме фиксации календарной встречи."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c3",
+   "type": "deadline",
+   "taskObId": "o2",
+   "action": "Согласовать (утвердить) макет",
+   "opinionA": "срок по TASKS: в четверг",
+   "opinionB": "срок по ATTRIBUTION: — (a2)",
+   "verdict": {
+    "conflictId": "c3",
+    "resolution": "task",
+    "assigneeMention": "Марк",
+    "deadlineMention": "в четверг",
+    "sourceQuote": "Макет у нас согласовывает Марк, он вернётся из командировки в четверг, тогда и утвердим.",
+    "reason": "Ирина говорит, что макет согласовывает Марк; он вернётся в четверг, тогда и утвердим — срок привязан к четвергу."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c4",
+   "type": "assignee",
+   "taskObId": "o5",
+   "action": "Подготовить стойку для примерок заранее",
+   "opinionA": "исполнитель по TASKS: Наталья",
+   "opinionB": "исполнитель по ATTRIBUTION: мы (a4)",
+   "verdict": {
+    "conflictId": "c4",
+    "resolution": "task",
+    "assigneeMention": "мы",
+    "deadlineMention": "заранее",
+    "sourceQuote": "Стойку для примерок мы подготовим заранее.",
+    "reason": "Наталья говорит «мы подготовим заранее»: исполнитель назван собирательно «мы» (сторона ателье), личного имени в транскрипте нет, поэтому дословная привязка — «мы», а не «Наталья»."
+   },
+   "applied": true
+  }
+ ],
+ "unresolved": [],
+ "excluded": [
+  {
+   "finalId": "T-005",
+   "sourceObId": "o6",
+   "action": "Назначить и провести примерку в ателье",
+   "verdict": {
+    "conflictId": "c2",
+    "resolution": "event",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "И давайте назначим примерку на понедельник, в 12:00, у вас в ателье. — Записала, ждём вас в понедельник в 12:00.",
+    "reason": "Примерка лишь назначена на конкретное время; в транскрипте нет обязательства выполнить действие, кроме фиксации календарной встречи."
+   }
+  }
+ ],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Прислать образцы ткани до среды",
+   "sourceQuote": "Успею до среды.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Согласовать (утвердить) макет",
+   "sourceQuote": "Макет у нас согласовывает Марк, он вернётся из командировки в четверг, тогда и утвердим.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "VERIFY",
+   "dependsOn": "он вернётся из командировки в четверг"
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o3",
+   "action": "Посчитать точную смету",
+   "sourceQuote": "Как только получу образцы, посчитаю точную смету и отправлю вам.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": "Как только получу образцы"
+  },
+  {
+   "finalId": "T-004",
+   "sourceObId": "o5",
+   "action": "Подготовить стойку для примерок заранее",
+   "sourceQuote": "Стойку для примерок мы подготовим заранее.",
+   "quoteGrounded": true,
+   "assigneeSource": "VERIFY",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-005",
+   "sourceObId": "o6",
+   "action": "Назначить и провести примерку в ателье",
+   "sourceQuote": "давайте назначим примерку на понедельник, в 12:00, у вас в ателье",
+   "quoteGrounded": true,
+   "assigneeSource": "D3",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  }
+ ],
+ "deduped": [
+  {
+   "sourceObId": "o4",
+   "action": "Отправить смету заказчику"
+  }
+ ],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 525,
+   "completionTokens": 434,
+   "costRub": 0.01726165,
+   "costEstimated": false,
+   "latencyMs": 505
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 603,
+   "completionTokens": 375,
+   "costRub": 0.01570818,
+   "costEstimated": false,
+   "latencyMs": 375
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 875,
+   "completionTokens": 1745,
+   "costRub": 0.06284200000000001,
+   "costEstimated": false,
+   "latencyMs": 503
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 754,
+   "completionTokens": 233,
+   "costRub": 0.01177429,
+   "costEstimated": false,
+   "latencyMs": 346
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 586,
+   "completionTokens": 960,
+   "costRub": 0.035127660000000005,
+   "costEstimated": false,
+   "latencyMs": 361
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 398
+  },
+  {
+   "op": "attribution",
+   "attempt": 2,
+   "ok": true,
+   "promptTokens": 879,
+   "completionTokens": 1494,
+   "costRub": 0.05449239,
+   "costEstimated": false,
+   "latencyMs": 371
+  }
+ ],
+ "verifyAttempts": [
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 741,
+   "completionTokens": 251,
+   "costRub": 0.01230556,
+   "costEstimated": false,
+   "latencyMs": 350
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 762,
+   "completionTokens": 297,
+   "costRub": 0.01395117,
+   "costEstimated": false,
+   "latencyMs": 362
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 741,
+   "completionTokens": 538,
+   "costRub": 0.02187701,
+   "costEstimated": false,
+   "latencyMs": 339
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 744,
+   "completionTokens": 659,
+   "costRub": 0.02592829,
+   "costEstimated": false,
+   "latencyMs": 409
+  }
+ ],
+ "costRub": 0.2712682,
+ "costEstimatedRub": 0,
+ "wallMs": 61746,
+ "perOpLatencyMs": {
+  "meta": 505,
+  "summary": 375,
+  "tasks": 503,
+  "events": 346,
+  "decisions": 361,
+  "attribution": 371
+ }
+}

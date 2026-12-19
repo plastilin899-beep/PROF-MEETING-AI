@@ -1,0 +1,61 @@
+{
+  "n": "L10",
+  "title": "Смешанный: веха, условное ТЗ, предложение (~640 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "event",
+      "action": "Провести демо модуля для заказчика",
+      "sourceQuote": "Демо модуля для заказчика — 18-го.",
+      "assigneeMention": null,
+      "deadlineMention": "18-го",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Прислать Никите список вопросов для демо",
+      "sourceQuote": "Список вопросов для демо пришлю тебе до 16-го, Никита.",
+      "assigneeMention": "Кира",
+      "deadlineMention": "до 16-го",
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Подписать договор на пилот",
+      "sourceQuote": "Если демо пройдёт успешно — подписываем договор на пилот",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": "Если демо пройдёт успешно"
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Подготовить ТЗ на интеграцию",
+      "sourceQuote": "ты готовишь ТЗ на интеграцию",
+      "assigneeMention": "ты",
+      "deadlineMention": null,
+      "condition": "Если демо пройдёт успешно"
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "Начать подготовку ТЗ на интеграцию",
+      "sourceQuote": "Ок, ТЗ начну после успешного демо и договора.",
+      "assigneeMention": "Кира",
+      "deadlineMention": null,
+      "condition": "после успешного демо и договора"
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 906,
+    "completionTokens": 1249,
+    "latencyMs": 6514
+  },
+  "costRub": 0.04646501,
+  "totalMs": 6514,
+  "transcriptChars": 450
+}

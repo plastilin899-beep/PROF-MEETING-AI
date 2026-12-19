@@ -1,0 +1,42 @@
+{
+  "n": "8",
+  "title": "Короткая (~180 символов)",
+  "ok": true,
+  "params": {
+    "temperature": null,
+    "top_p": null,
+    "seed": null
+  },
+  "attempts": 1,
+  "latencyMs": 4870,
+  "promptTokens": 2195,
+  "completionTokens": 545,
+  "costRub": 0.029831200000000002,
+  "finishReasons": [
+    "stop"
+  ],
+  "attemptDetails": [
+    {
+      "ok": true,
+      "latencyMs": 4870,
+      "headersMs": 1230,
+      "bodyMs": 3640,
+      "validateMs": 8,
+      "finishReason": "stop",
+      "promptTokens": 2195,
+      "completionTokens": 545
+    }
+  ],
+  "result": {
+    "summary": "Договор с типографией подписан и находится у Артёма. Света поручила Артёму отправить его сегодня юристам в архив.",
+    "tasks": [
+      {
+        "title": "Отправить договор юристам в архив",
+        "description": "Артём должен отправить подписанный договор с типографией юристам в архив.",
+        "requirements": [],
+        "assignee": "Артём",
+        "deadline": "сегодня"
+      }
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "n": "6",
+  "title": "Статус без задач (~560 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "info",
+      "action": "Приёмка товара идёт по графику, позиции поставки размещены",
+      "sourceQuote": "Приёмка товара идёт по графику, все позиции из последней поставки разместили.",
+      "assigneeMention": "Костя",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "info",
+      "action": "Несоответствий по приёмке нет",
+      "sourceQuote": "Несоответствий нет.",
+      "assigneeMention": "Костя",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "info",
+      "action": "Смены укомплектованы, план по выручке на декабрь выполняется",
+      "sourceQuote": "Смены укомплектованы, план по выручке на декабрь выполняем.",
+      "assigneeMention": "Лена",
+      "deadlineMention": "на декабрь",
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "info",
+      "action": "Возвраты за неделю обработаны в срок",
+      "sourceQuote": "Возвратов за неделю почти не было, все обработали в срок.",
+      "assigneeMention": "Лена",
+      "deadlineMention": "в срок",
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "info",
+      "action": "Вопрос покупателя о подарочной упаковке решён",
+      "sourceQuote": "Один вопрос про подарочную упаковку, я ответила, человек доволен.",
+      "assigneeMention": "Лена",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o6",
+      "kind": "info",
+      "action": "Статус зафиксирован, изменения не вносятся",
+      "sourceQuote": "Тогда сегодня только зафиксировали статус, ничего не меняем.",
+      "assigneeMention": "Олег",
+      "deadlineMention": "сегодня",
+      "condition": null
+    },
+    {
+      "id": "o7",
+      "kind": "event",
+      "action": "Обсудить январский план",
+      "sourceQuote": "На следующей неделе обсудим январский план.",
+      "assigneeMention": null,
+      "deadlineMention": "На следующей неделе",
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 927,
+    "completionTokens": 1984,
+    "latencyMs": 10630
+  },
+  "costRub": 0.07108877,
+  "totalMs": 10630,
+  "transcriptChars": 538
+}

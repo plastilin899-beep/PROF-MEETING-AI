@@ -1,0 +1,251 @@
+{
+ "n": "2",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Как привлечь новых клиентов в следующем квартале",
+   "participants": [
+    "Марина",
+    "Павел",
+    "Юля"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Цель встречи — обсудить привлечение новых клиентов в следующем квартале.",
+    "sourceQuote": "Собрала вас на час, чтобы обсудить, как нам привлечь новых клиентов в следующий квартал."
+   },
+   {
+    "text": "Идею подкаста о производстве отложили как вариант на потом: подкаст дорогой и долгий.",
+    "sourceQuote": "Идея интересная, но подкаст дорого и долго. Запишите себе как вариант на потом."
+   },
+   {
+    "text": "Предложено партнёрство с выставкой; в прошлом году участие со стендом себя оправдало.",
+    "sourceQuote": "А если попробовать партнёрство с выставкой? Мы участвовали в прошлом году, стенд себя оправдал."
+   },
+   {
+    "text": "Усиление рассылки по старой базе уже проводили осенью, эффект был слабым.",
+    "sourceQuote": "Рассылка мы уже усиливали осенью, эффект был слабый."
+   },
+   {
+    "text": "Сегодня решение не приняли: каждый подумает отдельно, к теме вернутся через месяц.",
+    "sourceQuote": "Ладно, не будем сегодня решать. Подумайте каждый на досуге, как бы вы искали клиентов, и мы вернёмся к теме через месяц."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Записать подкаст как вариант на потом",
+    "sourceQuote": "Запишите себе как вариант на потом.",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Подумать на досуге, как искать клиентов",
+    "sourceQuote": "Подумайте каждый на досуге, как бы вы искали клиентов",
+    "assigneeMention": "каждый",
+    "deadlineMention": null,
+    "condition": null
+   }
+  ],
+  "events": [
+   {
+    "id": "e1",
+    "description": "Возврат к обсуждению темы привлечения новых клиентов через месяц",
+    "sourceQuote": "Подумайте каждый на досуге, как бы вы искали клиентов, и мы вернёмся к теме через месяц.",
+    "logistics": []
+   }
+  ],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Решение по привлечению клиентов сегодня не принимается: каждому участнику подумать над идеями самостоятельно, тема возвращается к обсуждению через месяц.",
+    "sourceQuote": "не будем сегодня решать. Подумайте каждый на досуге, как бы вы искали клиентов, и мы вернёмся к теме через месяц"
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Записать подкаст как вариант на потом",
+    "sourceQuote": "Запишите себе как вариант на потом.",
+    "assignee": null,
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "Подумать на досуге, как искать клиентов",
+    "sourceQuote": "Подумайте каждый на досуге, как бы вы искали клиентов",
+    "assignee": "каждый",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a3",
+    "actionCore": "Вернуться к теме через месяц",
+    "sourceQuote": "и мы вернёмся к теме через месяц",
+    "assignee": "мы",
+    "deadline": "через месяц",
+    "condition": null,
+    "dependsOn": null
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Цель встречи — обсудить привлечение новых клиентов в следующем квартале.\n• Идею подкаста о производстве отложили как вариант на потом: подкаст дорогой и долгий.\n• Предложено партнёрство с выставкой; в прошлом году участие со стендом себя оправдало.\n• Усиление рассылки по старой базе уже проводили осенью, эффект был слабым.\n• Сегодня решение не приняли: каждый подумает отдельно, к теме вернутся через месяц.",
+  "tasks": [
+   {
+    "title": "Записать подкаст как вариант на потом",
+    "description": "Запишите себе как вариант на потом.",
+    "requirements": [],
+    "assignee": null,
+    "deadline": null
+   },
+   {
+    "title": "Подумать на досуге, как искать клиентов",
+    "description": "Подумайте каждый на досуге, как бы вы искали клиентов",
+    "requirements": [],
+    "assignee": "каждый",
+    "deadline": null
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "conflictId": "c1",
+   "type": "classification",
+   "taskObId": "o2",
+   "action": "Подумать на досуге, как искать клиентов",
+   "opinionA": "task",
+   "opinionB": "event: Возврат к обсуждению темы привлечения новых клиентов через месяц (e1)",
+   "verdict": {
+    "conflictId": "c1",
+    "resolution": "task",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "Подумайте каждый на досуге, как бы вы искали клиентов, и мы вернёмся к теме через месяц.",
+    "reason": "Марина прямо просит каждого подумать на досуге, как искать клиентов; возврат к теме через месяц — отдельное календарное событие, но спорное утверждение является поручением."
+   },
+   "applied": true
+  }
+ ],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Записать подкаст как вариант на потом",
+   "sourceQuote": "Запишите себе как вариант на потом.",
+   "quoteGrounded": true,
+   "assigneeSource": "D3",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Подумать на досуге, как искать клиентов",
+   "sourceQuote": "Подумайте каждый на досуге, как бы вы искали клиентов",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 505,
+   "completionTokens": 89,
+   "costRub": 0.0056497000000000006,
+   "costEstimated": false,
+   "latencyMs": 1163
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 583,
+   "completionTokens": 793,
+   "costRub": 0.029542279999999997,
+   "costEstimated": false,
+   "latencyMs": 1560
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 855,
+   "completionTokens": 1296,
+   "costRub": 0.04776165,
+   "costEstimated": false,
+   "latencyMs": 1591
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 734,
+   "completionTokens": 245,
+   "costRub": 0.01206829,
+   "costEstimated": false,
+   "latencyMs": 1407
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 566,
+   "completionTokens": 410,
+   "costRub": 0.01667896,
+   "costEstimated": false,
+   "latencyMs": 1127
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 859,
+   "completionTokens": 900,
+   "costRub": 0.034576289999999996,
+   "costEstimated": false,
+   "latencyMs": 1221
+  }
+ ],
+ "verifyAttempts": [
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 729,
+   "completionTokens": 408,
+   "costRub": 0.01747779,
+   "costEstimated": false,
+   "latencyMs": 378
+  }
+ ],
+ "costRub": 0.16375496,
+ "costEstimatedRub": 0,
+ "wallMs": 13109,
+ "perOpLatencyMs": {
+  "meta": 1163,
+  "summary": 1560,
+  "tasks": 1591,
+  "events": 1407,
+  "decisions": 1127,
+  "attribution": 1221
+ }
+}

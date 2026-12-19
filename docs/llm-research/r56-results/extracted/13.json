@@ -1,0 +1,70 @@
+{
+  "n": "13",
+  "title": "Медиаплан с уточнениями (~1150 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Подготовить медиаплан на первый квартал",
+      "sourceQuote": "Настя, готовь медиаплан на первый квартал.",
+      "assigneeMention": "Настя",
+      "deadlineMention": "на первый квартал",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Включить в медиаплан digital и наружную рекламу, радио не включать",
+      "sourceQuote": "в медиаплан включаем digital и наружную рекламу, радио не включаем",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "info",
+      "action": "Учесть бюджетную рамку 1,2 млн на квартал",
+      "sourceQuote": "Бюджетная рамка — 1,2 миллиона на квартал.",
+      "assigneeMention": null,
+      "deadlineMention": "на квартал",
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Приложить к медиаплану прогноз охвата по каждому каналу",
+      "sourceQuote": "к медиаплану приложи прогноз охвата по каждому каналу",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "Показать Глебу черновик медиаплана",
+      "sourceQuote": "черновик покажи мне до пятницы",
+      "assigneeMention": null,
+      "deadlineMention": "до пятницы",
+      "condition": null
+    },
+    {
+      "id": "o6",
+      "kind": "task",
+      "action": "Согласовать финальную версию медиаплана с директором",
+      "sourceQuote": "финальную версию согласуем с директором на следующей неделе",
+      "assigneeMention": null,
+      "deadlineMention": "на следующей неделе",
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 938,
+    "completionTokens": 1351,
+    "latencyMs": 8517
+  },
+  "costRub": 0.05003663,
+  "totalMs": 8517,
+  "transcriptChars": 542
+}

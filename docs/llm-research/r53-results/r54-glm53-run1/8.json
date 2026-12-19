@@ -1,0 +1,43 @@
+{
+  "n": "8",
+  "title": "Короткая (~180 символов)",
+  "ok": true,
+  "model": "z-ai/glm-5.3",
+  "params": {
+    "temperature": null,
+    "top_p": null,
+    "seed": null
+  },
+  "attempts": 1,
+  "latencyMs": 6359,
+  "promptTokens": 1511,
+  "completionTokens": 714,
+  "costRub": 0.15915218,
+  "finishReasons": [
+    "stop"
+  ],
+  "attemptDetails": [
+    {
+      "ok": true,
+      "latencyMs": 6359,
+      "headersMs": 1387,
+      "bodyMs": 4972,
+      "validateMs": 0,
+      "finishReason": "stop",
+      "promptTokens": 1511,
+      "completionTokens": 714
+    }
+  ],
+  "result": {
+    "summary": "Договор с типографией подписан, экземпляр находится у Артёма. Артём сегодня отправит подписанный договор юристам в архив.",
+    "tasks": [
+      {
+        "title": "Отправить договор с типографией юристам в архив",
+        "description": "Подписанный договор с типографией, который хранится у Артёма, нужно отправить юристам в архив.",
+        "requirements": [],
+        "assignee": "Артём",
+        "deadline": "сегодня"
+      }
+    ]
+  }
+}

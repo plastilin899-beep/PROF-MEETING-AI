@@ -1,0 +1,470 @@
+{
+  "chosen": {
+    "thetaLost": 0.4,
+    "thetaHall": 0.34
+  },
+  "defaults": {
+    "thetaLost": 0.4,
+    "thetaHall": 0.34
+  },
+  "meetings": 38,
+  "metrics": {
+    "lost": {
+      "gtMeetings": 1,
+      "tp": 1,
+      "fn": 0,
+      "fp": 7,
+      "fpHigh": 6
+    },
+    "hall": {
+      "gtMeetings": 2,
+      "tp": 0,
+      "fn": 2,
+      "fp": 0,
+      "fpHigh": 0
+    },
+    "assignee": {
+      "gtMeetings": 0,
+      "tp": 0,
+      "fn": 0,
+      "fp": 1,
+      "fpHigh": 0
+    },
+    "deadline": {
+      "gtMeetings": 2,
+      "tp": 0,
+      "fn": 2,
+      "fp": 2,
+      "fpHigh": 0
+    },
+    "condition": {
+      "gtMeetings": 1,
+      "tp": 0,
+      "fn": 1,
+      "fp": 1,
+      "fpHigh": 0
+    },
+    "recallLost": 1,
+    "recallHall": 0,
+    "fpLostHighRate": 0.16216216216216217,
+    "fpHallRate": 0,
+    "droppedObligations": 1,
+    "flagsTotal": 14
+  },
+  "perMeeting": [
+    {
+      "n": "1",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "10",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": true,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": [
+        {
+          "code": "LOST_TASK",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "n": "11",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": true,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": [
+        {
+          "code": "LOST_TASK",
+          "severity": "medium"
+        }
+      ]
+    },
+    {
+      "n": "12",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": true,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": [
+        {
+          "code": "LOST_TASK",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "n": "13",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "14",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": true,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": [
+        {
+          "code": "LOST_TASK",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "n": "15",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "2",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": true,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": [
+        {
+          "code": "LOST_TASK",
+          "severity": "high"
+        },
+        {
+          "code": "LOST_TASK",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "n": "3",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "4",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "5",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "6",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "7",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": [
+        {
+          "code": "LOST_DEADLINE_COVERAGE",
+          "severity": "medium"
+        }
+      ]
+    },
+    {
+      "n": "8",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "9",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "H1",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "H2",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "H3",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "K1",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": true,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": [
+        {
+          "code": "LOST_TASK",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "n": "K10",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "K2",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": true,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": [
+        {
+          "code": "LOST_TASK",
+          "severity": "high"
+        },
+        {
+          "code": "LOST_TASK",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "n": "K3",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "K4",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "K5",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "K6",
+      "source": "R52",
+      "gtLost": true,
+      "lostFlag": true,
+      "gtHall": [
+        2
+      ],
+      "hallFlags": [],
+      "codes": [
+        {
+          "code": "LOST_TASK",
+          "severity": "high"
+        }
+      ]
+    },
+    {
+      "n": "K7",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "K8",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "K9",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": [
+        {
+          "code": "LOST_DEADLINE_COVERAGE",
+          "severity": "medium"
+        }
+      ]
+    },
+    {
+      "n": "L1",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": [
+        {
+          "code": "LOST_ASSIGNEE",
+          "severity": "medium"
+        }
+      ]
+    },
+    {
+      "n": "L10",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "L2",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "L3",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "L4",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "L5",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "L6",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "L7",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": []
+    },
+    {
+      "n": "L8",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [],
+      "hallFlags": [],
+      "codes": [
+        {
+          "code": "LOST_CONDITION",
+          "severity": "medium"
+        }
+      ]
+    },
+    {
+      "n": "L9",
+      "source": "R52",
+      "gtLost": false,
+      "lostFlag": false,
+      "gtHall": [
+        0
+      ],
+      "hallFlags": [],
+      "codes": []
+    }
+  ]
+}

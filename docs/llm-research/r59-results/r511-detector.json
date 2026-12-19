@@ -1,0 +1,205 @@
+{
+  "results": {
+    "1": {
+      "tasks": 5,
+      "flags": []
+    },
+    "2": {
+      "tasks": 0,
+      "flags": []
+    },
+    "3": {
+      "tasks": 4,
+      "flags": []
+    },
+    "4": {
+      "tasks": 3,
+      "flags": []
+    },
+    "5": {
+      "tasks": 5,
+      "flags": []
+    },
+    "6": {
+      "tasks": 0,
+      "flags": []
+    },
+    "7": {
+      "tasks": 3,
+      "flags": []
+    },
+    "8": {
+      "tasks": 1,
+      "flags": []
+    },
+    "9": {
+      "tasks": 3,
+      "flags": []
+    },
+    "10": {
+      "tasks": 3,
+      "flags": []
+    },
+    "11": {
+      "tasks": 2,
+      "flags": []
+    },
+    "12": {
+      "tasks": 1,
+      "flags": []
+    },
+    "13": {
+      "tasks": 1,
+      "flags": []
+    },
+    "14": {
+      "tasks": 2,
+      "flags": []
+    },
+    "15": {
+      "tasks": 2,
+      "flags": []
+    },
+    "H1": {
+      "tasks": 1,
+      "flags": []
+    },
+    "H2": {
+      "tasks": 2,
+      "flags": []
+    },
+    "H3": {
+      "tasks": 1,
+      "flags": []
+    },
+    "K1": {
+      "tasks": 3,
+      "flags": []
+    },
+    "K2": {
+      "tasks": 2,
+      "flags": []
+    },
+    "K3": {
+      "tasks": 2,
+      "flags": []
+    },
+    "K4": {
+      "tasks": 3,
+      "flags": []
+    },
+    "K5": {
+      "tasks": 4,
+      "flags": []
+    },
+    "K6": {
+      "tasks": 3,
+      "flags": []
+    },
+    "K7": {
+      "tasks": 2,
+      "flags": []
+    },
+    "K8": {
+      "tasks": 2,
+      "flags": []
+    },
+    "K9": {
+      "tasks": 3,
+      "flags": []
+    },
+    "K10": {
+      "tasks": 1,
+      "flags": []
+    },
+    "L1": {
+      "tasks": 2,
+      "flags": []
+    },
+    "L2": {
+      "tasks": 2,
+      "flags": []
+    },
+    "L3": {
+      "tasks": 2,
+      "flags": []
+    },
+    "L4": {
+      "tasks": 2,
+      "flags": []
+    },
+    "L5": {
+      "tasks": 3,
+      "flags": []
+    },
+    "L6": {
+      "tasks": 2,
+      "flags": []
+    },
+    "L7": {
+      "tasks": 1,
+      "flags": []
+    },
+    "L8": {
+      "tasks": 3,
+      "flags": [
+        {
+          "taskIndex": 0,
+          "title": "Согласовать смету",
+          "assignee": "финотдел и Павел",
+          "taskSigns": [
+            "assignee:составной"
+          ],
+          "depSigns": [
+            "условная ссылка (согласования)"
+          ],
+          "dependentTasks": [
+            "Провести выплаты квартальных бонусов"
+          ]
+        }
+      ]
+    },
+    "L9": {
+      "tasks": 2,
+      "flags": [
+        {
+          "taskIndex": 0,
+          "title": "Выгрузить базу клиентов",
+          "assignee": null,
+          "taskSigns": [
+            "assignee:null",
+            "безличная форма: обещали"
+          ],
+          "depSigns": [
+            "условная ссылка (выгрузки)"
+          ],
+          "dependentTasks": [
+            "Проверить целостность и подготовить отчёт"
+          ]
+        }
+      ]
+    },
+    "L10": {
+      "tasks": 3,
+      "flags": [
+        {
+          "taskIndex": 1,
+          "title": "Подписать договор на пилот",
+          "assignee": null,
+          "taskSigns": [
+            "assignee:null"
+          ],
+          "depSigns": [
+            "условная ссылка (подписания, договора, пилот)"
+          ],
+          "dependentTasks": [
+            "Подготовить ТЗ на интеграцию"
+          ]
+        }
+      ]
+    }
+  },
+  "tp": 3,
+  "fp": 0,
+  "flaggedMeetings": 3
+}

@@ -4,6 +4,7 @@ import {
   MAX_INPUT_CHARS,
   MAX_TASKS,
   meetingInputSchema,
+  meetingResultSchema,
   normalizeModelResult,
 } from "@/lib/schemas";
 
@@ -34,12 +35,24 @@ describe("meetingInputSchema", () => {
 });
 
 describe("normalizeModelResult", () => {
-  it("превращает пустые строки в null и обрезает пробелы", () => {
+  it("приводит поля к контракту: пробелы, пустые строки → null, условия чистятся", () => {
     const result = normalizeModelResult({
       summary: "  Команда договорилась о релизе.  ",
       tasks: [
-        { title: "  Подготовить макет ", assignee: " Аня ", deadline: "  " },
-        { title: "Проверить форму", assignee: "", deadline: null },
+        {
+          title: "  Подготовить макет ",
+          description: "  Главную страницу и карточку тарифа.  ",
+          requirements: ["  Использовать новый шрифт ", "", "  Три состояния кнопки  "],
+          assignee: " Аня ",
+          deadline: "  ",
+        },
+        {
+          title: "Проверить форму",
+          description: "Пустое описание после trim.",
+          requirements: [],
+          assignee: "",
+          deadline: null,
+        },
       ],
     });
 
@@ -48,8 +61,20 @@ describe("normalizeModelResult", () => {
       data: {
         summary: "Команда договорилась о релизе.",
         tasks: [
-          { title: "Подготовить макет", assignee: "Аня", deadline: null },
-          { title: "Проверить форму", assignee: null, deadline: null },
+          {
+            title: "Подготовить макет",
+            description: "Главную страницу и карточку тарифа.",
+            requirements: ["Использовать новый шрифт", "Три состояния кнопки"],
+            assignee: "Аня",
+            deadline: null,
+          },
+          {
+            title: "Проверить форму",
+            description: "Пустое описание после trim.",
+            requirements: [],
+            assignee: null,
+            deadline: null,
+          },
         ],
       },
     });
@@ -58,24 +83,152 @@ describe("normalizeModelResult", () => {
   it("удаляет задачи с пустым названием", () => {
     const result = normalizeModelResult({
       summary: "Итог.",
-      tasks: [{ title: "   ", assignee: "Аня", deadline: null }],
+      tasks: [
+        {
+          title: "   ",
+          description: "Без названия задача не проходит.",
+          requirements: [],
+          assignee: "Аня",
+          deadline: null,
+        },
+      ],
     });
     expect(result.success).toBe(true);
     if (result.success) expect(result.data.tasks).toEqual([]);
   });
 
   it("не принимает пустое резюме", () => {
-    expect(normalizeModelResult({ summary: "   ", tasks: [] }).success).toBe(false);
+    expect(
+      normalizeModelResult({
+        summary: "   ",
+        tasks: [
+          { title: "Задача", description: "Описание.", requirements: [], assignee: null, deadline: null },
+        ],
+      }).success,
+    ).toBe(false);
   });
 
-  it("ограничивает число задач", () => {
-    const tasks = Array.from({ length: MAX_TASKS + 5 }, (_, i) => ({
+  it("НЕ обрезает длинные строки молча — превышение лимита отклоняет результат", () => {
+    // 300 символов названия (лимит 200): раньше slice(0,300) обрезал бы посреди слова.
+    const longTitle = "р".repeat(201);
+    const result = normalizeModelResult({
+      summary: "Итог.",
+      tasks: [
+        {
+          title: longTitle,
+          description: "Описание.",
+          requirements: [],
+          assignee: null,
+          deadline: null,
+        },
+      ],
+    });
+    expect(result.success).toBe(false);
+
+    const longSummary = "с".repeat(2_001);
+    expect(
+      normalizeModelResult({
+        summary: longSummary,
+        tasks: [
+          { title: "Задача", description: "Описание.", requirements: [], assignee: null, deadline: null },
+        ],
+      }).success,
+    ).toBe(false);
+
+    const longRequirement = "у".repeat(301);
+    expect(
+      normalizeModelResult({
+        summary: "Итог.",
+        tasks: [
+          {
+            title: "Задача",
+            description: "Описание.",
+            requirements: [longRequirement],
+            assignee: null,
+            deadline: null,
+          },
+        ],
+      }).success,
+    ).toBe(false);
+  });
+
+  it("принимает строки ровно на границах лимитов", () => {
+    const result = normalizeModelResult({
+      summary: "с".repeat(2_000),
+      tasks: [
+        {
+          title: "р".repeat(200),
+          description: "о".repeat(2_000),
+          requirements: ["у".repeat(300)],
+          assignee: "а".repeat(120),
+          deadline: "д".repeat(120),
+        },
+      ],
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it("превышение числа задач не проходит валидацию (без молчаливого отсечения)", () => {
+    const tasks = Array.from({ length: MAX_TASKS + 1 }, (_, i) => ({
       title: `Задача ${i + 1}`,
+      description: "Описание.",
+      requirements: [],
       assignee: null,
       deadline: null,
     }));
-    const result = normalizeModelResult({ summary: "Итог.", tasks });
-    expect(result.success).toBe(true);
-    if (result.success) expect(result.data.tasks).toHaveLength(MAX_TASKS);
+    expect(normalizeModelResult({ summary: "Итог.", tasks }).success).toBe(false);
+  });
+});
+
+describe("meetingResultSchema.reviewFlags", () => {
+  const flag = {
+    taskIndex: 0,
+    title: "Согласовать смету",
+    assignee: null,
+    reasons: ["Исполнитель не назван"],
+    dependentTasks: ["Провести выплаты"],
+  };
+
+  it("принимает корректные флаги", () => {
+    const parsed = meetingResultSchema.safeParse({
+      summary: "Итог.",
+      tasks: [],
+      reviewFlags: [flag],
+    });
+    expect(parsed.success).toBe(true);
+  });
+
+  it("reviewFlags необязательны (ответ модели без них валиден)", () => {
+    expect(
+      meetingResultSchema.safeParse({ summary: "Итог.", tasks: [] }).success,
+    ).toBe(true);
+  });
+
+  it("отклоняет флаг с отрицательным taskIndex", () => {
+    expect(
+      meetingResultSchema.safeParse({
+        summary: "Итог.",
+        tasks: [],
+        reviewFlags: [{ ...flag, taskIndex: -1 }],
+      }).success,
+    ).toBe(false);
+  });
+
+  it("отклоняет пустую причину и превышение числа задач в dependentTasks", () => {
+    expect(
+      meetingResultSchema.safeParse({
+        summary: "Итог.",
+        tasks: [],
+        reviewFlags: [{ ...flag, reasons: ["  "] }],
+      }).success,
+    ).toBe(false);
+    const tooMany = Array.from({ length: MAX_TASKS + 1 }, (_, i) => `Задача ${i}`);
+    expect(
+      meetingResultSchema.safeParse({
+        summary: "Итог.",
+        tasks: [],
+        reviewFlags: [{ ...flag, dependentTasks: tooMany }],
+      }).success,
+    ).toBe(false);
   });
 });

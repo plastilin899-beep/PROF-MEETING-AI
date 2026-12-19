@@ -1,0 +1,79 @@
+{
+  "n": "K5",
+  "title": "Полные имена и роли (~800 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "info",
+      "action": "Юристы финализировали договор аренды вчера",
+      "sourceQuote": "Юристы финализировали его вчера.",
+      "assigneeMention": "Юристы",
+      "deadlineMention": "вчера",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Отвезти договор аренды арендодателю на подпись",
+      "sourceQuote": "Завтра утром отвезу арендодателю на подпись.",
+      "assigneeMention": "Артём Сергеевич",
+      "deadlineMention": "Завтра утром",
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "info",
+      "action": "Смета согласована на 340 тысяч",
+      "sourceQuote": "Смета согласована на 340 тысяч.",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Разместить заказ на мебель",
+      "sourceQuote": "Заказ размещу до конца недели.",
+      "assigneeMention": "Марина Олеговна",
+      "deadlineMention": "до конца недели",
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "ИТ-отдел предоставит доступы новому управляющему филиалом",
+      "sourceQuote": "Доступы новому управляющему филиалом даст ИТ-отдел после подписания договора",
+      "assigneeMention": "ИТ-отдел",
+      "deadlineMention": null,
+      "condition": "после подписания договора"
+    },
+    {
+      "id": "o6",
+      "kind": "task",
+      "action": "Передать документы в ИТ-отдел",
+      "sourceQuote": "передайте им документы",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o7",
+      "kind": "task",
+      "action": "Передать копию договора в ИТ-отдел",
+      "sourceQuote": "Передам копию договора в ИТ-отдел после подписи.",
+      "assigneeMention": "Артём Сергеевич",
+      "deadlineMention": null,
+      "condition": "после подписи"
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 916,
+    "completionTokens": 3439,
+    "latencyMs": 18421
+  },
+  "costRub": 0.11955461000000002,
+  "totalMs": 18421,
+  "transcriptChars": 465
+}

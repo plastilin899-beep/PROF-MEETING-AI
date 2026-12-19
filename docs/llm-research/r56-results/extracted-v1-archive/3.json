@@ -1,0 +1,76 @@
+{
+  "n": "3",
+  "title": "Встреча 1-на-1 (~730 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Составить план обучения: что читает, какие модули проходит",
+      "sourceQuote": "Составь до конца недели план обучения: что читаешь, какие модули проходишь.",
+      "speaker": "Марина",
+      "assigneeMention": "Павел",
+      "deadlineMention": "до конца недели",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Подготовить план обучения по регламентам",
+      "sourceQuote": "Сделаю.",
+      "speaker": "Павел",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Посмотреть план обучения и согласовать бюджет на курсы",
+      "sourceQuote": "Я посмотрю и согласуем бюджет на курсы.",
+      "speaker": "Марина",
+      "assigneeMention": "Я",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "info",
+      "action": "Достигнута договорённость с Надеждой из отдела качества о менторстве по регламентам",
+      "sourceQuote": "Договорилась с Надеждой из отдела качества.",
+      "speaker": "Марина",
+      "assigneeMention": "Надеждой из отдела качества",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "Передать Павлу контакты Надежды",
+      "sourceQuote": "Я передам тебе её контакты",
+      "speaker": "Марина",
+      "assigneeMention": "Я",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o6",
+      "kind": "task",
+      "action": "Подтвердить расписание менторства по регламентам",
+      "sourceQuote": "она подтвердит расписание",
+      "speaker": "Марина",
+      "assigneeMention": "она",
+      "deadlineMention": null,
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 1083,
+    "completionTokens": 1531,
+    "latencyMs": 8891
+  },
+  "costRub": 0.05680958,
+  "totalMs": 8891,
+  "transcriptChars": 605
+}

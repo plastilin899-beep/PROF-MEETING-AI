@@ -1,0 +1,485 @@
+{
+ "n": "K2",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Подготовка к показу продукта «СтройЛайн» во вторник",
+   "participants": [
+    "Ольга",
+    "Кирилл"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Во вторник запланирован показ продукта компании «СтройЛайн».",
+    "sourceQuote": "Во вторник показываем продукт компании «СтройЛайн»."
+   },
+   {
+    "text": "Кирилл подготовит демо-стенд: обновит версию до последней и загрузит тестовые данные по трём проектам.",
+    "sourceQuote": "Кирилл, подготовь демо-стенд: обнови версию до последней и загрузи тестовые данные по трём проектам."
+   },
+   {
+    "text": "Для демо-стенда Кирилл возьмёт данные из майского проекта.",
+    "sourceQuote": "Данные возьму из майского проекта."
+   },
+   {
+    "text": "Ольга забронирует переговорную на вторник и отправит Юле приглашение.",
+    "sourceQuote": "Переговорную на вторник я забронирую, Юле отправлю приглашение."
+   },
+   {
+    "text": "Принято решение показывать продукт по стенду, презентацию и слайды не готовить.",
+    "sourceQuote": "Нет, показываем по стенду, слайды не нужны."
+   },
+   {
+    "text": "Кирилл обновит чек-лист показа, в котором остались старые шаги.",
+    "sourceQuote": "И ещё: чек-лист показа обнови, там старые шаги остались."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Кирилл, подготовь демо-стенд к показу продукта компании «СтройЛайн»",
+    "sourceQuote": "Кирилл, подготовь демо-стенд: обнови версию до последней и загрузи тестовые данные по трём проектам.",
+    "assigneeMention": "Кирилл",
+    "deadlineMention": "Во вторник",
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Обновить версию демо-стенда до последней",
+    "sourceQuote": "обнови версию до последней",
+    "assigneeMention": "Кирилл",
+    "deadlineMention": "Во вторник",
+    "condition": null
+   },
+   {
+    "id": "o3",
+    "action": "Загрузить на демо-стенд тестовые данные по трём проектам",
+    "sourceQuote": "загрузи тестовые данные по трём проектам",
+    "assigneeMention": "Кирилл",
+    "deadlineMention": "Во вторник",
+    "condition": null
+   },
+   {
+    "id": "o4",
+    "action": "Кирилл возьмёт данные для загрузки из майского проекта",
+    "sourceQuote": "Данные возьму из майского проекта.",
+    "assigneeMention": "Кирилл",
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o5",
+    "action": "Ольга забронирует переговорную на вторник",
+    "sourceQuote": "Переговорную на вторник я забронирую",
+    "assigneeMention": "Ольга",
+    "deadlineMention": "на вторник",
+    "condition": null
+   },
+   {
+    "id": "o6",
+    "action": "Ольга отправит Юле приглашение",
+    "sourceQuote": "Юле отправлю приглашение",
+    "assigneeMention": "Ольга",
+    "deadlineMention": null,
+    "condition": null
+   },
+   {
+    "id": "o7",
+    "action": "Обновить чек-лист показа, убрав старые шаги",
+    "sourceQuote": "чек-лист показа обнови, там старые шаги остались",
+    "assigneeMention": "Кирилл",
+    "deadlineMention": null,
+    "condition": null
+   }
+  ],
+  "events": [
+   {
+    "id": "e1",
+    "description": "Во вторник — показ продукта компании «СтройЛайн» по демо-стенду.",
+    "sourceQuote": "Во вторник показываем продукт компании «СтройЛайн».",
+    "logistics": [
+     "Переговорную на вторник я забронирую",
+     "Юле отправлю приглашение"
+    ]
+   }
+  ],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "К показу во вторник подготовить демо-стенд: обновить версию до последней и загрузить тестовые данные по трём проектам.",
+    "sourceQuote": "Кирилл, подготовь демо-стенд: обнови версию до последней и загрузи тестовые данные по трём проектам."
+   },
+   {
+    "id": "d2",
+    "text": "Тестовые данные для демо-стенда взять из майского проекта.",
+    "sourceQuote": "Данные возьму из майского проекта."
+   },
+   {
+    "id": "d3",
+    "text": "Забронировать переговорную на вторник и отправить Юле приглашение.",
+    "sourceQuote": "Переговорную на вторник я забронирую, Юле отправлю приглашение."
+   },
+   {
+    "id": "d4",
+    "text": "Показ проводить по демо-стенду; презентация и слайды не нужны.",
+    "sourceQuote": "Нет, показываем по стенду, слайды не нужны."
+   },
+   {
+    "id": "d5",
+    "text": "Обновить чек-лист показа, заменив устаревшие шаги.",
+    "sourceQuote": "чек-лист показа обнови, там старые шаги остались."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Обновить версию демо-стенда до последней",
+    "sourceQuote": "Кирилл, подготовь демо-стенд: обнови версию до последней и загрузи тестовые данные по трём проектам.",
+    "assignee": "Кирилл",
+    "deadline": "во вторник",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "Загрузить тестовые данные по трём проектам на демо-стенд",
+    "sourceQuote": "Кирилл, подготовь демо-стенд: обнови версию до последней и загрузи тестовые данные по трём проектам.",
+    "assignee": "Кирилл",
+    "deadline": "во вторник",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a3",
+    "actionCore": "Взять данные из майского проекта",
+    "sourceQuote": "Сделаю. Данные возьму из майского проекта.",
+    "assignee": "Кирилл",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a4",
+    "actionCore": "Забронировать переговорную на вторник",
+    "sourceQuote": "Переговорную на вторник я забронирую, Юле отправлю приглашение.",
+    "assignee": "Ольга",
+    "deadline": "на вторник",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a5",
+    "actionCore": "Отправить приглашение Юле",
+    "sourceQuote": "Переговорную на вторник я забронирую, Юле отправлю приглашение.",
+    "assignee": "Ольга",
+    "deadline": "на вторник",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a6",
+    "actionCore": "Обновить чек-лист показа, убрать старые шаги",
+    "sourceQuote": "И ещё: чек-лист показа обнови, там старые шаги остались.",
+    "assignee": "Кирилл",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a7",
+    "actionCore": "Поправить чек-лист",
+    "sourceQuote": "Принял, чек-лист поправлю тоже.",
+    "assignee": "Кирилл",
+    "deadline": null,
+    "condition": null,
+    "dependsOn": null
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Во вторник запланирован показ продукта компании «СтройЛайн».\n• Кирилл подготовит демо-стенд: обновит версию до последней и загрузит тестовые данные по трём проектам.\n• Для демо-стенда Кирилл возьмёт данные из майского проекта.\n• Ольга забронирует переговорную на вторник и отправит Юле приглашение.\n• Принято решение показывать продукт по стенду, презентацию и слайды не готовить.\n• Кирилл обновит чек-лист показа, в котором остались старые шаги.",
+  "tasks": [
+   {
+    "title": "Кирилл, подготовь демо-стенд к показу продукта компании «СтройЛайн»",
+    "description": "Кирилл, подготовь демо-стенд: обнови версию до последней и загрузи тестовые данные по трём проектам.",
+    "requirements": [],
+    "assignee": "Кирилл",
+    "deadline": "Во вторник"
+   },
+   {
+    "title": "Кирилл возьмёт данные для загрузки из майского проекта",
+    "description": "Данные возьму из майского проекта.",
+    "requirements": [],
+    "assignee": "Кирилл",
+    "deadline": null
+   },
+   {
+    "title": "Ольга забронирует переговорную на вторник",
+    "description": "Переговорную на вторник я забронирую",
+    "requirements": [],
+    "assignee": "Ольга",
+    "deadline": "на вторник"
+   },
+   {
+    "title": "Ольга отправит Юле приглашение",
+    "description": "Юле отправлю приглашение",
+    "requirements": [],
+    "assignee": "Ольга",
+    "deadline": null
+   },
+   {
+    "title": "Обновить чек-лист показа, убрав старые шаги",
+    "description": "чек-лист показа обнови, там старые шаги остались",
+    "requirements": [],
+    "assignee": "Кирилл",
+    "deadline": null
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "conflictId": "c1",
+   "type": "classification",
+   "taskObId": "o5",
+   "action": "Ольга забронирует переговорную на вторник",
+   "opinionA": "task",
+   "opinionB": "event-logistics: Переговорную на вторник я забронирую (e1)",
+   "verdict": {
+    "conflictId": "c1",
+    "resolution": "task",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "Переговорную на вторник я забронирую, Юле отправлю приглашение.",
+    "reason": "Ольга прямо берёт на себя обязательство забронировать переговорную («я забронирую»), это действие, а не календарное событие."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c2",
+   "type": "classification",
+   "taskObId": "o6",
+   "action": "Ольга отправит Юле приглашение",
+   "opinionA": "task",
+   "opinionB": "event-logistics: Юле отправлю приглашение (e1)",
+   "verdict": {
+    "conflictId": "c2",
+    "resolution": "task",
+    "assigneeMention": null,
+    "deadlineMention": null,
+    "sourceQuote": "Переговорную на вторник я забронирую, Юле отправлю приглашение.",
+    "reason": "Ольга прямо берёт на себя будущее действие: «Юле отправлю приглашение», это обязательство, а не календарное событие."
+   },
+   "applied": true
+  },
+  {
+   "conflictId": "c3",
+   "type": "deadline",
+   "taskObId": "o6",
+   "action": "Ольга отправит Юле приглашение",
+   "opinionA": "срок по TASKS: —",
+   "opinionB": "срок по ATTRIBUTION: на вторник (a5)",
+   "verdict": {
+    "conflictId": "c3",
+    "resolution": "task",
+    "assigneeMention": "я",
+    "deadlineMention": null,
+    "sourceQuote": "Переговорную на вторник я забронирую, Юле отправлю приглашение.",
+    "reason": "Ольга приняла обязательство отправить приглашение, но «на вторник» в реплике относится к бронированию переговорной; срок для отправки приглашения не назван."
+   },
+   "applied": true
+  }
+ ],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Кирилл, подготовь демо-стенд к показу продукта компании «СтройЛайн»",
+   "sourceQuote": "Кирилл, подготовь демо-стенд: обнови версию до последней и загрузи тестовые данные по трём проектам.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o4",
+   "action": "Кирилл возьмёт данные для загрузки из майского проекта",
+   "sourceQuote": "Данные возьму из майского проекта.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o5",
+   "action": "Ольга забронирует переговорную на вторник",
+   "sourceQuote": "Переговорную на вторник я забронирую",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-004",
+   "sourceObId": "o6",
+   "action": "Ольга отправит Юле приглашение",
+   "sourceQuote": "Юле отправлю приглашение",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-005",
+   "sourceObId": "o7",
+   "action": "Обновить чек-лист показа, убрав старые шаги",
+   "sourceQuote": "чек-лист показа обнови, там старые шаги остались",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": null
+  }
+ ],
+ "deduped": [
+  {
+   "sourceObId": "o2",
+   "action": "Обновить версию демо-стенда до последней"
+  },
+  {
+   "sourceObId": "o3",
+   "action": "Загрузить на демо-стенд тестовые данные по трём проектам"
+  }
+ ],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 469,
+   "completionTokens": 450,
+   "costRub": 0.01749789,
+   "costEstimated": false,
+   "latencyMs": 379
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 547,
+   "completionTokens": 1373,
+   "costRub": 0.04869412000000001,
+   "costEstimated": false,
+   "latencyMs": 403
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 819,
+   "completionTokens": 1903,
+   "costRub": 0.06781393999999999,
+   "costEstimated": false,
+   "latencyMs": 369
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 698,
+   "completionTokens": 464,
+   "costRub": 0.01918078,
+   "costEstimated": false,
+   "latencyMs": 379
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 530,
+   "completionTokens": 1414,
+   "costRub": 0.0499712,
+   "costEstimated": false,
+   "latencyMs": 414
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 372
+  },
+  {
+   "op": "attribution",
+   "attempt": 2,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 361
+  },
+  {
+   "op": "attribution",
+   "attempt": 3,
+   "ok": true,
+   "promptTokens": 823,
+   "completionTokens": 1534,
+   "costRub": 0.05552903,
+   "costEstimated": false,
+   "latencyMs": 406
+  }
+ ],
+ "verifyAttempts": [
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 686,
+   "completionTokens": 318,
+   "costRub": 0.01424796,
+   "costEstimated": false,
+   "latencyMs": 345
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 681,
+   "completionTokens": 258,
+   "costRub": 0.012220410000000001,
+   "costEstimated": false,
+   "latencyMs": 1421
+  },
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 684,
+   "completionTokens": 1217,
+   "costRub": 0.04421899000000001,
+   "costEstimated": false,
+   "latencyMs": 1479
+  }
+ ],
+ "costRub": 0.32937432,
+ "costEstimatedRub": 0,
+ "wallMs": 78343,
+ "perOpLatencyMs": {
+  "meta": 379,
+  "summary": 403,
+  "tasks": 369,
+  "events": 379,
+  "decisions": 414,
+  "attribution": 406
+ }
+}

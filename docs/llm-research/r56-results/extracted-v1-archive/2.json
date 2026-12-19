@@ -1,0 +1,36 @@
+{
+  "n": "2",
+  "title": "Мозговой штурм (~700 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Записать подкаст о производстве как вариант на потом",
+      "sourceQuote": "Запишите себе как вариант на потом.",
+      "speaker": "Марина",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Подумать на досуге, как искать клиентов",
+      "sourceQuote": "Подумайте каждый на досуге, как бы вы искали клиентов",
+      "speaker": "Марина",
+      "assigneeMention": "каждый",
+      "deadlineMention": null,
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 1096,
+    "completionTokens": 1230,
+    "latencyMs": 8262
+  },
+  "costRub": 0.04684026,
+  "totalMs": 8262,
+  "transcriptChars": 681
+}

@@ -1,0 +1,56 @@
+{
+  "n": "7",
+  "title": "Ретроспектива (~660 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Завести чек-лист оповещения поддержки перед каждым релизом",
+      "sourceQuote": "Завести чек-лист оповещения поддержки перед каждым релизом.",
+      "speaker": "Егор",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": "перед каждым релизом"
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Назначить исполнителя чек-листа оповещения поддержки",
+      "sourceQuote": "Взяли в работу, исполнителя назначим на планёрке.",
+      "speaker": "Егор",
+      "assigneeMention": null,
+      "deadlineMention": "на планёрке",
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Завести доску инцидентов, чтобы видеть историю",
+      "sourceQuote": "Ещё предлагаю завести доску инцидентов, чтобы видеть историю. Тоже в работу без конкретного исполнителя пока.",
+      "speaker": "Михаил",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Завести таск-трекер для инцидентов",
+      "sourceQuote": "Я заведу таск-трекер для инцидентов до конца спринта, чтобы доску было куда выносить.",
+      "speaker": "Михаил",
+      "assigneeMention": null,
+      "deadlineMention": "до конца спринта",
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 1113,
+    "completionTokens": 1216,
+    "latencyMs": 7298
+  },
+  "costRub": 0.046463630000000006,
+  "totalMs": 7298,
+  "transcriptChars": 679
+}

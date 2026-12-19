@@ -1,0 +1,34 @@
+{
+  "n": "L7",
+  "title": "Сертификат после аудита (~470 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "event",
+      "action": "Внешний аудит назначен на 20-е",
+      "sourceQuote": "Внешний аудит назначен на 20-е, подрядчик подтвердил.",
+      "assigneeMention": null,
+      "deadlineMention": "на 20-е",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Получить сертификат ISO после аудита",
+      "sourceQuote": "Сертификат ISO получаю после аудита: если пройдёт без замечаний — сразу; если будут замечания — после их закрытия.",
+      "assigneeMention": "Тимофей",
+      "deadlineMention": "после аудита",
+      "condition": "если пройдёт без замечаний — сразу; если будут замечания — после их закрытия"
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 849,
+    "completionTokens": 1389,
+    "latencyMs": 7084
+  },
+  "costRub": 0.05083134,
+  "totalMs": 7084,
+  "transcriptChars": 303
+}

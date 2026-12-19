@@ -1,0 +1,332 @@
+{
+ "n": "L4",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Согласование сметы на production-ролик и заказ ролика",
+   "participants": [
+    "Ольга",
+    "Глеб"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Ольга подготовит и пришлёт смету на production-ролик до конца недели.",
+    "sourceQuote": "Смету на production-ролик посчитаю и пришлю до конца недели."
+   },
+   {
+    "text": "Глеб оформит заказ ролика сразу после согласования сметы.",
+    "sourceQuote": "Заказ ролика оформлю сразу после согласования сметы."
+   },
+   {
+    "text": "Если смету не согласуют до пятницы, заказ ролика переносится на следующую неделю как запасной вариант.",
+    "sourceQuote": "Если смету не согласуем до пятницы — переношу заказ на следующую неделю, это запасной вариант."
+   },
+   {
+    "text": "Ольга подтвердила, что успеет подготовить смету к пятнице.",
+    "sourceQuote": "Договорились, к пятнице всё успею."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Посчитать смету на production-ролик и прислать её",
+    "sourceQuote": "Смету на production-ролик посчитаю и пришлю до конца недели.",
+    "assigneeMention": "Ольга",
+    "deadlineMention": "до конца недели",
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Оформить заказ ролика",
+    "sourceQuote": "Заказ ролика оформлю сразу после согласования сметы.",
+    "assigneeMention": "Глеб",
+    "deadlineMention": null,
+    "condition": "сразу после согласования сметы"
+   },
+   {
+    "id": "o3",
+    "action": "Перенести заказ на следующую неделю",
+    "sourceQuote": "Если смету не согласуем до пятницы — переношу заказ на следующую неделю, это запасной вариант.",
+    "assigneeMention": "Глеб",
+    "deadlineMention": null,
+    "condition": "Если смету не согласуем до пятницы"
+   },
+   {
+    "id": "o4",
+    "action": "Успеть всё сделать к пятнице (подтверждение срока по смете)",
+    "sourceQuote": "Договорились, к пятнице всё успею.",
+    "assigneeMention": "Ольга",
+    "deadlineMention": "к пятнице",
+    "condition": null
+   }
+  ],
+  "events": [],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Заказ production-ролика оформляется только после согласования сметы.",
+    "sourceQuote": "Заказ ролика оформлю сразу после согласования сметы."
+   },
+   {
+    "id": "d2",
+    "text": "Смета на production-ролик будет посчитана и прислана до конца недели — к пятнице.",
+    "sourceQuote": "Договорились, к пятнице всё успею."
+   },
+   {
+    "id": "d3",
+    "text": "Согласован запасной вариант: если смету не согласуют до пятницы, заказ ролика переносится на следующую неделю.",
+    "sourceQuote": "Если смету не согласуем до пятницы — переношу заказ на следующую неделю, это запасной вариант."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Посчитать и прислать смету на production-ролик",
+    "sourceQuote": "Смету на production-ролик посчитаю и пришлю до конца недели.",
+    "assignee": "Ольга",
+    "deadline": "до конца недели",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "Оформить заказ ролика",
+    "sourceQuote": "Заказ ролика оформлю сразу после согласования сметы.",
+    "assignee": "Глеб",
+    "deadline": null,
+    "condition": "сразу после согласования сметы",
+    "dependsOn": "согласования сметы"
+   },
+   {
+    "id": "a3",
+    "actionCore": "Перенести заказ на следующую неделю",
+    "sourceQuote": "Если смету не согласуем до пятницы — переношу заказ на следующую неделю, это запасной вариант.",
+    "assignee": "Глеб",
+    "deadline": "на следующую неделю",
+    "condition": "Если смету не согласуем до пятницы",
+    "dependsOn": "смету не согласуем до пятницы"
+   },
+   {
+    "id": "a4",
+    "actionCore": "Успеть со сметой к пятнице",
+    "sourceQuote": "Договорились, к пятнице всё успею.",
+    "assignee": "Ольга",
+    "deadline": "к пятнице",
+    "condition": null,
+    "dependsOn": null
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Ольга подготовит и пришлёт смету на production-ролик до конца недели.\n• Глеб оформит заказ ролика сразу после согласования сметы.\n• Если смету не согласуют до пятницы, заказ ролика переносится на следующую неделю как запасной вариант.\n• Ольга подтвердила, что успеет подготовить смету к пятнице.",
+  "tasks": [
+   {
+    "title": "Посчитать смету на production-ролик и прислать её",
+    "description": "Смету на production-ролик посчитаю и пришлю до конца недели.",
+    "requirements": [],
+    "assignee": "Ольга",
+    "deadline": "до конца недели"
+   },
+   {
+    "title": "Оформить заказ ролика",
+    "description": "Заказ ролика оформлю сразу после согласования сметы.",
+    "requirements": [
+     "сразу после согласования сметы"
+    ],
+    "assignee": "Глеб",
+    "deadline": null
+   },
+   {
+    "title": "Перенести заказ на следующую неделю",
+    "description": "Если смету не согласуем до пятницы — переношу заказ на следующую неделю, это запасной вариант.",
+    "requirements": [
+     "Если смету не согласуем до пятницы"
+    ],
+    "assignee": "Глеб",
+    "deadline": "на следующую неделю"
+   },
+   {
+    "title": "Успеть всё сделать к пятнице (подтверждение срока по смете)",
+    "description": "Договорились, к пятнице всё успею.",
+    "requirements": [],
+    "assignee": "Ольга",
+    "deadline": "к пятнице"
+   }
+  ]
+ },
+ "conflicts": [
+  {
+   "conflictId": "c1",
+   "type": "deadline",
+   "taskObId": "o3",
+   "action": "Перенести заказ на следующую неделю",
+   "opinionA": "срок по TASKS: —",
+   "opinionB": "срок по ATTRIBUTION: на следующую неделю (a3)",
+   "verdict": {
+    "conflictId": "c1",
+    "resolution": "info",
+    "assigneeMention": "Глеб",
+    "deadlineMention": "на следующую неделю",
+    "sourceQuote": "Глеб: Если смету не согласуем до пятницы — переношу заказ на следующую неделю, это запасной вариант.",
+    "reason": "Фраза описывает условный запасной сценарий переноса заказа, а не принятое обязательство; «на следующую неделю» — не срок задачи."
+   },
+   "applied": true
+  }
+ ],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Посчитать смету на production-ролик и прислать её",
+   "sourceQuote": "Смету на production-ролик посчитаю и пришлю до конца недели.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Оформить заказ ролика",
+   "sourceQuote": "Заказ ролика оформлю сразу после согласования сметы.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": "согласования сметы"
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o3",
+   "action": "Перенести заказ на следующую неделю",
+   "sourceQuote": "Если смету не согласуем до пятницы — переношу заказ на следующую неделю, это запасной вариант.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "VERIFY",
+   "dependsOn": "смету не согласуем до пятницы"
+  },
+  {
+   "finalId": "T-004",
+   "sourceObId": "o4",
+   "action": "Успеть всё сделать к пятнице (подтверждение срока по смете)",
+   "sourceQuote": "Договорились, к пятнице всё успею.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 397,
+   "completionTokens": 136,
+   "costRub": 0.006643669999999999,
+   "costEstimated": false,
+   "latencyMs": 479
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 475,
+   "completionTokens": 446,
+   "costRub": 0.01739635,
+   "costEstimated": false,
+   "latencyMs": 341
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 747,
+   "completionTokens": 867,
+   "costRub": 0.032881020000000004,
+   "costEstimated": false,
+   "latencyMs": 339
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 626,
+   "completionTokens": 309,
+   "costRub": 0.01362921,
+   "costEstimated": false,
+   "latencyMs": 452
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 458,
+   "completionTokens": 640,
+   "costRub": 0.023775980000000002,
+   "costEstimated": false,
+   "latencyMs": 337
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 751,
+   "completionTokens": 2203,
+   "costRub": 0.07745786,
+   "costEstimated": false,
+   "latencyMs": 379
+  }
+ ],
+ "verifyAttempts": [
+  {
+   "op": "verify",
+   "attempt": 1,
+   "ok": false,
+   "error": "empty content",
+   "costRub": 0,
+   "costEstimated": false,
+   "latencyMs": 405
+  },
+  {
+   "op": "verify",
+   "attempt": 2,
+   "ok": false,
+   "error": "invalid JSON",
+   "promptTokens": 613,
+   "completionTokens": 1500,
+   "costRub": 0.05328003,
+   "costEstimated": false,
+   "latencyMs": 374
+  },
+  {
+   "op": "verify",
+   "attempt": 3,
+   "ok": true,
+   "promptTokens": 613,
+   "completionTokens": 1149,
+   "costRub": 0.04157418,
+   "costEstimated": false,
+   "latencyMs": 374
+  }
+ ],
+ "costRub": 0.2666383,
+ "costEstimatedRub": 0,
+ "wallMs": 40126,
+ "perOpLatencyMs": {
+  "meta": 479,
+  "summary": 341,
+  "tasks": 339,
+  "events": 452,
+  "decisions": 337,
+  "attribution": 379
+ }
+}

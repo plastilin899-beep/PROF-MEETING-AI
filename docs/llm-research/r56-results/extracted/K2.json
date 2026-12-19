@@ -1,0 +1,88 @@
+{
+  "n": "K2",
+  "title": "Атрибуты события (~720 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "event",
+      "action": "Показать продукт компании «СтройЛайн» (демо по стенду)",
+      "sourceQuote": "Во вторник показываем продукт компании «СтройЛайн».",
+      "assigneeMention": null,
+      "deadlineMention": "Во вторник",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Подготовить демо-стенд: обновить версию до последней",
+      "sourceQuote": "Кирилл, подготовь демо-стенд: обнови версию до последней",
+      "assigneeMention": "Кирилл",
+      "deadlineMention": "Во вторник",
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Загрузить тестовые данные по трём проектам",
+      "sourceQuote": "загрузи тестовые данные по трём проектам",
+      "assigneeMention": "Кирилл",
+      "deadlineMention": "Во вторник",
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Взять данные для тестового наполнения из майского проекта",
+      "sourceQuote": "Данные возьму из майского проекта.",
+      "assigneeMention": "Кирилл",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o5",
+      "kind": "task",
+      "action": "Забронировать переговорную на вторник",
+      "sourceQuote": "Переговорную на вторник я забронирую",
+      "assigneeMention": "Ольга",
+      "deadlineMention": "на вторник",
+      "condition": null
+    },
+    {
+      "id": "o6",
+      "kind": "task",
+      "action": "Отправить Юле приглашение",
+      "sourceQuote": "Юле отправлю приглашение.",
+      "assigneeMention": "Ольга",
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o7",
+      "kind": "info",
+      "action": "Показывать по стенду, слайды к показу не готовить",
+      "sourceQuote": "Нет, показываем по стенду, слайды не нужны.",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": null
+    },
+    {
+      "id": "o8",
+      "kind": "task",
+      "action": "Обновить чек-лист показа (там остались старые шаги)",
+      "sourceQuote": "чек-лист показа обнови, там старые шаги остались.",
+      "assigneeMention": "Кирилл",
+      "deadlineMention": null,
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 925,
+    "completionTokens": 2518,
+    "latencyMs": 14597
+  },
+  "costRub": 0.08888705,
+  "totalMs": 14601,
+  "transcriptChars": 488
+}

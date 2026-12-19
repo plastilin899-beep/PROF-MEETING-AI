@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { extractTextFromFile } from "@/lib/documents";
 import { apiErrorSchema, meetingResultSchema, type MeetingResult } from "@/lib/schemas";
 import { MAX_INPUT_CHARS } from "@/lib/schemas";
 
@@ -25,6 +26,8 @@ export function MeetingAnalyzer() {
   const [result, setResult] = useState<MeetingResult | null>(null);
   const [error, setError] = useState<ErrorState | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [fileError, setFileError] = useState<string | null>(null);
+  const [fileBusy, setFileBusy] = useState(false);
 
   const abortRef = useRef<AbortController | null>(null);
   const requestSeq = useRef(0);
@@ -42,6 +45,7 @@ export function MeetingAnalyzer() {
   function handleTextChange(value: string) {
     setText(value);
     setNotice(null);
+    setFileError(null);
     if (status !== "loading") {
       setStatus("idle");
       setResult(null);
@@ -50,13 +54,54 @@ export function MeetingAnalyzer() {
   }
 
   function handleExample() {
-    if (status === "loading") return;
+    if (status === "loading" || fileBusy) return;
     setText(SAMPLE_TEXT);
     setStatus("idle");
     setResult(null);
     setError(null);
     setNotice(null);
+    setFileError(null);
     requestAnimationFrame(() => textareaRef.current?.focus());
+  }
+
+  function handleClear() {
+    if (status === "loading" || fileBusy) return;
+    setText("");
+    setStatus("idle");
+    setResult(null);
+    setError(null);
+    setNotice(null);
+    setFileError(null);
+    requestAnimationFrame(() => textareaRef.current?.focus());
+  }
+
+  async function handleFileSelected(file: File | null) {
+    if (status === "loading" || fileBusy) return;
+    if (!file) {
+      setFileError("Перетащите именно файл — TXT, MD или DOCX, а не папку.");
+      setNotice(null);
+      return;
+    }
+    setFileBusy(true);
+    setError(null);
+    setNotice(null);
+    setFileError(null);
+    try {
+      const outcome = await extractTextFromFile(file);
+      if (outcome.ok) {
+        setText(outcome.text);
+        setStatus("idle");
+        setResult(null);
+        setNotice(
+          `Файл «${outcome.name}» загружен: извлечено ${outcome.chars.toLocaleString("ru-RU")} символов. Проверьте текст и нажмите «Подвести итоги».`,
+        );
+      } else {
+        setFileError(outcome.message);
+        requestAnimationFrame(() => textareaRef.current?.focus());
+      }
+    } finally {
+      setFileBusy(false);
+    }
   }
 
   function handleCancel() {
@@ -65,7 +110,7 @@ export function MeetingAnalyzer() {
   }
 
   function handleSubmit() {
-    if (status === "loading") return;
+    if (status === "loading" || fileBusy) return;
 
     if (text.trim().length === 0) {
       setNotice("Введите текст встречи — без него не получится собрать итоги.");
@@ -169,14 +214,19 @@ export function MeetingAnalyzer() {
         text={text}
         status={status}
         error={error?.message ?? null}
+        fileError={fileError}
         notice={notice}
         overLimitBy={overLimitBy}
         canSubmit={canSubmit}
+        canClear={text.length > 0 || result !== null}
+        fileBusy={fileBusy}
         textareaRef={textareaRef}
         onTextChange={handleTextChange}
         onSubmit={handleSubmit}
         onCancel={handleCancel}
         onExample={handleExample}
+        onClear={handleClear}
+        onFileSelected={(file) => void handleFileSelected(file)}
       />
 
       {status === "loading" && <LoadingPanel />}

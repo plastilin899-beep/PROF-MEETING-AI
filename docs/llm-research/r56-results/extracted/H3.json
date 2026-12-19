@@ -1,0 +1,52 @@
+{
+  "n": "H3",
+  "title": "Уточнение исполнителя (~1000 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "task",
+      "action": "Обновить справочник эндпоинтов, поручение адресовано Жене",
+      "sourceQuote": "Дай это Жене, он уже правил примеры запросов в прошлом релизе.",
+      "assigneeMention": "Жене",
+      "deadlineMention": "до конца месяца",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "task",
+      "action": "Обновить справочник эндпоинтов",
+      "sourceQuote": "Обновлю справочник",
+      "assigneeMention": "Женя",
+      "deadlineMention": "до конца месяца",
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Перепроверить примеры запросов, чтобы они работали один в один",
+      "sourceQuote": "перепроверю примеры запросов — чтобы работали один в один",
+      "assigneeMention": "Женя",
+      "deadlineMention": "до конца месяца",
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "info",
+      "action": "Подтверждение, что обновление справочника и проверка примеров будут выполнены к сроку",
+      "sourceQuote": "Успею до конца месяца.",
+      "assigneeMention": "Женя",
+      "deadlineMention": "до конца месяца",
+      "condition": null
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 880,
+    "completionTokens": 1089,
+    "latencyMs": 6596
+  },
+  "costRub": 0.04099095,
+  "totalMs": 6596,
+  "transcriptChars": 411
+}

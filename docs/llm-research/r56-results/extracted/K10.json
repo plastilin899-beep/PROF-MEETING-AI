@@ -1,0 +1,52 @@
+{
+  "n": "K10",
+  "title": "Смешанный: событие, намерение, зависимость (~1000 символов)",
+  "ok": true,
+  "obligations": [
+    {
+      "id": "o1",
+      "kind": "event",
+      "action": "Релиз нового модуля запланирован на 15 января",
+      "sourceQuote": "Релиз планируется 15 января",
+      "assigneeMention": null,
+      "deadlineMention": "15 января",
+      "condition": null
+    },
+    {
+      "id": "o2",
+      "kind": "event",
+      "action": "Показать модуль клиентам на онлайн-презентации 16 января",
+      "sourceQuote": "покажем модуль клиентам на онлайн-презентации 16 января",
+      "assigneeMention": null,
+      "deadlineMention": "16 января",
+      "condition": null
+    },
+    {
+      "id": "o3",
+      "kind": "task",
+      "action": "Подготовить описание модуля для сайта: функции, три скриншота, ограничение беты — доступ т",
+      "sourceQuote": "Игорь, до 12 января подготовь описание модуля для сайта",
+      "assigneeMention": "Игорь",
+      "deadlineMention": "до 12 января",
+      "condition": null
+    },
+    {
+      "id": "o4",
+      "kind": "task",
+      "action": "Согласовать новую дату подготовки описания модуля",
+      "sourceQuote": "Тогда согласуем новую дату описания.",
+      "assigneeMention": null,
+      "deadlineMention": null,
+      "condition": "если презентацию перенесут"
+    }
+  ],
+  "meta": {
+    "attempts": 1,
+    "promptTokens": 939,
+    "completionTokens": 1461,
+    "latencyMs": 8043
+  },
+  "costRub": 0.053710440000000005,
+  "totalMs": 8045,
+  "transcriptChars": 575
+}

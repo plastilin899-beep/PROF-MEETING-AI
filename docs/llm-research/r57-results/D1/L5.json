@@ -1,0 +1,284 @@
+{
+ "n": "L5",
+ "ok": true,
+ "isPartial": false,
+ "partial": [],
+ "parts": {
+  "meta": {
+   "title": "Синхронизация по задачам: починка авторизации, тестирование беты и подготовка сценариев",
+   "participants": [
+    "Пётр",
+    "Ксения",
+    "Олег"
+   ]
+  },
+  "summary": [
+   {
+    "text": "Пётр берётся починить авторизацию до вторника; причина — устаревший токен.",
+    "sourceQuote": "Авторизацию починю до вторника — там устаревший токен."
+   },
+   {
+    "text": "Ксения начнёт тестирование беты только после того, как Пётр починит авторизацию.",
+    "sourceQuote": "Тогда тестирование беты начну после того, как ты починишь авторизацию."
+   },
+   {
+    "text": "Ксения заведёт сценарии тестов заранее, до четверга, чтобы не терять время.",
+    "sourceQuote": "Сценарии тестов заведу заранее, до четверга, чтобы не терять время."
+   },
+   {
+    "text": "Олег попросил Петра сообщать, если срок по авторизации (вторник) сорвётся.",
+    "sourceQuote": "Пётр, держи в курсе, если вторник сорвётся."
+   }
+  ],
+  "tasks": [
+   {
+    "id": "o1",
+    "action": "Починить авторизацию",
+    "sourceQuote": "Пётр: Авторизацию починю до вторника — там устаревший токен.",
+    "assigneeMention": "Пётр",
+    "deadlineMention": "до вторника",
+    "condition": null
+   },
+   {
+    "id": "o2",
+    "action": "Начать тестирование беты",
+    "sourceQuote": "Ксения: Тогда тестирование беты начну после того, как ты починишь авторизацию.",
+    "assigneeMention": "Ксения",
+    "deadlineMention": null,
+    "condition": "после того, как ты починишь авторизацию"
+   },
+   {
+    "id": "o3",
+    "action": "Завести сценарии тестов заранее",
+    "sourceQuote": "Ксения: Сценарии тестов заведу заранее, до четверга, чтобы не терять время.",
+    "assigneeMention": "Ксения",
+    "deadlineMention": "до четверга",
+    "condition": null
+   },
+   {
+    "id": "o4",
+    "action": "Держать в курсе",
+    "sourceQuote": "Олег: Пётр, держи в курсе, если вторник сорвётся.",
+    "assigneeMention": "Пётр",
+    "deadlineMention": null,
+    "condition": "если вторник сорвётся"
+   }
+  ],
+  "events": [],
+  "decisions": [
+   {
+    "id": "d1",
+    "text": "Пётр починит авторизацию до вторника.",
+    "sourceQuote": "Авторизацию починю до вторника — там устаревший токен."
+   },
+   {
+    "id": "d2",
+    "text": "Ксения начнёт тестирование беты после починки авторизации.",
+    "sourceQuote": "Тогда тестирование беты начну после того, как ты починишь авторизацию."
+   },
+   {
+    "id": "d3",
+    "text": "Ксения заведёт сценарии тестов заранее, до четверга.",
+    "sourceQuote": "Сценарии тестов заведу заранее, до четверга, чтобы не терять время."
+   }
+  ],
+  "attributions": [
+   {
+    "id": "a1",
+    "actionCore": "Починить авторизацию",
+    "sourceQuote": "Авторизацию починю до вторника — там устаревший токен.",
+    "assignee": "Пётр",
+    "deadline": "до вторника",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a2",
+    "actionCore": "Начать тестирование беты",
+    "sourceQuote": "Тогда тестирование беты начну после того, как ты починишь авторизацию.",
+    "assignee": "Ксения",
+    "deadline": null,
+    "condition": "после того, как ты починишь авторизацию",
+    "dependsOn": "ты починишь авторизацию"
+   },
+   {
+    "id": "a3",
+    "actionCore": "Завести сценарии тестов заранее",
+    "sourceQuote": "Сценарии тестов заведу заранее, до четверга, чтобы не терять время.",
+    "assignee": "Ксения",
+    "deadline": "до четверга",
+    "condition": null,
+    "dependsOn": null
+   },
+   {
+    "id": "a4",
+    "actionCore": "Держать в курсе",
+    "sourceQuote": "Пётр, держи в курсе, если вторник сорвётся.",
+    "assignee": "Пётр",
+    "deadline": null,
+    "condition": "если вторник сорвётся",
+    "dependsOn": "вторник сорвётся"
+   }
+  ]
+ },
+ "finalResult": {
+  "summary": "• Пётр берётся починить авторизацию до вторника; причина — устаревший токен.\n• Ксения начнёт тестирование беты только после того, как Пётр починит авторизацию.\n• Ксения заведёт сценарии тестов заранее, до четверга, чтобы не терять время.\n• Олег попросил Петра сообщать, если срок по авторизации (вторник) сорвётся.",
+  "tasks": [
+   {
+    "title": "Починить авторизацию",
+    "description": "Пётр: Авторизацию починю до вторника — там устаревший токен.",
+    "requirements": [],
+    "assignee": "Пётр",
+    "deadline": "до вторника"
+   },
+   {
+    "title": "Начать тестирование беты",
+    "description": "Ксения: Тогда тестирование беты начну после того, как ты починишь авторизацию.",
+    "requirements": [
+     "после того, как ты починишь авторизацию"
+    ],
+    "assignee": "Ксения",
+    "deadline": null
+   },
+   {
+    "title": "Завести сценарии тестов заранее",
+    "description": "Ксения: Сценарии тестов заведу заранее, до четверга, чтобы не терять время.",
+    "requirements": [],
+    "assignee": "Ксения",
+    "deadline": "до четверга"
+   },
+   {
+    "title": "Держать в курсе",
+    "description": "Олег: Пётр, держи в курсе, если вторник сорвётся.",
+    "requirements": [
+     "если вторник сорвётся"
+    ],
+    "assignee": "Пётр",
+    "deadline": null
+   }
+  ]
+ },
+ "conflicts": [],
+ "unresolved": [],
+ "excluded": [],
+ "trace": [
+  {
+   "finalId": "T-001",
+   "sourceObId": "o1",
+   "action": "Починить авторизацию",
+   "sourceQuote": "Пётр: Авторизацию починю до вторника — там устаревший токен.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-002",
+   "sourceObId": "o2",
+   "action": "Начать тестирование беты",
+   "sourceQuote": "Ксения: Тогда тестирование беты начну после того, как ты починишь авторизацию.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": "ты починишь авторизацию"
+  },
+  {
+   "finalId": "T-003",
+   "sourceObId": "o3",
+   "action": "Завести сценарии тестов заранее",
+   "sourceQuote": "Ксения: Сценарии тестов заведу заранее, до четверга, чтобы не терять время.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D6-consent",
+   "dependsOn": null
+  },
+  {
+   "finalId": "T-004",
+   "sourceObId": "o4",
+   "action": "Держать в курсе",
+   "sourceQuote": "Олег: Пётр, держи в курсе, если вторник сорвётся.",
+   "quoteGrounded": true,
+   "assigneeSource": "D6-consent",
+   "deadlineSource": "D3",
+   "dependsOn": "вторник сорвётся"
+  }
+ ],
+ "deduped": [],
+ "tasksOverflow": 0,
+ "validationIssues": 0,
+ "validationCodes": [],
+ "attempts": [
+  {
+   "op": "meta",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 409,
+   "completionTokens": 95,
+   "costRub": 0.005340040000000001,
+   "costEstimated": false,
+   "latencyMs": 348
+  },
+  {
+   "op": "summary",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 487,
+   "completionTokens": 510,
+   "costRub": 0.019594470000000003,
+   "costEstimated": false,
+   "latencyMs": 332
+  },
+  {
+   "op": "tasks",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 759,
+   "completionTokens": 1907,
+   "costRub": 0.06762874,
+   "costEstimated": false,
+   "latencyMs": 342
+  },
+  {
+   "op": "events",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 638,
+   "completionTokens": 157,
+   "costRub": 0.00862373,
+   "costEstimated": false,
+   "latencyMs": 348
+  },
+  {
+   "op": "decisions",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 470,
+   "completionTokens": 1111,
+   "costRub": 0.03954755,
+   "costEstimated": false,
+   "latencyMs": 330
+  },
+  {
+   "op": "attribution",
+   "attempt": 1,
+   "ok": true,
+   "promptTokens": 763,
+   "completionTokens": 3550,
+   "costRub": 0.12244403000000001,
+   "costEstimated": false,
+   "latencyMs": 345
+  }
+ ],
+ "verifyAttempts": [],
+ "costRub": 0.26317856000000006,
+ "costEstimatedRub": 0,
+ "wallMs": 19141,
+ "perOpLatencyMs": {
+  "meta": 348,
+  "summary": 332,
+  "tasks": 342,
+  "events": 348,
+  "decisions": 330,
+  "attribution": 345
+ }
+}
