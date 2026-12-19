@@ -12,7 +12,9 @@ import { MAX_INPUT_CHARS, meetingInputSchema } from "@/lib/schemas";
 import { isValidationEnabled, outcomeToApiField, runValidation } from "@/lib/validation";
 
 export const runtime = "nodejs";
-export const maxDuration = 60;
+// R5.16: до 50 000 символов входа. 300 с — максимум Fluid Compute на Hobby;
+// худший конвейер (3 попытки × 90 с + паузы ретраев ≈ 272 с) укладывается.
+export const maxDuration = 300;
 
 const MAX_BODY_BYTES = 60_000;
 
@@ -159,6 +161,15 @@ export async function POST(request: Request) {
   } catch (error) {
     if (error instanceof LlmError) {
       switch (error.code) {
+        case "MODEL_OUTPUT_TRUNCATED":
+          // Повтор с тем же текстом может уложиться (генерация нестабильна),
+          // но чаще нужен более короткий текст — сообщаем это явно.
+          return errorResponse(
+            502,
+            "MODEL_OUTPUT_TRUNCATED",
+            "Ответ модели не поместился в лимит токенов. Сократите текст встречи и попробуйте ещё раз.",
+            true,
+          );
         case "MODEL_TIMEOUT":
           return errorResponse(
             504,

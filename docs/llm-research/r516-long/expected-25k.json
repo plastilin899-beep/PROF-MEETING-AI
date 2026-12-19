@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-12-19",
+  "note": "Эталон зафиксирован ДО вызовов модели (R5.16).",
+  "source": "/Users/user/Projects/PROF-MEETING-AI/docs/llm-research/r516-long/meeting-25k.txt",
+  "chars": 25000,
+  "controlTaskCount": 7,
+  "expectedTasks": [
+    {
+      "id": "b-start-1",
+      "keywords": [
+        "прототип онбординг"
+      ],
+      "assignee": "Вера",
+      "dueKeywords": [
+        "четверг"
+      ],
+      "phrase": "Вера подготовит прототип онбординга до четверга."
+    },
+    {
+      "id": "b-start-2",
+      "keywords": [
+        "сертификат"
+      ],
+      "assignee": "Глеб",
+      "dueKeywords": [
+        "конца недели"
+      ],
+      "phrase": "Глеб обновит магазин с сертификатами до конца недели."
+    },
+    {
+      "id": "b-mid-dep",
+      "keywords": [
+        "иконк"
+      ],
+      "assignee": null,
+      "dueKeywords": [
+        "конца недели"
+      ],
+      "phrase": "Новые иконки от дизайнеров обещали передать до конца недели."
+    },
+    {
+      "id": "b-mid-dep2",
+      "keywords": [
+        "тёмн тем"
+      ],
+      "assignee": "Дарья",
+      "dueKeywords": [],
+      "phrase": "Дарья соберёт тёмную тему после получения новых иконок."
+    },
+    {
+      "id": "b-mid-3",
+      "keywords": [
+        "краш экран опл"
+      ],
+      "assignee": "Егор",
+      "dueKeywords": [
+        "понедельник"
+      ],
+      "phrase": "Егор исправит краш на экране оплаты до понедельника."
+    },
+    {
+      "id": "b-end-1",
+      "keywords": [
+        "локализаци"
+      ],
+      "assignee": "Жанна",
+      "dueKeywords": [
+        "25"
+      ],
+      "phrase": "Жанна проверит локализацию на шести языках до 25-го."
+    },
+    {
+      "id": "b-end-2",
+      "keywords": [
+        "бета-сборк"
+      ],
+      "assignee": "Кирилл",
+      "dueKeywords": [
+        "пятниц"
+      ],
+      "phrase": "Кирилл опубликует бета-сборку тестерам до пятницы."
+    }
+  ],
+  "expectedReviewFlags": [
+    {
+      "id": "b-mid-dep",
+      "keywords": [
+        "иконк"
+      ]
+    }
+  ]
+}

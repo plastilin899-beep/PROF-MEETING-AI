@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { buildReviewFlags } from "@/lib/review-text";
 import { formatCount, formatResultForCopy, formatResultForMarkdown } from "@/lib/format";
 import type { MeetingResult } from "@/lib/schemas";
 
@@ -96,7 +97,7 @@ describe("блок «Требует проверки»", () => {
         assignee: null,
         reasons: [
           "Исполнитель не назван",
-          "Другие задачи ссылаются на неё как на условие",
+          "Является условием выполнения одной другой задачи",
         ],
         dependentTasks: ["Подготовить макет"],
       },
@@ -122,7 +123,7 @@ describe("блок «Требует проверки»", () => {
         "Требует проверки",
         "- Проверить форму — возможно, это условие или договорённость, а не поручение.",
         "   · Исполнитель не назван",
-        "   · Другие задачи ссылаются на неё как на условие",
+        "   · Является условием выполнения одной другой задачи",
         "   · Связанные задачи: Подготовить макет",
       ].join("\n"),
     );
@@ -155,11 +156,60 @@ describe("блок «Требует проверки»", () => {
           taskIndex: 0,
           title: "Подготовить макет",
           assignee: "Аня",
-          reasons: ["Другие задачи ссылаются на неё как на условие"],
+          reasons: ["Является условием выполнения одной другой задачи"],
           dependentTasks: [],
         },
       ],
     });
     expect(text).toContain("- Подготовить макет (исполнитель: Аня) — возможно,");
+  });
+
+  it("копирование без повторов: группированная причина и уникальные связанные задачи (R5.17)", () => {
+    const tasks = [
+      {
+        title: "Согласовать смету с подрядчиком",
+        description: "Обещали прислать смету до конца недели — остаётся согласовать.",
+        requirements: [],
+        assignee: null,
+        deadline: null,
+      },
+      {
+        title: "Выплатить квартальные бонусы",
+        description: "Выплатить бонусы после согласования сметы.",
+        requirements: [],
+        assignee: "Аня",
+        deadline: null,
+      },
+      {
+        title: "Запустить рекламную кампанию",
+        description: "Запуск кампании после согласования сметы.",
+        requirements: [],
+        assignee: "Борис",
+        deadline: null,
+      },
+      {
+        title: "Обновить финансовый прогноз",
+        description: "Прогноз пересчитать после согласования сметы.",
+        requirements: [],
+        assignee: "Мария",
+        deadline: null,
+      },
+    ];
+    const transcript =
+      "С сервера обещали выгрузить базу клиентов для сверки. " +
+      "Аня выплатит бонусы после согласования сметы. " +
+      "Борис запустит кампанию после согласования сметы. " +
+      "Мария обновит прогноз после согласования сметы.";
+    const reviewFlags = buildReviewFlags(tasks, transcript);
+
+    const text = formatResultForCopy({ ...RESULT, tasks, reviewFlags });
+    const grouped = "Является условием выполнения трёх других задач";
+    expect(text.split(grouped)).toHaveLength(2); // ровно один раз
+    expect(text).toContain(
+      "Связанные задачи: Выплатить квартальные бонусы; Запустить рекламную кампанию; Обновить финансовый прогноз",
+    );
+
+    const md = formatResultForMarkdown({ ...RESULT, tasks, reviewFlags });
+    expect(md.split(grouped)).toHaveLength(2);
   });
 });

@@ -9,6 +9,7 @@ import {
   normalizeModelResult,
   type MeetingResult,
 } from "./schemas";
+import { dedupeTaskDetails } from "./dedupe";
 import type { RepairFn } from "./validation";
 import type { ValidationIssue } from "./validate";
 
@@ -16,7 +17,8 @@ export type LlmErrorCode =
   | "CONFIG"
   | "MODEL_TIMEOUT"
   | "MODEL_UNAVAILABLE"
-  | "INVALID_MODEL_OUTPUT";
+  | "INVALID_MODEL_OUTPUT"
+  | "MODEL_OUTPUT_TRUNCATED";
 
 export class LlmError extends Error {
   constructor(
@@ -30,9 +32,18 @@ export class LlmError extends Error {
 
 const ROUTERAI_CHAT_URL = "https://routerai.ru/api/v1/chat/completions";
 const DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash-1214";
-const REQUEST_TIMEOUT_MS = 30_000;
-const MAX_ATTEMPTS = 3;
+/**
+ * Таймауты конвейера подобраны так, чтобы худший сценарий — обе попытки
+ * анализа по таймауту плюс таймаут LLM-коррекции — укладывался в лимит
+ * платформы maxDuration = 300 с (Fluid, Hobby) с резервом на завершение
+ * ответа: 90 + 0,7 + 90 + 60 ≈ 240,7 с, резерв ≈ 59 с. R5.16: вход до
+ * 50 000 символов (~15–30 тыс. токенов), поэтому 30 с на попытку мало.
+ */
+const REQUEST_TIMEOUT_MS = 90_000;
+const MAX_ATTEMPTS = 2;
 const RETRY_DELAY_MS = 700;
+/** Коррекция (R5.5 Tier 2) получает тот же бюджет времени, но короче: одна попытка без ретраев. */
+const REPAIR_TIMEOUT_MS = 60_000;
 
 type JsonObject = { [key: string]: unknown };
 
@@ -97,6 +108,7 @@ async function callChatOnce(
   apiKey: string,
   model: string,
   messages: Array<{ role: "system" | "user"; content: string }>,
+  timeoutMs: number = REQUEST_TIMEOUT_MS,
 ): Promise<MeetingResult> {
   const responseSchema = makeStrict(
     z.toJSONSchema(llmMeetingResultSchema) as JsonObject,
@@ -117,7 +129,7 @@ async function callChatOnce(
   };
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(ROUTERAI_CHAT_URL, {
       method: "POST",
@@ -147,8 +159,19 @@ async function callChatOnce(
     }
 
     const payload = (await response.json()) as {
-      choices?: Array<{ message?: { content?: string | null } }>;
+      choices?: Array<{
+        message?: { content?: string | null };
+        finish_reason?: string | null;
+      }>;
     };
+    // R5.16: молчаливое обрезание недопустимо. Если модель упёрлась в лимит
+    // выходных токенов — это явная ошибка, а не укороченный «успех».
+    if (payload.choices?.[0]?.finish_reason === "length") {
+      throw new LlmError(
+        "MODEL_OUTPUT_TRUNCATED",
+        "Model output exceeded the max token limit",
+      );
+    }
     const content = payload.choices?.[0]?.message?.content;
     if (typeof content !== "string" || content.trim() === "") {
       throw new LlmError(
@@ -174,7 +197,12 @@ async function callChatOnce(
       throw new LlmError("INVALID_MODEL_OUTPUT", "Model response failed validation");
     }
 
-    return normalized.data;
+    // R5.17: дословные повторы между описанием и подробностями убирает
+    // детерминированная дедупликация; смысловые остаются модели.
+    return {
+      ...normalized.data,
+      tasks: normalized.data.tasks.map(dedupeTaskDetails),
+    };
   } catch (error) {
     if (error instanceof LlmError) throw error;
     if (error instanceof Error && error.name === "AbortError") {
@@ -195,9 +223,10 @@ function getApiKey(): string {
 }
 
 /**
- * Базовый анализ встречи: один вызов модели через RouterAI с ретраями
- * (пауза растёт с номером попытки: 700 мс, затем 1400 мс — короткие сетевые
- * сбои роутера провайдера обычно проходят за это время).
+ * Базовый анализ встречи: один вызов модели через RouterAI с одной повторной
+ * попыткой (пауза 700 мс — короткие сетевые сбои роутера провайдера обычно
+ * проходят за это время). Две попытки — часть общего бюджета времени
+ * конвейера, рассчитанного на лимит платформы (см. константы выше).
  */
 export async function summarizeWithLlm(text: string): Promise<MeetingResult> {
   const apiKey = getApiKey();
@@ -235,8 +264,10 @@ export async function summarizeWithLlm(text: string): Promise<MeetingResult> {
 
 /**
  * Точечная LLM-коррекция проблемного результата (R5.5 Tier 2): ровно одна
- * попытка, без ретраев. Любая неудача — null: конвейер вернёт исходный
- * результат со статусом unresolved, правильные поручения не изменятся.
+ * попытка с сокращённым таймаутом 60 с, без ретраев — бюджет коррекции
+ * учитывается в общем бюджете конвейера. Любая неудача — null: конвейер
+ * вернёт исходный результат со статусом unresolved, правильные поручения
+ * не изменятся.
  */
 export const repairWithLlm: RepairFn = async (
   transcript: string,
@@ -246,10 +277,15 @@ export const repairWithLlm: RepairFn = async (
   const apiKey = getApiKey();
   const model = process.env.LLM_MODEL || DEFAULT_MODEL;
   try {
-    return await callChatOnce(apiKey, model, [
-      { role: "system", content: REPAIR_PROMPT },
-      { role: "user", content: repairUserMessage(transcript, result, issues) },
-    ]);
+    return await callChatOnce(
+      apiKey,
+      model,
+      [
+        { role: "system", content: REPAIR_PROMPT },
+        { role: "user", content: repairUserMessage(transcript, result, issues) },
+      ],
+      REPAIR_TIMEOUT_MS,
+    );
   } catch {
     return null;
   }

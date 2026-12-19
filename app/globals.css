@@ -510,75 +510,164 @@ textarea {
     color 0.2s ease;
 }
 
-/* Motion V2, пять состояний (эталон PROFESSOR AI):
-   EMPTY — аккуратная серая; READY — глубокий электрический голубой с умеренным
-   свечением, стоит на жёсткой подложке 4px; PRESS — выраженное утапливание во
-   внутреннюю тень и оранжевую подсвеченную полость; LOADING — кнопка
-   возвращается вверх, оранжевый ободок исчезает, мягкое электроголубое неоновое
-   свечение; COMPLETE — плавный возврат в READY. */
+/* Controlled Energy V8 — буквальный перенос утверждённого прототипа
+   (docs/llm-research/r518-button/v8-source.html). Три физических слоя:
+   1) полость — сам .btn-primary: тёмное углубление #030a16 с внутренними
+   тенями inset 2px 3px 6px #000 и inset -1px -1px 3px #344258;
+   2) источник света в углублении — ::before: кольцо 0.8px
+   rgba(252,115,77,1) + внутреннее свечение 5px на inset 2px, виден в зазоре
+   4px между кромкой полости и клавишей (яркость 100%);
+   3) утопленная клавиша — .btn-primary__face: светлый градиент
+   165deg #109edb/#087eaf/#096e9c, внутренний блеск inset 0 1px 2px #8cd8ff77.
+   PRESS — клавиша уходит вниз и сжимается (translateY(1px) scale(.99,.95)),
+   мгновенно темнеет (155deg #05436b/#086c9e/#087eaf — в прототипе фон не
+   анимируется), глубокие внутренние тени inset 4px 5px 9px #02172dbb и
+   inset -2px -2px 4px #032b45; в зазоре загорается источник, на краях
+   клавиши — отражение 42% сверху/слева и 31.5% снизу/справа, затухание
+   на 7px (::before клавиши). Содержимое контрмасштабируется — текст и
+   стрелка не уменьшаются, эффект погружения даёт сама клавиша. Голубой
+   внешней грани нет (border:0). Тайминги прототипа: клавиша 150ms,
+   источник 140ms, отражение 150ms. */
 .btn-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   min-height: 50px;
-  padding: 0 24px;
-  border: 1px solid rgba(142, 215, 255, 0.34);
+  padding: 4px;
+  border: 0;
   border-radius: 12px;
-  background: linear-gradient(180deg, #128bd4 0%, #0a6ea8 100%);
+  background: #030a16;
+  box-shadow:
+    inset 2px 3px 6px #000,
+    inset -1px -1px 3px #344258;
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.005em;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Слой 2 — источник света в углублении: кольцо 0.8px + свечение 5px по
+   периметру зазора (утверждённые 0.8px / 100%). */
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 10px;
+  pointer-events: none;
+  opacity: 0;
   box-shadow:
-    0 4px 0 #06436b,
-    0 8px 18px rgba(2, 8, 23, 0.32),
-    0 0 18px rgba(2, 151, 222, 0.26);
+    inset 0 0 0 0.8px rgba(252, 115, 77, 1),
+    inset 0 0 5px rgba(252, 115, 77, 1);
+  transition: opacity 140ms;
+}
+
+/* Слой 3 — утопленная клавиша: светлая поверхность внутри полости.
+   overflow:hidden не выпускает отражение за скруглённые углы. */
+.btn-primary__face {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 9px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(165deg, #109edb, #087eaf 75%, #096e9c);
+  box-shadow:
+    inset 0 1px 2px #8cd8ff77,
+    0 1px 2px #0008;
   transition:
-    transform 155ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 155ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    background-color 140ms ease,
-    filter 140ms ease;
+    transform 150ms,
+    box-shadow 150ms;
 }
 
-.btn-primary:hover:not(:disabled) {
-  filter: brightness(1.07);
+/* Отражение оранжевого света на краях клавиши: сверху и слева 42%,
+   снизу и справа 31.5% (×0.75 прототипа), линейное затухание на 7px
+   вглубь. Над фоном клавиши, под содержимым. */
+.btn-primary__face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(to bottom, rgba(252, 115, 77, 0.42), transparent 7px),
+    linear-gradient(to top, rgba(252, 115, 77, 0.315), transparent 7px),
+    linear-gradient(to right, rgba(252, 115, 77, 0.42), transparent 7px),
+    linear-gradient(to left, rgba(252, 115, 77, 0.315), transparent 7px);
+  transition: opacity 150ms;
 }
 
-/* PRESS: глубокая посадка — подложка схлопывается, внутренние тени,
-   оранжевая подсвеченная полость по периметру */
-.btn-primary:active:not(:disabled) {
-  transform: translateY(4px) scale(0.972);
+/* Содержимое клавиши над отражением (в прототипе: span z-index 2). */
+.btn-primary__face > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* PRESS: клавиша уходит вниз и сжимается, поверхность темнеет (фон меняется
+   мгновенно, как в прототипе), глубокие тени полости ложатся на неё;
+   источник и отражение загораются. Содержимое контрмасштабируется
+   scale(1.0101, 1.0526) — текст и стрелка сохраняют размер. */
+.btn-primary:active:not(:disabled) .btn-primary__face {
+  transform: translateY(1px) scale(0.99, 0.95);
+  background: linear-gradient(155deg, #05436b, #086c9e 60%, #087eaf);
   box-shadow:
-    0 1px 1px rgba(1, 6, 19, 0.6),
-    inset 0 3px 6px rgba(1, 6, 19, 0.55),
-    inset 0 1px 0 rgba(142, 215, 255, 0.12),
-    0 0 0 1.5px rgba(252, 115, 77, 0.7),
-    0 0 24px rgba(252, 115, 77, 0.4);
-  transition-duration: 70ms;
+    inset 4px 5px 9px #02172dbb,
+    inset -2px -2px 4px #032b45;
 }
 
-/* EMPTY: поля пустые — приглушённая, но аккуратная */
+.btn-primary:active:not(:disabled) .btn-primary__face > * {
+  transform: scale(1.0101, 1.0526);
+}
+
+.btn-primary:active:not(:disabled)::before,
+.btn-primary:active:not(:disabled) .btn-primary__face::before {
+  opacity: 1;
+}
+
+/* EMPTY: поля пустые — клавиша приглушённая, но аккуратная; полость
+   остаётся тёмным углублением */
 .btn-primary:disabled {
-  border-color: rgba(142, 166, 201, 0.2);
+  cursor: not-allowed;
+}
+
+.btn-primary:disabled .btn-primary__face {
   background: rgba(65, 95, 140, 0.42);
   color: rgba(221, 235, 255, 0.55);
   box-shadow: none;
-  cursor: not-allowed;
-  filter: none;
   transform: none;
 }
 
-/* LOADING: после нажатия кнопка возвращается вверх — оранжевая полость
-   исчезает, остаётся мягкое электроголубое неоновое свечение */
+/* LOADING: клавиша поднята и не нажата (disabled снимает :active), свет
+   в зазоре погашен, поверхность в рабочем градиенте; мягкое электроголубое
+   свечение вокруг полости */
 .btn-primary[data-loading="true"]:disabled {
-  border-color: rgba(142, 215, 255, 0.42);
+  cursor: progress;
+  box-shadow:
+    inset 2px 3px 6px #000,
+    inset -1px -1px 3px #344258,
+    0 0 26px rgba(2, 151, 222, 0.42),
+    0 0 46px rgba(2, 151, 222, 0.16);
+}
+
+.btn-primary[data-loading="true"]:disabled .btn-primary__face {
   background: linear-gradient(180deg, #1080bd 0%, #0a679c 100%);
   color: #ffffff;
   transform: none;
   box-shadow:
-    0 4px 0 #06436b,
-    0 8px 18px rgba(2, 8, 23, 0.32),
-    0 0 26px rgba(2, 151, 222, 0.42),
-    0 0 46px rgba(2, 151, 222, 0.16);
-  cursor: progress;
-  filter: none;
+    inset 0 1px 2px #8cd8ff77,
+    0 1px 2px #0008;
+}
+
+.btn-primary[data-loading="true"]:disabled::before {
+  opacity: 0;
 }
 
 .btn-primary[data-loading="true"] .spinner {
@@ -674,6 +763,18 @@ textarea {
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
+}
+
+/* Общая область действий результата: кнопка копирования относится ко всему
+   итогу, а не к блоку «Задачи» (R5.17). */
+.result-actions {
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.result-actions .copy-fallback {
+  flex-basis: 100%;
 }
 
 .tasks-title-row {
@@ -1058,6 +1159,18 @@ textarea {
   font-size: 13px;
   line-height: 1.5;
   color: var(--muted);
+}
+
+/* Причины о неясном исполнителе устранены ручным уточнением — карточка
+   остаётся до явного «Подтвердить» или «Исключить» (R5.19). */
+.review-item-resolved {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--success);
 }
 
 /* Загрузка — компактное состояние обработки (Motion V2: акценты оранжевые,
@@ -1450,6 +1563,14 @@ textarea {
     height: 16px;
   }
 
+  .result-actions {
+    margin-top: 18px;
+  }
+
+  .result-actions .btn-ghost {
+    flex: 1 1 100%;
+  }
+
   .tasks-table {
     display: block;
     margin-top: 8px;
@@ -1602,9 +1723,508 @@ textarea {
     display: none;
   }
 
-  .btn-primary:hover,
-  .btn-primary:active,
+  .btn-primary:active:not(:disabled) .btn-primary__face,
+  .btn-primary:active:not(:disabled) .btn-primary__face > *,
   .btn-ghost:active {
     transform: none;
+  }
+}
+
+/* ============================================================
+   R5.19 — ручное распределение задач и протокол встречи.
+   Холодная «рабочая» зона распределения против тёплой зоны
+   проверки: система Controlled Energy, токены :root без новых
+   цветов. Кнопка .btn-primary (V8) не затронута.
+   ============================================================ */
+
+/* Счётчик распределения рядом с количеством задач */
+.assign-counter {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 11px;
+  border: 1px solid rgba(2, 151, 222, 0.34);
+  border-radius: 999px;
+  background: rgba(2, 151, 222, 0.1);
+  color: var(--body);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.assign-counter.is-done {
+  border-color: rgba(97, 213, 162, 0.45);
+  background: rgba(97, 213, 162, 0.1);
+  color: var(--success);
+}
+
+/* Бейджи в строках задач */
+.task-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.task-flag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid rgba(252, 115, 77, 0.38);
+  border-radius: 999px;
+  background: rgba(252, 115, 77, 0.1);
+  color: var(--coral-soft);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.task-edited-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border: 1px solid rgba(142, 215, 255, 0.32);
+  border-radius: 999px;
+  background: rgba(2, 151, 222, 0.1);
+  color: var(--ice);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* В ячейках таблицы бейдж не прилипает к значению */
+.task-assignee .task-edited-badge,
+.task-deadline .task-edited-badge {
+  margin-left: 7px;
+}
+
+/* Колонка «Действия»: th пустой (sr-only) — в table-layout:fixed
+   без явной ширины колонка схлопывается в ноль */
+.tasks-table th:last-child {
+  width: 120px;
+}
+
+.tasks-table td.task-actions {
+  text-align: right;
+  vertical-align: middle;
+}
+
+/* Строка с формой редактирования */
+.tasks-table tr.task-edit-row td {
+  padding: 14px 16px;
+  border: 1px solid rgba(2, 151, 222, 0.3);
+  border-radius: 12px;
+  background: rgba(2, 151, 222, 0.05);
+}
+
+/* «Требуют распределения» — рабочая зона доведения протокола */
+.assign-block {
+  margin-top: 24px;
+  padding: 20px 22px 22px;
+  border: 1px solid rgba(2, 151, 222, 0.3);
+  border-radius: 14px;
+  background: rgba(2, 151, 222, 0.05);
+}
+
+.assign-head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.assign-heading {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.assign-note {
+  margin: 0;
+  max-width: 56ch;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.assign-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assign-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid rgba(2, 151, 222, 0.2);
+  border-radius: 10px;
+  background: rgba(12, 27, 56, 0.5);
+  animation: row-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(110ms + var(--row-index, 0) * 55ms);
+}
+
+.assign-card__gaps {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ice);
+}
+
+.assign-card__known {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--body);
+}
+
+.assign-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Форма распределения/редактирования задачи */
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.task-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.task-form__label {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.task-form__input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid rgba(142, 166, 201, 0.24);
+  border-radius: 10px;
+  background: rgba(5, 13, 30, 0.75);
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+.task-form__input:focus {
+  outline: none;
+  border-color: rgba(142, 215, 255, 0.55);
+}
+
+.task-form__input::placeholder {
+  color: rgba(143, 168, 206, 0.6);
+}
+
+.task-form__input--date {
+  color-scheme: dark;
+}
+
+.task-form__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.task-form__chip {
+  padding: 5px 12px;
+  border: 1px solid rgba(142, 166, 201, 0.28);
+  border-radius: 999px;
+  background: rgba(10, 26, 56, 0.55);
+  color: var(--body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.task-form__chip:hover {
+  border-color: rgba(142, 215, 255, 0.6);
+  background: rgba(2, 151, 222, 0.16);
+  color: #e8f2ff;
+}
+
+.task-form__hint {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--coral-soft);
+}
+
+.task-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Акцентный и опасный варианты тихой кнопки */
+.btn-ghost.is-emphasis {
+  border-color: rgba(2, 151, 222, 0.55);
+  background: rgba(2, 151, 222, 0.14);
+  color: #e8f2ff;
+}
+
+.btn-ghost.is-emphasis:hover:not(:disabled) {
+  border-color: rgba(142, 215, 255, 0.7);
+  background: rgba(2, 151, 222, 0.22);
+}
+
+.btn-ghost.is-emphasis:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-ghost.is-danger {
+  border-color: rgba(252, 115, 77, 0.4);
+  color: var(--coral-soft);
+}
+
+.btn-ghost.is-danger:hover {
+  border-color: rgba(252, 115, 77, 0.65);
+  background: rgba(252, 115, 77, 0.1);
+  color: #ffd5c9;
+}
+
+/* Действия в карточке «Требует проверки» */
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Исключённые пользователем задачи */
+.excluded-block {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px dashed rgba(142, 166, 201, 0.3);
+  border-radius: 12px;
+  background: rgba(5, 13, 30, 0.4);
+}
+
+.excluded-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.excluded-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.excluded-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.excluded-title {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: rgba(188, 208, 237, 0.75);
+  text-decoration: line-through;
+  text-decoration-color: rgba(142, 166, 201, 0.5);
+}
+
+/* Печать / «Сохранить PDF» (R5.19): печатается только .protocol-print —
+   тот же buildProtocolBlocks, что для буфера и DOCX, поэтому содержимое
+   трёх экспортов совпадает. Инструкции веб-интерфейса и рекламное
+   описание не печатаются. Формы закрываются до вызова window.print(). */
+.protocol-print {
+  display: none;
+}
+
+@media print {
+  html {
+    background: #ffffff;
+  }
+
+  body {
+    background: #ffffff;
+    color: #111111;
+  }
+
+  .scene {
+    background: none;
+    min-height: 0;
+  }
+
+  .masthead,
+  .intro,
+  .composer,
+  .trust-note,
+  .site-footer,
+  .light-seam,
+  .scan-line,
+  .loading-panel,
+  .result-grid,
+  .result-actions,
+  .copy-fallback,
+  .result-panel::before {
+    display: none !important;
+  }
+
+  .result-panel {
+    border: 0;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .protocol-print {
+    display: block;
+    overflow-wrap: anywhere;
+    color: #111111;
+    font-size: 12pt;
+    line-height: 1.45;
+  }
+
+  .protocol-print__doc-title {
+    font-size: 20pt;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 18pt;
+  }
+
+  .protocol-print__heading {
+    font-size: 14pt;
+    font-weight: 700;
+    margin: 18pt 0 6pt;
+  }
+
+  .protocol-print__text,
+  .protocol-print__note {
+    margin: 0 0 6pt;
+  }
+
+  .protocol-print__note {
+    color: #333333;
+  }
+
+  .protocol-print__task {
+    break-inside: avoid;
+    margin: 0 0 8pt;
+  }
+
+  .protocol-print__task-title {
+    font-weight: 700;
+    margin: 0 0 2pt;
+  }
+
+  .protocol-print__reqs {
+    margin: 2pt 0 4pt;
+    padding-left: 16pt;
+  }
+
+  .protocol-print__reqs li {
+    margin: 0 0 2pt;
+  }
+
+  .protocol-print__details {
+    color: #333333;
+    margin: 2pt 0 0;
+  }
+
+  .protocol-print__flag {
+    break-inside: avoid;
+    margin: 10pt 0 12pt;
+  }
+
+  .protocol-print__flag > p {
+    margin: 0 0 3pt;
+  }
+
+  .protocol-print__reasons {
+    color: #333333;
+    margin: 0 0 3pt;
+    padding-left: 16pt;
+  }
+
+  .protocol-print__reasons li {
+    margin: 0 0 2pt;
+  }
+}
+
+/* Мобильная адаптация R5.19 (390 / 320) */
+@media (max-width: 640px) {
+  .result-actions {
+    flex-wrap: wrap;
+  }
+
+  .tasks-title-row {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .tasks-table td[data-label="Действия"] {
+    display: flex;
+    justify-content: flex-end;
+    grid-column: 1 / -1;
+  }
+
+  .tasks-table tr.task-edit-row {
+    display: block;
+    padding: 12px 0;
+  }
+
+  .tasks-table tr.task-edit-row td {
+    border-radius: 12px;
+  }
+
+  .assign-block {
+    padding: 16px 14px 18px;
+  }
+
+  .assign-card {
+    padding: 13px 14px;
+  }
+
+  .assign-card__actions .btn-ghost {
+    flex: 1 1 auto;
+  }
+
+  .review-actions .btn-ghost {
+    flex: 1 1 auto;
+  }
+
+  .task-form__actions .btn-ghost {
+    flex: 1 1 auto;
+  }
+
+  .excluded-list li {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .excluded-list li .btn-ghost {
+    align-self: flex-end;
   }
 }

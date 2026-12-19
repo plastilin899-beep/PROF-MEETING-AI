@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /** Единый лимит для поля ввода, сервера и счётчика. */
-export const MAX_INPUT_CHARS = 10_000;
+export const MAX_INPUT_CHARS = 50_000;
 export const MAX_TASKS = 20;
 
 export const meetingInputSchema = z
