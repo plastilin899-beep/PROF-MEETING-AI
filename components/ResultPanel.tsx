@@ -88,62 +88,7 @@ export function ResultPanel({ result, headingRef }: ResultPanelProps) {
                 {taskCount}
               </span>
             </div>
-            <button
-              type="button"
-              className={`btn-ghost${copyState === "copied" ? " is-copied" : ""}`}
-              onClick={() => void handleCopy()}
-              aria-live="polite"
-            >
-              {copyState === "copied" ? (
-                <CheckIcon className="icon icon--sm" />
-              ) : (
-                <CopyIcon className="icon icon--sm" />
-              )}
-              <span>
-                {copyState === "copied" ? "Скопировано" : "Скопировать итоги"}
-              </span>
-            </button>
           </div>
-
-          {copyState === "error" && (
-            <div className="copy-fallback" role="status">
-              <p className="copy-note">
-                Автоматическое копирование недоступно (страница открыта по HTTP
-                либо браузер запретил доступ к буферу). Текст ниже выделен —
-                скопируйте вручную, или сохраните файлом:
-              </p>
-              <textarea
-                ref={fallbackRef}
-                className="copy-fallback__text"
-                readOnly
-                rows={8}
-                aria-label="Итоги встречи для ручного копирования"
-                defaultValue={formatResultForCopy(result)}
-              />
-              <div className="copy-fallback__actions">
-                <button
-                  type="button"
-                  className="btn-ghost btn-ghost--small"
-                  onClick={() =>
-                    downloadText("meeting-summary.txt", formatResultForCopy(result))
-                  }
-                >
-                  <DownloadIcon className="icon icon--sm" />
-                  <span>Скачать TXT</span>
-                </button>
-                <button
-                  type="button"
-                  className="btn-ghost btn-ghost--small"
-                  onClick={() =>
-                    downloadText("meeting-summary.md", formatResultForMarkdown(result))
-                  }
-                >
-                  <DownloadIcon className="icon icon--sm" />
-                  <span>Скачать Markdown</span>
-                </button>
-              </div>
-            </div>
-          )}
 
           {hasTasks ? (
             <table className="tasks-table" aria-labelledby="tasks-heading">
@@ -264,6 +209,64 @@ export function ResultPanel({ result, headingRef }: ResultPanelProps) {
             </section>
           )}
         </div>
+      </div>
+
+      <div className="result-actions">
+        <button
+          type="button"
+          className={`btn-ghost${copyState === "copied" ? " is-copied" : ""}`}
+          onClick={() => void handleCopy()}
+          aria-live="polite"
+        >
+          {copyState === "copied" ? (
+            <CheckIcon className="icon icon--sm" />
+          ) : (
+            <CopyIcon className="icon icon--sm" />
+          )}
+          <span>
+            {copyState === "copied" ? "Скопировано" : "Скопировать итоги"}
+          </span>
+        </button>
+
+        {copyState === "error" && (
+          <div className="copy-fallback" role="status">
+            <p className="copy-note">
+              Автоматическое копирование недоступно (страница открыта по HTTP
+              либо браузер запретил доступ к буферу). Текст ниже выделен —
+              скопируйте вручную, или сохраните файлом:
+            </p>
+            <textarea
+              ref={fallbackRef}
+              className="copy-fallback__text"
+              readOnly
+              rows={8}
+              aria-label="Итоги встречи для ручного копирования"
+              defaultValue={formatResultForCopy(result)}
+            />
+            <div className="copy-fallback__actions">
+              <button
+                type="button"
+                className="btn-ghost btn-ghost--small"
+                onClick={() =>
+                  downloadText("meeting-summary.txt", formatResultForCopy(result))
+                }
+              >
+                <DownloadIcon className="icon icon--sm" />
+                <span>Скачать TXT</span>
+              </button>
+              <button
+                type="button"
+                className="btn-ghost btn-ghost--small"
+                onClick={() =>
+                  downloadText("meeting-summary.md", formatResultForMarkdown(result))
+                }
+              >
+                <DownloadIcon className="icon icon--sm" />
+                <span>Скачать Markdown</span>
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

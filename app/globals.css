@@ -512,11 +512,14 @@ textarea {
 
 /* Motion V2, пять состояний (эталон PROFESSOR AI):
    EMPTY — аккуратная серая; READY — глубокий электрический голубой с умеренным
-   свечением, стоит на жёсткой подложке 4px; PRESS — выраженное утапливание во
-   внутреннюю тень и оранжевую подсвеченную полость; LOADING — кнопка
-   возвращается вверх, оранжевый ободок исчезает, мягкое электроголубое неоновое
+   свечением, стоит на жёсткой подложке 4px; PRESS — кнопка утапливается,
+   внешняя тень схлопывается, полость освещена сверху и слева (оранжевая грань
+   углубления у верхнего левого угла, затухание к правому нижнему); LOADING —
+   кнопка возвращается вверх, подсветка исчезает, мягкое электроголубое неоновое
    свечение; COMPLETE — плавный возврат в READY. */
 .btn-primary {
+  position: relative;
+  isolation: isolate;
   min-height: 50px;
   padding: 0 24px;
   border: 1px solid rgba(142, 215, 255, 0.34);
@@ -537,21 +540,58 @@ textarea {
     filter 140ms ease;
 }
 
-.btn-primary:hover:not(:disabled) {
-  filter: brightness(1.07);
+/* Направленная подсветка полости при нажатии: кольцо толщиной ~3px по
+   внутренней грани, яркое у верхнего левого угла, тянется по верхней грани
+   и до низа левой, затухает к правому и нижнему концам. Не замкнутая
+   обводка — снизу и справа света нет. */
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 3px;
+  background: radial-gradient(
+    120% 220% at 0% 0%,
+    rgba(255, 152, 110, 0.95) 0%,
+    rgba(252, 115, 77, 0.55) 30%,
+    rgba(252, 115, 77, 0) 62%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 130ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* PRESS: глубокая посадка — подложка схлопывается, внутренние тени,
-   оранжевая подсвеченная полость по периметру */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.07);
+  }
+}
+
+/* PRESS: глубокая посадка — подложка схлопывается, внутренние тени углубления:
+   тёмные снизу и справа, тонкая светлая кромка сверху и слева */
 .btn-primary:active:not(:disabled) {
   transform: translateY(4px) scale(0.972);
   box-shadow:
-    0 1px 1px rgba(1, 6, 19, 0.6),
-    inset 0 3px 6px rgba(1, 6, 19, 0.55),
-    inset 0 1px 0 rgba(142, 215, 255, 0.12),
-    0 0 0 1.5px rgba(252, 115, 77, 0.7),
-    0 0 24px rgba(252, 115, 77, 0.4);
+    0 1px 0 rgba(6, 67, 107, 0.85),
+    0 2px 5px rgba(2, 8, 23, 0.28),
+    inset 0 2px 5px rgba(1, 6, 19, 0.5),
+    inset -2px -3px 6px rgba(1, 6, 19, 0.42),
+    inset 1px 1px 0 rgba(255, 158, 118, 0.3);
   transition-duration: 70ms;
+}
+
+.btn-primary:active:not(:disabled)::after {
+  opacity: 1;
+  transition-duration: 60ms;
 }
 
 /* EMPTY: поля пустые — приглушённая, но аккуратная */
@@ -674,6 +714,18 @@ textarea {
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
+}
+
+/* Общая область действий результата: кнопка копирования относится ко всему
+   итогу, а не к блоку «Задачи» (R5.17). */
+.result-actions {
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.result-actions .copy-fallback {
+  flex-basis: 100%;
 }
 
 .tasks-title-row {
@@ -1448,6 +1500,14 @@ textarea {
   .btn-ghost .icon {
     width: 16px;
     height: 16px;
+  }
+
+  .result-actions {
+    margin-top: 18px;
+  }
+
+  .result-actions .btn-ghost {
+    flex: 1 1 100%;
   }
 
   .tasks-table {

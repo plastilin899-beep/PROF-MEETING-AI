@@ -9,6 +9,7 @@ import {
   normalizeModelResult,
   type MeetingResult,
 } from "./schemas";
+import { dedupeTaskDetails } from "./dedupe";
 import type { RepairFn } from "./validation";
 import type { ValidationIssue } from "./validate";
 
@@ -192,7 +193,12 @@ async function callChatOnce(
       throw new LlmError("INVALID_MODEL_OUTPUT", "Model response failed validation");
     }
 
-    return normalized.data;
+    // R5.17: дословные повторы между описанием и подробностями убирает
+    // детерминированная дедупликация; смысловые остаются модели.
+    return {
+      ...normalized.data,
+      tasks: normalized.data.tasks.map(dedupeTaskDetails),
+    };
   } catch (error) {
     if (error instanceof LlmError) throw error;
     if (error instanceof Error && error.name === "AbortError") {

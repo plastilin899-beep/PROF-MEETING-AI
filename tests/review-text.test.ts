@@ -36,7 +36,7 @@ describe("buildReviewFlags", () => {
       "Похоже на обещание без конкретного исполнителя («обещали»)",
     );
     expect(flag.reasons).toContain(
-      "Другие задачи ссылаются на неё как на условие",
+      "Является условием выполнения одной другой задачи",
     );
     expect(flag.dependentTasks).toEqual(["Выплатить квартальные бонусы"]);
 
@@ -48,6 +48,121 @@ describe("buildReviewFlags", () => {
         reviewFlags: flags,
       }).success,
     ).toBe(true);
+  });
+
+  it("три ссылки на условие — одна группированная причина и уникальный список задач (R5.17)", () => {
+    const tasks = [
+      {
+        title: "Согласовать смету с подрядчиком",
+        description: "Обещали прислать смету до конца недели — остаётся согласовать.",
+        requirements: [],
+        assignee: null,
+        deadline: null,
+      },
+      {
+        title: "Выплатить квартальные бонусы",
+        description: "Выплатить бонусы после согласования сметы.",
+        requirements: [],
+        assignee: "Аня",
+        deadline: null,
+      },
+      {
+        title: "Запустить новую рекламную кампанию",
+        description: "Запуск кампании после согласования сметы.",
+        requirements: [],
+        assignee: "Борис",
+        deadline: null,
+      },
+      {
+        title: "Обновить финансовый прогноз",
+        description: "Прогноз пересчитать после согласования сметы.",
+        requirements: [],
+        assignee: "Мария",
+        deadline: null,
+      },
+    ];
+    const transcript =
+      "С сервера обещали выгрузить базу клиентов для сверки. " +
+      "Аня выплатит бонусы после согласования сметы. " +
+      "Борис запустит кампанию после согласования сметы. " +
+      "Мария обновит прогноз после согласования сметы.";
+
+    const flags = buildReviewFlags(tasks, transcript);
+
+    expect(flags).toHaveLength(1);
+    const linkReasons = flags[0].reasons.filter((reason) =>
+      reason.startsWith("Является условием выполнения"),
+    );
+    expect(linkReasons).toEqual(["Является условием выполнения трёх других задач"]);
+    expect(flags[0].dependentTasks).toHaveLength(3);
+    expect(new Set(flags[0].dependentTasks).size).toBe(3);
+  });
+
+  it("десять связанных задач — причина с числительным «десяти» (R5.17)", () => {
+    const base = {
+      title: "Согласовать смету с подрядчиком",
+      description: "Обещали прислать смету до конца недели — остаётся согласовать.",
+      requirements: [],
+      assignee: null,
+      deadline: null,
+    };
+    const departments = [
+      "Продажи",
+      "Маркетинг",
+      "Поддержка",
+      "Финансы",
+      "Логистика",
+      "Персонал",
+      "Юристы",
+      "ИТ",
+      "Закупки",
+      "Безопасность",
+    ];
+    const tasks = [
+      base,
+      ...departments.map((department) => ({
+        title: `Составить план найма для отдела ${department}`,
+        description: `Составить план найма после согласования сметы, отдел ${department}.`,
+        requirements: [],
+        assignee: "Мария",
+        deadline: null,
+      })),
+    ];
+    const transcript =
+      "С сервера обещали выгрузить базу клиентов для сверки. " +
+      departments
+        .map((d) => `Мария составит план найма после согласования сметы, ${d}.`)
+        .join(" ");
+
+    const flags = buildReviewFlags(tasks, transcript);
+
+    expect(flags).toHaveLength(1);
+    expect(flags[0].reasons).toContain(
+      "Является условием выполнения десяти других задач",
+    );
+    expect(flags[0].dependentTasks).toHaveLength(10);
+  });
+
+  it("без зависимых задач группированная причина не выводится (R5.17)", () => {
+    const tasks = [
+      {
+        title: "Подписать договор на пилот",
+        description: "",
+        requirements: [],
+        assignee: null,
+        deadline: null,
+      },
+    ];
+    const flags = buildReviewFlags(
+      tasks,
+      "Юристы контрагента сказали, что подпишем договор на пилот после праздников.",
+    );
+
+    expect(flags).toHaveLength(1);
+    expect(
+      flags[0].reasons.some((reason) => reason.startsWith("Является условием")),
+    ).toBe(false);
+    expect(flags[0].dependentTasks).toEqual([]);
   });
 
   it("легитимная задача без исполнителя не помечается", () => {
