@@ -16,7 +16,8 @@ export type LlmErrorCode =
   | "CONFIG"
   | "MODEL_TIMEOUT"
   | "MODEL_UNAVAILABLE"
-  | "INVALID_MODEL_OUTPUT";
+  | "INVALID_MODEL_OUTPUT"
+  | "MODEL_OUTPUT_TRUNCATED";
 
 export class LlmError extends Error {
   constructor(
@@ -30,7 +31,13 @@ export class LlmError extends Error {
 
 const ROUTERAI_CHAT_URL = "https://routerai.ru/api/v1/chat/completions";
 const DEFAULT_MODEL = "deepseek/deepseek-v4.1-flash-1214";
-const REQUEST_TIMEOUT_MS = 30_000;
+/**
+ * Таймаут одного запроса к провайдеру. С R5.16 вход до 50 000 символов
+ * (~15–30 тыс. токенов): префил и генерация занимают заметно дольше,
+ * поэтому 30 с недостаточно. Худший конвейер: 3 попытки × 90 с + паузы
+ * ретраев ≈ 272 с — укладывается в maxDuration = 300 (Fluid, Hobby).
+ */
+const REQUEST_TIMEOUT_MS = 90_000;
 const MAX_ATTEMPTS = 3;
 const RETRY_DELAY_MS = 700;
 
@@ -147,8 +154,19 @@ async function callChatOnce(
     }
 
     const payload = (await response.json()) as {
-      choices?: Array<{ message?: { content?: string | null } }>;
+      choices?: Array<{
+        message?: { content?: string | null };
+        finish_reason?: string | null;
+      }>;
     };
+    // R5.16: молчаливое обрезание недопустимо. Если модель упёрлась в лимит
+    // выходных токенов — это явная ошибка, а не укороченный «успех».
+    if (payload.choices?.[0]?.finish_reason === "length") {
+      throw new LlmError(
+        "MODEL_OUTPUT_TRUNCATED",
+        "Model output exceeded the max token limit",
+      );
+    }
     const content = payload.choices?.[0]?.message?.content;
     if (typeof content !== "string" || content.trim() === "") {
       throw new LlmError(

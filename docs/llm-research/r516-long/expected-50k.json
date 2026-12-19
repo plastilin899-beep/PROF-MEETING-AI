@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-12-19",
+  "note": "Эталон зафиксирован ДО вызовов модели (R5.16).",
+  "source": "/Users/user/Projects/PROF-MEETING-AI/docs/llm-research/r516-long/meeting-50k.txt",
+  "chars": 50000,
+  "controlTaskCount": 7,
+  "expectedTasks": [
+    {
+      "id": "c-start-1",
+      "keywords": [
+        "план миграц"
+      ],
+      "assignee": "Лена",
+      "dueKeywords": [
+        "сред"
+      ],
+      "phrase": "Лена подготовит план миграции кластера до среды."
+    },
+    {
+      "id": "c-start-2",
+      "keywords": [
+        "балансировщик"
+      ],
+      "assignee": "Максим",
+      "dueKeywords": [
+        "пятниц"
+      ],
+      "phrase": "Максим обновит конфигурацию балансировщика до пятницы."
+    },
+    {
+      "id": "c-mid-dep",
+      "keywords": [
+        "дамп"
+      ],
+      "assignee": null,
+      "dueKeywords": [
+        "конца недели"
+      ],
+      "phrase": "Дампы продакшн-базы обещали передать до конца недели."
+    },
+    {
+      "id": "c-mid-dep2",
+      "keywords": [
+        "проверит бэкап"
+      ],
+      "assignee": "Нина",
+      "dueKeywords": [],
+      "phrase": "Нина проверит бэкапы после получения дампов продакшн-базы."
+    },
+    {
+      "id": "c-mid-3",
+      "keywords": [
+        "стенд нагрузоч"
+      ],
+      "assignee": "Олег",
+      "dueKeywords": [
+        "вторник"
+      ],
+      "phrase": "Олег развернёт стенд для нагрузочных тестов до вторника."
+    },
+    {
+      "id": "c-end-1",
+      "keywords": [
+        "регламент доступ"
+      ],
+      "assignee": "Полина",
+      "dueKeywords": [
+        "28"
+      ],
+      "phrase": "Полина согласует регламент доступа с безопасниками до 28-го."
+    },
+    {
+      "id": "c-end-2",
+      "keywords": [
+        "схем депло"
+      ],
+      "assignee": "Роман",
+      "dueKeywords": [
+        "релиз"
+      ],
+      "phrase": "Роман задокументирует новую схему деплоя до следующего релиза."
+    }
+  ],
+  "expectedReviewFlags": [
+    {
+      "id": "c-mid-dep",
+      "keywords": [
+        "дамп"
+      ]
+    }
+  ]
+}

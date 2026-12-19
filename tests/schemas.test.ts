@@ -29,6 +29,29 @@ describe("meetingInputSchema", () => {
     expect(meetingInputSchema.safeParse({ text: "а".repeat(MAX_INPUT_CHARS) }).success).toBe(true);
   });
 
+  // R5.16: единый лимит 50 000 символов — проверка границ по обе стороны.
+  describe("границы лимита 50 000 (R5.16)", () => {
+    const accepted = [9_999, 10_000, 10_001, 25_000, 49_999, 50_000];
+    const rejected = [50_001];
+
+    it.each(accepted)("принимает %d символов", (n) => {
+      const parsed = meetingInputSchema.safeParse({ text: "а".repeat(n) });
+      expect(parsed.success).toBe(true);
+    });
+
+    it.each(rejected)("отклоняет %d символов", (n) => {
+      const parsed = meetingInputSchema.safeParse({ text: "а".repeat(n) });
+      expect(parsed.success).toBe(false);
+    });
+
+    it("сообщение об ошибке называет актуальный лимит", () => {
+      const parsed = meetingInputSchema.safeParse({ text: "а".repeat(MAX_INPUT_CHARS + 1) });
+      expect(parsed.success).toBe(false);
+      if (parsed.success) return;
+      expect(JSON.stringify(parsed.error.issues)).toMatch(/50\s000/);
+    });
+  });
+
   it("отклоняет лишние поля", () => {
     expect(meetingInputSchema.safeParse({ text: "Встреча", admin: true }).success).toBe(false);
   });

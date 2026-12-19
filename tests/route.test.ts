@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import { MAX_INPUT_CHARS } from "@/lib/schemas";
+
 const { summarizeMock, repairMock } = vi.hoisted(() => ({
   summarizeMock: vi.fn(),
   repairMock: vi.fn(),
@@ -133,7 +135,9 @@ describe("POST /api/summarize", () => {
   });
 
   it("отклоняет слишком длинный текст кодом 413", async () => {
-    const response = await POST(makeRequest(JSON.stringify({ text: "а".repeat(10_001) })));
+    const response = await POST(
+      makeRequest(JSON.stringify({ text: "а".repeat(MAX_INPUT_CHARS + 1) })),
+    );
     expect(response.status).toBe(413);
     expect((await response.json()).error.code).toBe("INPUT_TOO_LONG");
     expect(summarizeMock).not.toHaveBeenCalled();

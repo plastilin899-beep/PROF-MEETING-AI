@@ -1,0 +1,92 @@
+{
+  "generatedAt": "2026-12-19",
+  "note": "Эталон зафиксирован ДО вызовов модели (R5.16).",
+  "source": "/Users/user/Projects/PROF-MEETING-AI/docs/llm-research/r516-long/meeting-10k.txt",
+  "chars": 10000,
+  "controlTaskCount": 7,
+  "expectedTasks": [
+    {
+      "id": "a-start-1",
+      "keywords": [
+        "макет лендинга"
+      ],
+      "assignee": "Аня",
+      "dueKeywords": [
+        "сред"
+      ],
+      "phrase": "Аня подготовит макет лендинга до среды."
+    },
+    {
+      "id": "a-start-2",
+      "keywords": [
+        "прайс-лист"
+      ],
+      "assignee": "Борис",
+      "dueKeywords": [
+        "пятниц"
+      ],
+      "phrase": "Борис обновит прайс-лист до пятницы."
+    },
+    {
+      "id": "a-mid-dep",
+      "keywords": [
+        "выгрузк"
+      ],
+      "assignee": null,
+      "dueKeywords": [
+        "конца недели"
+      ],
+      "phrase": "Старые выгрузки из CRM обещали прислать до конца недели."
+    },
+    {
+      "id": "a-mid-dep2",
+      "keywords": [
+        "сверит отчёт"
+      ],
+      "assignee": "Мария",
+      "dueKeywords": [],
+      "phrase": "Мария сверит отчёты после получения старых выгрузок."
+    },
+    {
+      "id": "a-mid-3",
+      "keywords": [
+        "счёт контрагент"
+      ],
+      "assignee": "Павел",
+      "dueKeywords": [
+        "вторник"
+      ],
+      "phrase": "Павел отправит счёт контрагенту до вторника."
+    },
+    {
+      "id": "a-end-1",
+      "keywords": [
+        "согласует договор"
+      ],
+      "assignee": "Ольга",
+      "dueKeywords": [
+        "20"
+      ],
+      "phrase": "Ольга согласует договор с юристами до 20-го."
+    },
+    {
+      "id": "a-end-2",
+      "keywords": [
+        "ретроспектив"
+      ],
+      "assignee": "Игорь",
+      "dueKeywords": [
+        "спринт"
+      ],
+      "phrase": "Игорь перенесёт ретроспективу на следующий спринт."
+    }
+  ],
+  "expectedReviewFlags": [
+    {
+      "id": "a-mid-dep",
+      "keywords": [
+        "выгрузк"
+      ]
+    }
+  ]
+}
