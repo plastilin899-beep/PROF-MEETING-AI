@@ -1,0 +1,203 @@
+/* Controlled Energy V8 — текущая реализация в приложении (R5.18, принятая владельцем).
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Controlled Energy V8 — буквальный перенос утверждённого прототипа
+   (docs/llm-research/r518-button/v8-source.html). Три физических слоя:
+   1) полость — сам .btn-primary: тёмное углубление #030a16 с внутренними
+   тенями inset 2px 3px 6px #000 и inset -1px -1px 3px #344258;
+   2) источник света в углублении — ::before: кольцо 0.8px
+   rgba(252,115,77,1) + внутреннее свечение 5px на inset 2px, виден в зазоре
+   4px между кромкой полости и клавишей (яркость 100%);
+   3) утопленная клавиша — .btn-primary__face: светлый градиент
+   165deg #109edb/#087eaf/#096e9c, внутренний блеск inset 0 1px 2px #8cd8ff77.
+   PRESS — клавиша уходит вниз и сжимается (translateY(1px) scale(.99,.95)),
+   мгновенно темнеет (155deg #05436b/#086c9e/#087eaf — в прототипе фон не
+   анимируется), глубокие внутренние тени inset 4px 5px 9px #02172dbb и
+   inset -2px -2px 4px #032b45; в зазоре загорается источник, на краях
+   клавиши — отражение 42% сверху/слева и 31.5% снизу/справа, затухание
+   на 7px (::before клавиши). Содержимое контрмасштабируется — текст и
+   стрелка не уменьшаются, эффект погружения даёт сама клавиша. Голубой
+   внешней грани нет (border:0). Тайминги прототипа: клавиша 150ms,
+   источник 140ms, отражение 150ms. */
+.btn-primary {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 50px;
+  padding: 4px;
+  border: 0;
+  border-radius: 12px;
+  background: #030a16;
+  box-shadow:
+    inset 2px 3px 6px #000,
+    inset -1px -1px 3px #344258;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Слой 2 — источник света в углублении: кольцо 0.8px + свечение 5px по
+   периметру зазора (утверждённые 0.8px / 100%). */
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 10px;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow:
+    inset 0 0 0 0.8px rgba(252, 115, 77, 1),
+    inset 0 0 5px rgba(252, 115, 77, 1);
+  transition: opacity 140ms;
+}
+
+/* Слой 3 — утопленная клавиша: светлая поверхность внутри полости.
+   overflow:hidden не выпускает отражение за скруглённые углы. */
+.btn-primary__face {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 20px;
+  border-radius: 9px;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(165deg, #109edb, #087eaf 75%, #096e9c);
+  box-shadow:
+    inset 0 1px 2px #8cd8ff77,
+    0 1px 2px #0008;
+  transition:
+    transform 150ms,
+    box-shadow 150ms;
+}
+
+/* Отражение оранжевого света на краях клавиши: сверху и слева 42%,
+   снизу и справа 31.5% (×0.75 прототипа), линейное затухание на 7px
+   вглубь. Над фоном клавиши, под содержимым. */
+.btn-primary__face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(to bottom, rgba(252, 115, 77, 0.42), transparent 7px),
+    linear-gradient(to top, rgba(252, 115, 77, 0.315), transparent 7px),
+    linear-gradient(to right, rgba(252, 115, 77, 0.42), transparent 7px),
+    linear-gradient(to left, rgba(252, 115, 77, 0.315), transparent 7px);
+  transition: opacity 150ms;
+}
+
+/* Содержимое клавиши над отражением (в прототипе: span z-index 2). */
+.btn-primary__face > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* PRESS: клавиша уходит вниз и сжимается, поверхность темнеет (фон меняется
+   мгновенно, как в прототипе), глубокие тени полости ложатся на неё;
+   источник и отражение загораются. Содержимое контрмасштабируется
+   scale(1.0101, 1.0526) — текст и стрелка сохраняют размер. */
+.btn-primary:active:not(:disabled) .btn-primary__face {
+  transform: translateY(1px) scale(0.99, 0.95);
+  background: linear-gradient(155deg, #05436b, #086c9e 60%, #087eaf);
+  box-shadow:
+    inset 4px 5px 9px #02172dbb,
+    inset -2px -2px 4px #032b45;
+}
+
+.btn-primary:active:not(:disabled) .btn-primary__face > * {
+  transform: scale(1.0101, 1.0526);
+}
+
+.btn-primary:active:not(:disabled)::before,
+.btn-primary:active:not(:disabled) .btn-primary__face::before {
+  opacity: 1;
+}
+
+/* EMPTY: поля пустые — клавиша приглушённая, но аккуратная; полость
+   остаётся тёмным углублением */
+.btn-primary:disabled {
+  cursor: not-allowed;
+}
+
+.btn-primary:disabled .btn-primary__face {
+  background: rgba(65, 95, 140, 0.42);
+  color: rgba(221, 235, 255, 0.55);
+  box-shadow: none;
+  transform: none;
+}
+
+/* LOADING: клавиша поднята и не нажата (disabled снимает :active), свет
+   в зазоре погашен, поверхность в рабочем градиенте; мягкое электроголубое
+   свечение вокруг полости */
+.btn-primary[data-loading="true"]:disabled {
+  cursor: progress;
+  box-shadow:
+    inset 2px 3px 6px #000,
+    inset -1px -1px 3px #344258,
+    0 0 26px rgba(2, 151, 222, 0.42),
+    0 0 46px rgba(2, 151, 222, 0.16);
+}
+
+.btn-primary[data-loading="true"]:disabled .btn-primary__face {
+  background: linear-gradient(180deg, #1080bd 0%, #0a679c 100%);
+  color: #ffffff;
+  transform: none;
+  box-shadow:
+    inset 0 1px 2px #8cd8ff77,
+    0 1px 2px #0008;
+}
+
+.btn-primary[data-loading="true"]:disabled::before {
+  opacity: 0;
+}
+
+.btn-primary[data-loading="true"] .spinner {
+  color: var(--coral);
+}
+
+/* Reduced motion: нажатие без трансформаций (существует в globals.css). */
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:active:not(:disabled) .btn-primary__face,
+  .btn-primary:active:not(:disabled) .btn-primary__face > *,
+  .btn-ghost:active {
+    transform: none;
+  }
+}
+
+/*
+
+JSX-разметка (components/MeetingForm.tsx), принятая в R5.18:
+
+<button
+  type="submit"
+  className="btn-primary"
+  disabled={actionsLocked || !canSubmit}
+  data-loading={isBusy || undefined}
+>
+  <span className="btn-primary__face">
+    {isBusy && <SpinnerIcon className="icon icon--sm spinner" aria-hidden="true" />}
+    <span>{buttonLabel}</span>
+    {!isBusy && <ArrowRightIcon className="icon icon--sm" aria-hidden="true" />}
+  </span>
+</button>
+
+Ключевые решения переноса (REPORT.md, раздел 2):
+- обёртка .btn-primary__face — клавиша внутри полости; сжатие scale(.99,.95)
+  применяется только к клавише, контент контрмасштабируется scale(1.0101,1.0526);
+- border:0 у полости — голубой внешней грани при нажатии нет;
+- градиент PRESS-поверхности меняется мгновенно (CSS не анимирует градиенты) —
+  как в исходном прототипе;
+- параметр touch-action:manipulation исключает задержку 300ms на мобильных.
+*/

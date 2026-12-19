@@ -251,9 +251,11 @@ export function MeetingForm({
           disabled={actionsLocked || !canSubmit}
           data-loading={isBusy || undefined}
         >
-          {isBusy && <SpinnerIcon className="spinner icon icon--sm" />}
-          <span>{buttonLabel}</span>
-          {!isBusy && <ArrowRightIcon className="icon icon--sm" />}
+          <span className="btn-primary__face">
+            {isBusy && <SpinnerIcon className="spinner icon icon--sm" />}
+            <span>{buttonLabel}</span>
+            {!isBusy && <ArrowRightIcon className="icon icon--sm" />}
+          </span>
         </button>
       </div>
     </form>
