@@ -7,3 +7,10 @@ coverage
 .DS_Store
 next-env.d.ts
 *.tsbuildinfo
+
+# Локальные приёмочные материалы (не для репозитория)
+PROF-MEETING-AI-acceptance-*.zip
+*-telegram-send.sh
+docs/llm-research/*/shots/
+docs/llm-research/*/video/
+docs/llm-research/design-audit/
