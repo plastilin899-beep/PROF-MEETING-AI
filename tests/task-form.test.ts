@@ -149,6 +149,14 @@ describe("buildEditPatch — сценарий «Изменить» (содерж
     expect(patch.deadline).toBe("2026-12-31");
   });
 
+  it("введённая формулировка сильнее нетронутой предзаполненной даты", () => {
+    const patch = buildEditPatch(
+      TASK, // ISO-срок: дата предзаполнена в календаре, формулировка пустая
+      edit({ formulation: "к утру 24 декабря", formulationTouched: true }),
+    );
+    expect(patch.deadline).toBe("к утру 24 декабря");
+  });
+
   it("дата заменяет ISO-срок; очистка даты без формулировки убирает срок", () => {
     const replaced = buildEditPatch(TASK, edit({ deadline: "2026-12-29", deadlineTouched: true }));
     expect(replaced.deadline).toBe("2026-12-29");

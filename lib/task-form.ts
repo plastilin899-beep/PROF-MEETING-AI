@@ -69,13 +69,18 @@ export function buildEditPatch(original: MeetingTask, values: EditFormValues): T
   if (requirements.join("\n") !== original.requirements.join("\n")) {
     patch.requirements = requirements;
   }
-  // Срок трогаем только если пользователь работал с полями срока: дата
-  // приоритетнее текстовой формулировки, оба пустых — срок убрали.
-  if (values.deadlineTouched || values.formulationTouched) {
+  // Срок трогаем только если пользователь работал с полями срока. Приоритет
+  // по действию: явный выбор даты в календаре сильнее текста; введённая
+  // формулировка сильнее нетронутой предзаполненной даты; очищенные оба
+  // поля — срок убрали.
+  if (values.deadlineTouched && values.deadline.length > 0) {
+    if (values.deadline !== original.deadline) patch.deadline = values.deadline;
+  } else if (values.formulationTouched) {
     const formulation = values.formulation.trim();
-    const value =
-      values.deadline.length > 0 ? values.deadline : formulation.length > 0 ? formulation : null;
+    const value = formulation.length > 0 ? formulation : null;
     if (value !== original.deadline) patch.deadline = value;
+  } else if (values.deadlineTouched) {
+    if (original.deadline !== null) patch.deadline = null;
   }
   return patch;
 }

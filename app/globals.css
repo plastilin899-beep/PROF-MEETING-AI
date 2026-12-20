@@ -942,6 +942,11 @@ textarea {
   gap: 6px;
 }
 
+/* Бейдж «уточнено» после списка условий — по ширине содержимого, не колонки */
+.task-cell > .task-edited-badge {
+  align-self: flex-start;
+}
+
 .task-title {
   font-weight: 600;
   color: #eef5ff;
