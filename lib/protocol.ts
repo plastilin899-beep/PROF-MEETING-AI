@@ -34,7 +34,7 @@ export interface TaskManualEdit {
   editedFields?: EditedField[];
 }
 
-/** Патч из формы распределения: только поля, реально изменившиеся у модели. */
+/** Патч единой формы задачи (R5.23): только поля, реально изменившиеся у модели. */
 export type TaskFormPatch = Partial<
   Pick<TaskManualEdit, "title" | "assignee" | "deadline" | "description" | "requirements">
 >;
