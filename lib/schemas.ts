@@ -122,8 +122,28 @@ function blankToNull(value: string | null): string | null {
 }
 
 /**
+ * Срезает ведущий префикс «Условие: …» из подробностей (R5.21): рендеры
+ * добавляют его сами, поэтому префикс от модели приводит к двойному
+ * «Условие: условие:». Срезается повторно — на случай нескольких префиксов.
+ * Разделитель — двоеточие или тире; содержательные фразы вроде
+ * «условия договора:» (после слова идёт текст, а не разделитель) не трогаются.
+ */
+function stripConditionPrefix(item: string): string {
+  let current = item;
+  for (;;) {
+    // Двоеточие — любой следующий текст; тире — только с пробелами вокруг,
+    // чтобы не срезать дефисные слова («условия-кандидаты»).
+    const next = current.replace(/^услови[ея](\s*:|\s+[—–-]\s)\s*/i, "");
+    if (next === current) break;
+    current = next;
+  }
+  return current;
+}
+
+/**
  * Приводит ответ модели к строгому контракту API: обрезает пробелы,
- * превращает пустые строки в null, убирает задачи без названия.
+ * превращает пустые строки в null, убирает задачи без названия,
+ * срезает двойной префикс условия.
  * Ничего не режет по длине: превышение лимитов отсекает валидация.
  */
 export function normalizeModelResult(
@@ -135,7 +155,9 @@ export function normalizeModelResult(
       .map((task) => ({
         title: task.title.trim(),
         description: task.description.trim(),
-        requirements: task.requirements.map((item) => item.trim()).filter((item) => item.length > 0),
+        requirements: task.requirements
+          .map((item) => stripConditionPrefix(item.trim()))
+          .filter((item) => item.length > 0),
         assignee: blankToNull(task.assignee),
         deadline: blankToNull(task.deadline),
       }))

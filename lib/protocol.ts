@@ -199,7 +199,7 @@ export function buildProtocolBlocks(result: MeetingResult, edits: ManualEdits): 
 
   if (result.tasks.length === 0) {
     blocks.push({ kind: "heading", text: "Задачи" });
-    blocks.push({ kind: "paragraph", text: "На встрече не обсуждали задачи." });
+    blocks.push({ kind: "paragraph", text: "По итогам встречи новые задачи не назначены." });
   } else {
     blocks.push({ kind: "heading", text: "Задачи" });
     if (assigned.length === 0) {

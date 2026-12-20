@@ -1586,8 +1586,11 @@ textarea {
 
   .tasks-table tr {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 9px 16px;
+    /* R5.21: одна колонка — при длинном сроке колонка «auto» сжимала
+       minmax(0,1fr) до нуля, и имя ответственного вставало вертикально
+       по одной букве. Ответственный и срок идут вертикальным стеком. */
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
     padding: 15px 0;
     border-bottom: 1px solid rgba(142, 166, 201, 0.14);
   }
@@ -1641,6 +1644,7 @@ textarea {
     flex-direction: column;
     gap: 3px;
     min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .tasks-table td[data-label="Ответственный"]::before,
@@ -1656,7 +1660,8 @@ textarea {
   }
 
   .tasks-table td[data-label="Срок"] {
-    justify-self: start;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .empty-tasks {

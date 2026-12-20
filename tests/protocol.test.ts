@@ -221,7 +221,7 @@ describe("buildProtocolText", () => {
 
   it("прямо сообщает об отсутствии задач", () => {
     const text = buildProtocolText({ summary: "Обсудили планы.", tasks: [] }, {});
-    expect(text).toContain("На встрече не обсуждали задачи.");
+    expect(text).toContain("По итогам встречи новые задачи не назначены.");
   });
 });
 
