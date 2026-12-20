@@ -115,8 +115,22 @@ const sentencesOf = (transcript: string): string[] =>
   norm(transcript).split(/[.!?]\s|[.!?]$/).filter((s) => s.length > 10);
 
 /**
+ * Клаузы предложения с условным разрезом: условная часть («после…», «когда…»,
+ * «если…») описывает ДРУГУЮ работу и в сопоставлении не участвует. R5.21:
+ * «договор подпишем после согласования бюджета» не подтверждает задачу
+ * «согласовать бюджет» — совпадение через чужое условие ложно.
+ */
+const clausesWithMarker = (s: string): string[] => {
+  const parts = s.split(
+    /(?:^|\s)(?:после|когда|если|как только|при условии|по итогам|по результатам|чтобы)\s+/,
+  );
+  return parts.filter((p) => PASSIVE_MARKERS.some((m) => p.includes(m)));
+};
+
+/**
  * Безличное предложение транскрипта о той же работе: содержит безличную форму
- * и ≥2 корневых совпадения с текстом задачи.
+ * и ≥2 корневых совпадения с текстом задачи (сопоставляются только клаузы
+ * с безличной формой — условные части чужую работу не подтверждают).
  */
 const impersonalSentence = (
   t: DetectorTask,
@@ -124,10 +138,13 @@ const impersonalSentence = (
 ): { sentence: string; markers: string[]; hits: string[] } | null => {
   const taskWords = tokenize(taskText(t));
   for (const s of sentencesOf(transcript)) {
-    const markers = PASSIVE_MARKERS.filter((m) => s.includes(m));
-    if (!markers.length) continue;
-    const hits = overlaps(tokenize(s), taskWords, 2);
-    if (hits.length >= 2) return { sentence: s, markers, hits };
+    const clauses = clausesWithMarker(s);
+    if (!clauses.length) continue;
+    for (const clause of clauses) {
+      const markers = PASSIVE_MARKERS.filter((m) => clause.includes(m));
+      const hits = overlaps(tokenize(clause), taskWords, 2);
+      if (hits.length >= 2) return { sentence: clause, markers, hits };
+    }
   }
   return null;
 };

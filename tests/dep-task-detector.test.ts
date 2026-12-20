@@ -166,4 +166,18 @@ describe("детектор — правила R5.21", () => {
     expect(flags).toHaveLength(1);
     expect(flags[0].dependentTasks).toHaveLength(0);
   });
+
+  it("условная часть чужого безличного предложения не подтверждает другую задачу (production-кейс)", () => {
+    const tasks = [
+      t("Подписать договор с подрядчиком", null),
+      t("Согласовать бюджет релиза с заказчиком", null),
+    ];
+    const flags = detectDepTasks(
+      tasks,
+      "Договор с подрядчиком подпишем после согласования бюджета. Нужно ещё согласовать бюджет релиза с заказчиком.",
+    );
+    const titles = flags.map((f) => f.title);
+    expect(titles).toContain("Подписать договор с подрядчиком");
+    expect(titles).not.toContain("Согласовать бюджет релиза с заказчиком");
+  });
 });
