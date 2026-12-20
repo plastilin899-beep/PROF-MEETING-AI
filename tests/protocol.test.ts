@@ -50,18 +50,18 @@ const RESULT: MeetingResult = {
 };
 
 describe("partitionTasks", () => {
-  it("распределяет по наличию ответственного и срока", () => {
+  it("распределяет по наличию ответственного; срок необязателен (R5.22)", () => {
     const { assigned, unassigned, excluded } = partitionTasks(RESULT, {});
-    expect(assigned.map((entry) => entry.index)).toEqual([0]);
-    expect(unassigned.map((entry) => entry.index)).toEqual([1, 2]);
+    expect(assigned.map((entry) => entry.index)).toEqual([0, 2]);
+    expect(unassigned.map((entry) => entry.index)).toEqual([1]);
     expect(excluded).toEqual([]);
   });
 
   it("переносит задачу в основной список после ручного распределения", () => {
     const edits: ManualEdits = { 1: { assignee: "Борис", deadline: "2026-12-25" } };
     const { assigned, unassigned } = partitionTasks(RESULT, edits);
-    expect(assigned.map((entry) => entry.index)).toEqual([0, 1]);
-    expect(unassigned.map((entry) => entry.index)).toEqual([2]);
+    expect(assigned.map((entry) => entry.index)).toEqual([0, 1, 2]);
+    expect(unassigned.map((entry) => entry.index)).toEqual([]);
     const boris = assigned.find((entry) => entry.index === 1);
     expect(boris?.task.assignee).toBe("Борис");
     expect(boris?.task.deadline).toBe("2026-12-25");
@@ -70,15 +70,20 @@ describe("partitionTasks", () => {
   it("исключённые задачи не попадают ни в один список", () => {
     const edits: ManualEdits = { 1: { excluded: true } };
     const { assigned, unassigned, excluded } = partitionTasks(RESULT, edits);
-    expect(assigned.map((entry) => entry.index)).toEqual([0]);
-    expect(unassigned.map((entry) => entry.index)).toEqual([2]);
+    expect(assigned.map((entry) => entry.index)).toEqual([0, 2]);
+    expect(unassigned.map((entry) => entry.index)).toEqual([]);
     expect(excluded.map((entry) => entry.index)).toEqual([1]);
   });
 
-  it("помечает спорные задачи из reviewFlags", () => {
-    const { unassigned } = partitionTasks(RESULT, {});
+  it("помечает спорные задачи из reviewFlags в любом списке", () => {
+    const { assigned, unassigned } = partitionTasks(RESULT, {});
+    // Спорная задача без исполнителя — в «Требуют распределения»…
     expect(unassigned.find((entry) => entry.index === 1)?.flagged).toBe(true);
-    expect(unassigned.find((entry) => entry.index === 2)?.flagged).toBe(false);
+    // …а после назначения исполнителя спорность сохраняется в основном списке.
+    const assignedFlag = partitionTasks(RESULT, {
+      1: { assignee: "Борис", editedFields: ["assignee"] },
+    }).assigned.find((entry) => entry.index === 1);
+    expect(assignedFlag?.flagged).toBe(true);
   });
 });
 
@@ -104,18 +109,21 @@ describe("ручное распределение как в форме (TaskForm
   it("уборка ответственного возвращает задачу в «Требуют распределения»", () => {
     const edits: ManualEdits = { 0: { assignee: null } };
     const { assigned, unassigned } = partitionTasks(RESULT, edits);
-    expect(assigned.map((entry) => entry.index)).toEqual([]);
-    expect(unassigned.map((entry) => entry.index)).toEqual([0, 1, 2]);
+    expect(assigned.map((entry) => entry.index)).toEqual([2]);
+    expect(unassigned.map((entry) => entry.index)).toEqual([0, 1]);
     const text = buildProtocolText(RESULT, edits);
-    expect(text).toContain("Распределённых задач пока нет.");
+    expect(text).toContain("Требуют распределения");
+    expect(text).toContain("не назначен ответственный");
+    expect(text).toContain("ответственный: Александр");
   });
 
-  it("уборка срока делает задачу нераспределённой с сохранением имени", () => {
+  it("уборка срока не меняет статус распределения и не теряет исполнителя (R5.22)", () => {
     const edits: ManualEdits = { 0: { deadline: null } };
-    const { unassigned } = partitionTasks(RESULT, edits);
-    const entry = unassigned.find((item) => item.index === 0);
+    const { assigned, unassigned } = partitionTasks(RESULT, edits);
+    expect(unassigned.map((item) => item.index)).toEqual([1]);
+    const entry = assigned.find((item) => item.index === 0);
     expect(entry?.task.assignee).toBe("Аня");
-    expect(missingFields(entry!.task)).toEqual(["не указан срок"]);
+    expect(entry?.task.deadline).toBeNull();
   });
 
   it("полный патч формы переносит задачу в основной список и в протокол", () => {
@@ -173,20 +181,28 @@ describe("buildProtocolText", () => {
         "   Главную страницу в новом стиле.",
         "   Условие: Показать три состояния",
         "   ответственный: Аня, срок: До четверга",
+        "2. Согласовать бюджет",
+        "   Бюджет релиза.",
+        "   ответственный: Александр",
         "",
         "Требуют распределения",
         "1. Проверить форму",
         "   · не назначен ответственный; не указан срок.",
-        "2. Согласовать бюджет",
-        "   Бюджет релиза.",
-        "   ответственный: Александр",
-        "   · не указан срок.",
         "",
         "Требует проверки",
         "- Проверить форму — возможно, это условие или договорённость, а не поручение.",
         "   · Исполнитель не назван",
       ].join("\n"),
     );
+  });
+
+  it("распределённая задача без срока попадает в протокол с исполнителем (R5.22)", () => {
+    const edits: ManualEdits = { 1: { assignee: "Борис" } };
+    const text = buildProtocolText(RESULT, edits);
+    expect(text).toContain("2. Проверить форму");
+    expect(text).toContain("   ответственный: Борис");
+    expect(text).not.toContain("срок: null");
+    expect(text).not.toContain("Требуют распределения");
   });
 
   it("распределённая задача попадает в основной список с ответственным и сроком", () => {
@@ -196,6 +212,7 @@ describe("buildProtocolText", () => {
     expect(text).toContain("   ответственный: Аня, срок: До четверга");
     expect(text).toContain("2. Проверить форму");
     expect(text).toContain("   ответственный: Борис, срок: 25.12.2026");
+    expect(text).toContain("3. Согласовать бюджет");
     expect(text).not.toContain("Распределённых задач пока нет.");
   });
 
@@ -340,5 +357,60 @@ describe("актуализация пометок в протоколе", () => 
     ).toEqual(["Запустить рекламную кампанию"]);
     const text = buildProtocolText(FLAGGED, edits);
     expect(text).toContain("Затрагивает задачи: Запустить рекламную кампанию.");
+  });
+});
+
+describe("R5.22 — редактирование содержания без смены статуса", () => {
+  it("уточнение описания и условий не назначает исполнителя и не меняет статус", () => {
+    const edits: ManualEdits = {
+      1: {
+        description: "Проверить все поля формы обратной связи.",
+        requirements: ["Скриншоты до и после"],
+        editedFields: ["description", "requirements"],
+      },
+    };
+    const { assigned, unassigned } = partitionTasks(RESULT, edits);
+    expect(unassigned.map((entry) => entry.index)).toEqual([1]);
+    expect(assigned.map((entry) => entry.index)).toEqual([0, 2]);
+    const entry = unassigned.find((item) => item.index === 1)!;
+    expect(entry.task.assignee).toBeNull();
+    expect(entry.task.description).toContain("все поля");
+    expect(entry.task.requirements).toEqual(["Скриншоты до и после"]);
+    const text = buildProtocolText(RESULT, edits);
+    expect(text).toContain("Проверить все поля формы обратной связи.");
+    expect(text).toContain("Условие: Скриншоты до и после");
+  });
+
+  it("уточнение содержания распределённой задачи сохраняет исполнителя и срок", () => {
+    const edits: ManualEdits = {
+      0: { description: "Макет главной страницы в новом стиле.", editedFields: ["description"] },
+    };
+    const entry = partitionTasks(RESULT, edits).assigned.find((item) => item.index === 0)!;
+    expect(entry.task.assignee).toBe("Аня");
+    expect(entry.task.deadline).toBe("До четверга");
+    expect(entry.task.requirements).toEqual(["Показать три состояния"]);
+  });
+
+  it("назначение исполнителя сохраняет исходные описание и условия", () => {
+    const edits: ManualEdits = { 1: { assignee: "Борис", editedFields: ["assignee"] } };
+    const entry = partitionTasks(RESULT, edits).assigned.find((item) => item.index === 1)!;
+    expect(entry.task.description).toBe("");
+    expect(entry.task.requirements).toEqual([]);
+    expect(entry.task.deadline).toBeNull();
+  });
+
+  it("каждая задача попадает ровно в один список — дубли исключены", () => {
+    const edits: ManualEdits = {
+      0: { assignee: "Аня" },
+      1: { excluded: true },
+      2: { title: "Согласовать бюджет релиза" },
+    };
+    const { assigned, unassigned, excluded } = partitionTasks(RESULT, edits);
+    const indexes = [...assigned, ...unassigned, ...excluded].map((entry) => entry.index);
+    expect(new Set(indexes).size).toBe(indexes.length);
+    expect([...indexes].sort((a, b) => a - b)).toEqual([0, 1, 2]);
+    const assignedTitles = assigned.map((entry) => entry.task.title);
+    const unassignedTitles = unassigned.map((entry) => entry.task.title);
+    for (const title of assignedTitles) expect(unassignedTitles).not.toContain(title);
   });
 });
