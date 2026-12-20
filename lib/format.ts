@@ -8,7 +8,7 @@ function taskLines(
   const lines: string[] = ["Резюме встречи", result.summary, "", "Задачи"];
 
   if (result.tasks.length === 0) {
-    lines.push("На встрече не обсуждали задачи.");
+    lines.push("По итогам встречи новые задачи не назначены.");
     return lines;
   }
 
@@ -84,7 +84,7 @@ export function formatResultForMarkdown(result: MeetingResult): string {
   });
 
   if (result.tasks.length === 0) {
-    const empty = `${header}\n\nЗадачи\n\nНа встрече не обсуждали задачи.`;
+    const empty = `${header}\n\nЗадачи\n\nПо итогам встречи новые задачи не назначены.`;
     return result.reviewFlags?.length
       ? `${empty}\n\n${reviewMarkdown(result.reviewFlags)}`
       : empty;

@@ -31,7 +31,9 @@ describe("buildReviewFlags", () => {
     expect(flag.taskIndex).toBe(0);
     expect(flag.title).toBe("Согласовать смету с подрядчиком");
     expect(flag.assignee).toBeNull();
-    expect(flag.reasons).toContain("Исполнитель не назван");
+    // R5.21: отсутствие исполнителя — недостаточное основание для предупреждения,
+    // причина «Исполнитель не назван» из детектора больше не формируется.
+    expect(flag.reasons).not.toContain("Исполнитель не назван");
     expect(flag.reasons).toContain(
       "Похоже на обещание без конкретного исполнителя («обещали»)",
     );

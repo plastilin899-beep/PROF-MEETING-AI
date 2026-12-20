@@ -6,15 +6,18 @@
  * поставкой, а не поручением участника. Флаги НЕ удаляют и НЕ изменяют задачи —
  * только пометка для ревью человеком.
  *
- * Признаки нет-поручения (любой из): исполнитель отсутствует (null) или
- * составной («X и Y»), в тексте задачи безличная форма («обещали», «согласуют»…).
- * Подтверждение зависимости (любое из): другая задача ссылается на эту через
- * условный маркер («после», «если», «когда»…), либо в транскрипте есть
- * безличное предложение, лексически совпадающее с задачей.
- *
- * Флаг = (нет-поручение) И (подтверждение зависимости). Двухусловная структура
- * защищает легитимные задачи без исполнителя (решение «взяли в работу»),
- * роль-исполнителей (ИТ-отдел) и явные поручения от первого лица.
+ * R5.21 — пересмотр правил по решению владельца:
+ *  — отсутствие исполнителя само по себе НЕ является признаком нет-поручения:
+ *    null-задача получает признак только если в транскрипте о той же работе
+ *    сказано безлично («подписываем», «обещали»…) — то есть конкретного
+ *    исполнителя нет и по тексту встречи;
+ *  — условная ссылка признаётся только при совпадении содержательного корня
+ *    (предмета работы): глагольные основы («подготовка», «проверка»,
+ *    «согласование») и универсальные существительные («данные», «список»,
+ *    «заказ»…) совпадением не считаются;
+ *  — если совпавший корень встречается ещё и у другой задачи, ссылка
+ *    неоднозначна и конкретная связь не утверждается;
+ *  — задачи при этом никогда не удаляются автоматически.
  */
 
 export interface DetectorTask {
@@ -57,15 +60,43 @@ const STOP = new Set([
   "завести", "заведу", "заведем", "сделать", "сделаю",
 ]);
 
+/**
+ * Частотные глагольные основы действий: «подготовка КП» и «проверка формы»
+ * описывают действия разных задач, поэтому связь по ним не содержательна.
+ */
+const VERB_STEMS: readonly string[] = [
+  "подготов", "провер", "соглас", "отправ", "обнов", "получ", "добав", "напис",
+  "провед", "провод", "обсуд", "уточн", "исправ", "рассмотр", "оформ", "состав",
+  "загруз", "выгруз", "скачив", "напомин", "дублир", "внес", "подпис", "готов",
+  "свер",
+];
+
+/** Универсальные существительные: есть почти в любой задаче, задачу не различают. */
+const GENERIC_STEMS: readonly string[] = [
+  "задач", "вопрос", "работ", "этап", "процесс", "результат", "информац", "материал",
+  "данн", "статус", "список", "заказ", "заказчик", "клиент", "встреч", "повест",
+  "решени", "коммент",
+];
+
 const tokenize = (s: string): string[] =>
   norm(s).split(/[^a-zа-я0-9-]+/).filter((w) => w.length >= 5 && !STOP.has(w));
 
-/** Родственные слова: общий префикс ≥5 символов (выгрузить/выгрузки, договор/договора). */
+/** Глагольная лексика: инфинитивы и частотные основы действий. */
+const isVerbLike = (w: string): boolean =>
+  /(ть|ти|ся)$/.test(w) || VERB_STEMS.some((p) => w.startsWith(p));
+
+const isGeneric = (w: string): boolean => GENERIC_STEMS.some((p) => w.startsWith(p));
+
+/** Содержательные существительные — предметы работы, по ним судят о связи. */
+const objTokens = (s: string): string[] =>
+  tokenize(s).filter((w) => !isVerbLike(w) && !isGeneric(w));
+
+/** Родственные слова: общий префикс ≥4 символов (сметы/смету, договор/договора). */
 const sameRoot = (a: string, b: string): boolean => {
   const m = Math.min(a.length, b.length);
   let p = 0;
   while (p < m && a[p] === b[p]) p += 1;
-  return p >= 5;
+  return p >= 4;
 };
 
 const overlaps = (wordsA: string[], wordsB: string[], minHits: number): string[] => {
@@ -79,75 +110,107 @@ const overlaps = (wordsA: string[], wordsB: string[], minHits: number): string[]
 const taskText = (t: DetectorTask): string =>
   norm([t.title, t.description ?? "", (t.requirements ?? []).join(" ")].join(" "));
 
-/** Условие нет-поручения: null-исполнитель, составной исполнитель, безличная форма. */
-const taskSignsOf = (t: DetectorTask): string[] => {
+/** Предложения транскрипта, достаточной длины для сопоставления. */
+const sentencesOf = (transcript: string): string[] =>
+  norm(transcript).split(/[.!?]\s|[.!?]$/).filter((s) => s.length > 10);
+
+/**
+ * Безличное предложение транскрипта о той же работе: содержит безличную форму
+ * и ≥2 корневых совпадения с текстом задачи.
+ */
+const impersonalSentence = (
+  t: DetectorTask,
+  transcript: string,
+): { sentence: string; markers: string[]; hits: string[] } | null => {
+  const taskWords = tokenize(taskText(t));
+  for (const s of sentencesOf(transcript)) {
+    const markers = PASSIVE_MARKERS.filter((m) => s.includes(m));
+    if (!markers.length) continue;
+    const hits = overlaps(tokenize(s), taskWords, 2);
+    if (hits.length >= 2) return { sentence: s, markers, hits };
+  }
+  return null;
+};
+
+/**
+ * Признаки нет-поручения: составной исполнитель, безличная форма в тексте
+ * задачи, а для null-исполнителя — только при безличной форме о той же работе
+ * в транскрипте (отсутствие исполнителя само по себе — недостаточно, R5.21).
+ */
+const taskSignsOf = (t: DetectorTask, transcript: string): string[] => {
   const signs: string[] = [];
   const a = t.assignee ? norm(t.assignee) : "";
-  if (!a) signs.push("assignee:null");
-  else if (/(^|\s)и\s/.test(a)) signs.push("assignee:составной");
+  if (a && /(^|\s)и\s/.test(a)) signs.push("assignee:составной");
   const text = taskText(t);
-  const passive = PASSIVE_MARKERS.filter((m) => text.includes(m));
+  let passive = PASSIVE_MARKERS.filter((m) => text.includes(m));
+  if (!passive.length && !a) {
+    const found = impersonalSentence(t, transcript);
+    if (found) passive = found.markers;
+  }
   if (passive.length) signs.push(`безличная форма: ${passive.join(", ")}`);
   return signs;
 };
 
-/** Подтверждение зависимости: ссылка другой задачи через условный маркер. */
-const depFromOtherTasks = (t: DetectorTask, ti: number, tasks: DetectorTask[]): string[] => {
-  const titleWords = tokenize(t.title);
-  const signs: string[] = [];
-  const dependent: string[] = [];
+interface DepLink {
+  title: string;
+  roots: string[];
+}
+
+/**
+ * Содержательная условная ссылка: задача-потребитель с условным маркером и
+ * совпадением содержательного корня с названием этой задачи. Корень, который
+ * встречается ещё и у другой задачи, неоднозначен — ссылка по нему не
+ * утверждается (R5.21: при недостаточной уверенности связь не заявляется).
+ */
+const confidentDepLinks = (t: DetectorTask, ti: number, tasks: DetectorTask[]): DepLink[] => {
+  const titleObj = objTokens(t.title);
+  if (!titleObj.length) return [];
+  const links: DepLink[] = [];
   tasks.forEach((u, ui) => {
     if (ui === ti) return;
     const uText = taskText(u);
     if (!DEP_MARKERS.some((m) => uText.includes(m))) return;
-    const hits = overlaps(tokenize(uText), titleWords, 1);
-    if (hits.length) {
-      dependent.push(u.title);
-      signs.push(`условная ссылка (${hits.join(", ")})`);
-    }
+    const hits = overlaps(objTokens(uText), titleObj, 1);
+    const uniqueRoots = hits.filter(
+      (h) =>
+        !tasks.some(
+          (v, vi) =>
+            vi !== ti && vi !== ui && overlaps([h], objTokens(v.title), 1).length > 0,
+        ),
+    );
+    if (!uniqueRoots.length) return;
+    links.push({ title: u.title, roots: uniqueRoots });
   });
-  return dependent.length ? signs : [];
+  return links;
 };
 
 /** Подтверждение зависимости: безличное предложение транскрипта о той же работе. */
 const depFromTranscript = (t: DetectorTask, transcript: string): string[] => {
-  const taskWords = tokenize(taskText(t));
-  const sentences = norm(transcript).split(/[.!?]\s|[.!?]$/).filter((s) => s.length > 10);
-  for (const s of sentences) {
-    const hasPassive = PASSIVE_MARKERS.some((m) => s.includes(m));
-    if (!hasPassive) continue;
-    const hits = overlaps(tokenize(s), taskWords, 2);
-    if (hits.length >= 2) return [`безличное предложение транскрипта (${hits.slice(0, 3).join(", ")})`];
-  }
-  return [];
+  const found = impersonalSentence(t, transcript);
+  if (!found) return [];
+  return [
+    `безличное предложение транскрипта (${found.hits.slice(0, 3).join(", ")})`,
+  ];
 };
 
 export function detectDepTasks(tasks: DetectorTask[], transcript: string): DepTaskFlag[] {
   const flags: DepTaskFlag[] = [];
   tasks.forEach((t, ti) => {
-    const taskSigns = taskSignsOf(t);
+    const taskSigns = taskSignsOf(t, transcript);
     if (!taskSigns.length) return;
+    const links = confidentDepLinks(t, ti, tasks);
     const depSigns = [
-      ...depFromOtherTasks(t, ti, tasks),
+      ...links.map((l) => `условная ссылка (${l.roots.join(", ")})`),
       ...depFromTranscript(t, transcript),
     ];
     if (!depSigns.length) return;
-    const dependent = tasks
-      .map((u, ui) => ({ u, ui }))
-      .filter(({ u, ui }) => {
-        if (ui === ti) return false;
-        const uText = taskText(u);
-        if (!DEP_MARKERS.some((m) => uText.includes(m))) return false;
-        return overlaps(tokenize(uText), tokenize(t.title), 1).length > 0;
-      })
-      .map(({ u }) => u.title);
     flags.push({
       taskIndex: ti,
       title: t.title,
       assignee: t.assignee ?? null,
       taskSigns,
       depSigns,
-      dependentTasks: dependent,
+      dependentTasks: links.map((l) => l.title),
     });
   });
   return flags;

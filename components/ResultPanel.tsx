@@ -473,7 +473,7 @@ export function ResultPanel({ result, headingRef }: ResultPanelProps) {
                 <CheckIcon className="icon" />
               </span>
               <div>
-                <p className="empty-tasks__title">На встрече не обсуждали задачи.</p>
+                <p className="empty-tasks__title">По итогам встречи новые задачи не назначены.</p>
                 <p className="empty-tasks__text">
                   Конкретных поручений и сроков в тексте нет. Резюме встречи
                   сохранено выше.

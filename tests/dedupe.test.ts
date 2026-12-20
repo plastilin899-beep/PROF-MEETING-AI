@@ -97,6 +97,26 @@ describe("dedupeTaskDetails (R5.17)", () => {
     expect(result.requirements).toEqual(["Сверить отчёты"]);
   });
 
+  it("убирает пункт, полностью содержащийся в названии задачи (R5.21)", () => {
+    const result = dedupeTaskDetails(
+      task({
+        title: "Проверить форму заявки и ответить клиенту",
+        requirements: ["Проверить форму заявки", "Ответить клиенту по телефону"],
+      }),
+    );
+    expect(result.requirements).toEqual(["Ответить клиенту по телефону"]);
+  });
+
+  it("сохраняет пункт, который содержит название и добавляет новое (обратное вхождение)", () => {
+    const result = dedupeTaskDetails(
+      task({
+        title: "Проверить форму",
+        requirements: ["Проверить форму и приложить скриншоты"],
+      }),
+    );
+    expect(result.requirements).toEqual(["Проверить форму и приложить скриншоты"]);
+  });
+
   it("короткие пункты удаляет только при точном равенстве, не по вхождению", () => {
     const result = dedupeTaskDetails(
       task({

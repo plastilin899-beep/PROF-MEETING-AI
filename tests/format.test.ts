@@ -46,7 +46,7 @@ describe("formatResultForCopy", () => {
 
   it("прямо сообщает об отсутствии задач", () => {
     const text = formatResultForCopy({ summary: "Обсудили планы.", tasks: [] });
-    expect(text).toContain("На встрече не обсуждали задачи.");
+    expect(text).toContain("По итогам встречи новые задачи не назначены.");
   });
 });
 
@@ -75,7 +75,7 @@ describe("formatResultForMarkdown", () => {
   it("для встречи без задач оставляет только резюме и пометку", () => {
     const md = formatResultForMarkdown({ summary: "Обсудили планы.", tasks: [] });
     expect(md).toContain("Резюме встречи");
-    expect(md).toContain("На встрече не обсуждали задачи.");
+    expect(md).toContain("По итогам встречи новые задачи не назначены.");
     expect(md).not.toContain("###");
   });
 });

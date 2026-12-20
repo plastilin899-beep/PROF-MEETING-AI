@@ -103,6 +103,36 @@ describe("normalizeModelResult", () => {
     });
   });
 
+  it("срезает ведущий префикс «Условие:» от модели (R5.21, двойной рендер)", () => {
+    const result = normalizeModelResult({
+      summary: "Итог.",
+      tasks: [
+        {
+          title: "Показать макет",
+          description: "Три состояния.",
+          requirements: [
+            "Условие: после утверждения макета",
+            "условие: после утверждения макета",
+            "Условие: условие: после утверждения макета",
+            "Условия договора согласованы",
+            "условия-кандидаты на проверке",
+          ],
+          assignee: null,
+          deadline: null,
+        },
+      ],
+    });
+    expect(result.success).toBe(true);
+    if (!result.success) return;
+    expect(result.data.tasks[0].requirements).toEqual([
+      "после утверждения макета",
+      "после утверждения макета",
+      "после утверждения макета",
+      "Условия договора согласованы",
+      "условия-кандидаты на проверке",
+    ]);
+  });
+
   it("удаляет задачи с пустым названием", () => {
     const result = normalizeModelResult({
       summary: "Итог.",
