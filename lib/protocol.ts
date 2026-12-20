@@ -6,21 +6,26 @@
  * уточнения по индексу задачи, поэтому «уточнено человеком» отличается от
  * «извлечено AI», а при новом анализе правки сбрасываются вместе с результатом.
  *
- * Отсутствие ответственного или срока — не ошибка модели, а нормальное
- * состояние: такие задачи попадают в блок «Требуют распределения».
+ * Отсутствие ответственного — не ошибка модели, а нормальное состояние:
+ * такие задачи попадают в блок «Требуют распределения». Срок необязателен:
+ * задача с исполнителем без срока считается распределённой (R5.22).
  */
 
 import type { MeetingResult, MeetingTask, ReviewFlag } from "./schemas";
 
-export type EditedField = "title" | "assignee" | "deadline";
+export type EditedField = "title" | "assignee" | "deadline" | "description" | "requirements";
 
 /** Уточнения одной задачи по её индексу в result.tasks. */
 export interface TaskManualEdit {
   title?: string;
   /** null — пользователь убрал ответственного. */
   assignee?: string | null;
-  /** null — пользователь убрал срок. */
+  /** null — пользователь убрал срок. Строка — ISO-дата или формулировка встречи. */
   deadline?: string | null;
+  /** R5.22: уточнённое описание содержания. */
+  description?: string;
+  /** R5.22: уточнённые условия выполнения (каждая строка — отдельное условие). */
+  requirements?: string[];
   /** Исключена пользователем (только вручную; в протокол не попадает). */
   excluded?: boolean;
   /** Спорная задача (reviewFlags) подтверждена пользователем. */
@@ -30,7 +35,9 @@ export interface TaskManualEdit {
 }
 
 /** Патч из формы распределения: только поля, реально изменившиеся у модели. */
-export type TaskFormPatch = Partial<Pick<TaskManualEdit, "title" | "assignee" | "deadline">>;
+export type TaskFormPatch = Partial<
+  Pick<TaskManualEdit, "title" | "assignee" | "deadline" | "description" | "requirements">
+>;
 
 export type ManualEdits = Record<number, TaskManualEdit>;
 
@@ -54,15 +61,19 @@ export function applyManualEdit(task: MeetingTask, edit: TaskManualEdit | undefi
   if (!edit) return task;
   return {
     title: edit.title ?? task.title,
-    description: task.description,
-    requirements: task.requirements,
+    description: edit.description ?? task.description,
+    requirements: edit.requirements ?? task.requirements,
     assignee: edit.assignee !== undefined ? edit.assignee : task.assignee,
     deadline: edit.deadline !== undefined ? edit.deadline : task.deadline,
   };
 }
 
+/**
+ * R5.22 — задача распределена, когда назван исполнитель; срок необязателен:
+ * его отсутствие не мешает работе по задаче, а «придумывать» дату нельзя.
+ */
 export function isDistributed(task: MeetingTask): boolean {
-  return task.assignee !== null && task.deadline !== null;
+  return task.assignee !== null;
 }
 
 /** Раздел задач по состоянию с учётом правок: распределённые, нераспределённые, исключённые. */
@@ -186,7 +197,7 @@ export type ProtocolBlock =
 
 /**
  * Полный актуальный протокол: резюме, распределённые задачи с ответственными
- * и сроками, оставшиеся уточнения — задачи без ответственного и/или срока
+ * и сроками, оставшиеся уточнения — задачи без ответственного
  * («Требуют распределения») и неподтверждённые пометки детектора
  * («Требует проверки»). Исключённые пользователем задачи не включаются.
  */
