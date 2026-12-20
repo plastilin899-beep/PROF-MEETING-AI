@@ -1652,6 +1652,14 @@ textarea {
     overflow-wrap: anywhere;
   }
 
+  /* Бейдж «уточнено» в этих колонках — по ширине содержимого, без отступа
+     от левого края (margin-left нужен только строковому desktop-варианту) */
+  .tasks-table td[data-label="Ответственный"] > .task-edited-badge,
+  .tasks-table td[data-label="Срок"] > .task-edited-badge {
+    align-self: flex-start;
+    margin-left: 0;
+  }
+
   .tasks-table td[data-label="Ответственный"]::before,
   .tasks-table td[data-label="Срок"]::before {
     content: attr(data-label);
