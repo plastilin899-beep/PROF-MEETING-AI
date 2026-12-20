@@ -20,13 +20,10 @@ import {
   type TaskManualEdit,
 } from "@/lib/protocol";
 import {
-  buildAssignPatch,
-  buildEditPatch,
-  canSubmitAssign,
-  canSubmitEdit,
+  buildTaskPatch,
+  canSubmitTaskForm,
   isIsoDate,
-  type AssignFormValues,
-  type EditFormValues,
+  type TaskFormValues,
 } from "@/lib/task-form";
 import { buildMeetingDocx } from "@/lib/docx-writer";
 import type { MeetingResult, MeetingTask } from "@/lib/schemas";
@@ -48,7 +45,6 @@ interface ResultPanelProps {
 
 interface TaskFormState {
   index: number;
-  mode: "assign" | "edit";
 }
 
 const DOCX_MIME =
@@ -248,14 +244,12 @@ export function ResultPanel({ result, headingRef }: ResultPanelProps) {
                   </thead>
                   <tbody>
                     {assigned.map((entry) =>
-                      form?.index === entry.index && form.mode === "edit" ? (
+                      form?.index === entry.index ? (
                         <tr key={`edit-${entry.index}`} className="task-edit-row">
                           <td colSpan={4}>
                             <TaskForm
-                              original={result.tasks[entry.index]}
                               current={entry.task}
                               participants={participants}
-                              mode="edit"
                               onCancel={() => setForm(null)}
                               onSave={saveForm}
                             />
@@ -303,7 +297,7 @@ export function ResultPanel({ result, headingRef }: ResultPanelProps) {
                             <button
                               type="button"
                               className="btn-ghost btn-ghost--small"
-                              onClick={() => setForm({ index: entry.index, mode: "edit" })}
+                              onClick={() => setForm({ index: entry.index })}
                             >
                               <span>Изменить</span>
                             </button>
@@ -323,7 +317,8 @@ export function ResultPanel({ result, headingRef }: ResultPanelProps) {
                     </h3>
                     <p className="assign-note">
                       Ответственный не назван на встрече — это не ошибка анализа.
-                      Назначьте исполнителя или уточните формулировку задачи.
+                      Нажмите «Изменить» и укажите исполнителя, чтобы распределить
+                      задачу.
                     </p>
                   </div>
                   <ul className="assign-list">
@@ -336,10 +331,8 @@ export function ResultPanel({ result, headingRef }: ResultPanelProps) {
                       >
                         {form?.index === entry.index ? (
                           <TaskForm
-                            original={result.tasks[entry.index]}
                             current={entry.task}
                             participants={participants}
-                            mode={form.mode}
                             onCancel={() => setForm(null)}
                             onSave={saveForm}
                           />
@@ -380,15 +373,8 @@ export function ResultPanel({ result, headingRef }: ResultPanelProps) {
                             <div className="assign-card__actions">
                               <button
                                 type="button"
-                                className="btn-ghost btn-ghost--small is-emphasis"
-                                onClick={() => setForm({ index: entry.index, mode: "assign" })}
-                              >
-                                <span>Распределить задачу</span>
-                              </button>
-                              <button
-                                type="button"
                                 className="btn-ghost btn-ghost--small"
-                                onClick={() => setForm({ index: entry.index, mode: "edit" })}
+                                onClick={() => setForm({ index: entry.index })}
                               >
                                 <span>Изменить</span>
                               </button>
@@ -460,7 +446,7 @@ export function ResultPanel({ result, headingRef }: ResultPanelProps) {
                           <button
                             type="button"
                             className="btn-ghost btn-ghost--small"
-                            onClick={() => setForm({ index: flag.taskIndex, mode: "edit" })}
+                            onClick={() => setForm({ index: flag.taskIndex })}
                           >
                             <span>Изменить</span>
                           </button>
@@ -671,28 +657,22 @@ function ProtocolPrintView({ result, edits }: { result: MeetingResult; edits: Ma
 }
 
 /**
- * Формы задачи (R5.22): два независимых сценария.
- *  - «assign» — распределение: название, обязательный ответственный, срок.
- *    Единственное место, где появляется исполнитель.
- *  - «edit» — содержание: название, описание, условия, формулировка срока,
- *    дата срока. Поля исполнителя нет, поэтому правка не меняет статус
- *    распределения и не назначает исполнителя.
+ * Единая форма задачи (R5.23): одна кнопка «Изменить» открывает одну форму —
+ * название, ответственный, срок, описание, условия. Исполнитель и срок
+ * необязательны: указан исполнитель — задача переходит в распределённые,
+ * не указан — остаётся в «Требуют распределения».
  * Предзаполнение — от актуальной задачи (с прошлыми правками), патч — дифф с
  * исходником модели, поэтому повторное открытие не теряет данные, а отмена
  * не изменяет результат.
  */
 function TaskForm({
-  original,
   current,
   participants,
-  mode,
   onSave,
   onCancel,
 }: {
-  original: MeetingTask;
   current: MeetingTask;
   participants: string[];
-  mode: "assign" | "edit";
   onSave: (patch: TaskFormPatch) => void;
   onCancel: () => void;
 }) {
@@ -700,33 +680,23 @@ function TaskForm({
   const [assignee, setAssignee] = useState(current.assignee ?? "");
   const [description, setDescription] = useState(current.description);
   const [requirements, setRequirements] = useState(current.requirements.join("\n"));
-  const [formulation, setFormulation] = useState(
-    current.deadline && !isIsoDate(current.deadline) ? current.deadline : "",
-  );
   const [deadline, setDeadline] = useState(
     current.deadline && isIsoDate(current.deadline) ? current.deadline : "",
   );
-  const [touched, setTouched] = useState({ deadline: false, formulation: false });
+  const [touched, setTouched] = useState({ deadline: false, assignee: false });
 
-  const deadlineTouched = touched.deadline;
-  const assignValues: AssignFormValues = { title, assignee, deadline, deadlineTouched };
-  const editValues: EditFormValues = {
+  const values: TaskFormValues = {
     title,
+    assignee,
+    assigneeTouched: touched.assignee,
     description,
     requirements,
-    formulation,
     deadline,
-    deadlineTouched,
-    formulationTouched: touched.formulation,
+    deadlineTouched: touched.deadline,
   };
-
-  const patch =
-    mode === "assign"
-      ? buildAssignPatch(original, assignValues)
-      : buildEditPatch(original, editValues);
+  const patch = buildTaskPatch(current, values);
   const hasPatch = Object.keys(patch).length > 0;
-  const canSubmit =
-    mode === "assign" ? canSubmitAssign(assignValues) : canSubmitEdit(editValues, hasPatch);
+  const canSubmit = canSubmitTaskForm(values, hasPatch);
 
   return (
     <form
@@ -747,89 +717,46 @@ function TaskForm({
         />
       </label>
 
-      {mode === "assign" ? (
-        <div className="task-form__field">
-          <label className="task-form__label" htmlFor="task-form-assignee">
-            Ответственный — обязательно
-          </label>
-          <input
-            id="task-form-assignee"
-            type="text"
-            className="task-form__input"
-            value={assignee}
-            onChange={(event) => setAssignee(event.target.value)}
-            placeholder="Имя или роль"
-            aria-required="true"
-          />
-          {participants.length > 0 && (
-            <div className="task-form__chips" aria-label="Участники из результатов встречи">
-              {participants.map((name) => (
-                <button
-                  key={name}
-                  type="button"
-                  className="task-form__chip"
-                  onClick={() => setAssignee(name)}
-                >
-                  {name}
-                </button>
-              ))}
-            </div>
-          )}
-          {!canSubmit && (
-            <p className="task-form__hint">Чтобы назначить задачу, укажите ответственного.</p>
-          )}
-        </div>
-      ) : (
-        <>
-          <label className="task-form__field">
-            <span className="task-form__label">Описание</span>
-            <textarea
-              className="task-form__input task-form__input--area"
-              value={description}
-              onChange={(event) => setDescription(event.target.value)}
-              placeholder="Что именно сделать — из текста встречи"
-              rows={3}
-            />
-          </label>
-
-          <label className="task-form__field">
-            <span className="task-form__label">Условия</span>
-            <textarea
-              className="task-form__input task-form__input--area"
-              value={requirements}
-              onChange={(event) => setRequirements(event.target.value)}
-              placeholder="Одно условие в строке"
-              rows={3}
-            />
-            <p className="task-form__hint">Каждая строка — отдельное условие выполнения.</p>
-          </label>
-        </>
-      )}
+      <div className="task-form__field">
+        <label className="task-form__label" htmlFor="task-form-assignee">
+          Ответственный
+        </label>
+        <input
+          id="task-form-assignee"
+          type="text"
+          className="task-form__input"
+          value={assignee}
+          onChange={(event) => {
+            setAssignee(event.target.value);
+            setTouched((currentTouched) => ({ ...currentTouched, assignee: true }));
+          }}
+          placeholder="Имя или роль"
+        />
+        {participants.length > 0 && (
+          <div className="task-form__chips" aria-label="Участники из результатов встречи">
+            {participants.map((name) => (
+              <button
+                key={name}
+                type="button"
+                className="task-form__chip"
+                onClick={() => {
+                  setAssignee(name);
+                  setTouched((currentTouched) => ({ ...currentTouched, assignee: true }));
+                }}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+        )}
+        <p className="task-form__hint">
+          Необязательно — без исполнителя задача останется в «Требуют распределения».
+        </p>
+      </div>
 
       <div className="task-form__field">
-        {mode === "edit" && (
-          <label className="task-form__label" htmlFor="task-form-formulation">
-            Формулировка срока
-          </label>
-        )}
-        {mode === "edit" && (
-          <input
-            id="task-form-formulation"
-            type="text"
-            className="task-form__input"
-            value={formulation}
-            onChange={(event) => {
-              setFormulation(event.target.value);
-              setTouched((currentTouched) => ({ ...currentTouched, formulation: true }));
-            }}
-            placeholder="Как назван на встрече: «до четверга»"
-          />
-        )}
-        <label
-          className="task-form__label"
-          htmlFor="task-form-deadline"
-        >
-          Срок{mode === "edit" ? " — дата" : ""}
+        <label className="task-form__label" htmlFor="task-form-deadline">
+          Срок
         </label>
         <input
           id="task-form-deadline"
@@ -847,10 +774,33 @@ function TaskForm({
             ввести дату; дата имеет приоритет.
           </p>
         )}
-        {mode === "assign" && !current.deadline && (
-          <p className="task-form__hint">Срок необязателен, если не был назван на встрече.</p>
+        {!current.deadline && (
+          <p className="task-form__hint">Срок не обязателен — можно указать только исполнителя.</p>
         )}
       </div>
+
+      <label className="task-form__field">
+        <span className="task-form__label">Описание</span>
+        <textarea
+          className="task-form__input task-form__input--area"
+          value={description}
+          onChange={(event) => setDescription(event.target.value)}
+          placeholder="Что именно сделать — из текста встречи"
+          rows={3}
+        />
+      </label>
+
+      <label className="task-form__field">
+        <span className="task-form__label">Условия</span>
+        <textarea
+          className="task-form__input task-form__input--area"
+          value={requirements}
+          onChange={(event) => setRequirements(event.target.value)}
+          placeholder="Одно условие в строке"
+          rows={3}
+        />
+        <p className="task-form__hint">Каждая строка — отдельное условие выполнения.</p>
+      </label>
 
       <div className="task-form__actions">
         <button
@@ -858,7 +808,7 @@ function TaskForm({
           className="btn-ghost btn-ghost--small is-emphasis"
           disabled={!canSubmit}
         >
-          <span>{mode === "assign" ? "Назначить задачу" : "Сохранить"}</span>
+          <span>Сохранить</span>
         </button>
         <button type="button" className="btn-ghost btn-ghost--small" onClick={onCancel}>
           <span>Отмена</span>

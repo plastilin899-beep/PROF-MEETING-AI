@@ -1,20 +1,17 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  buildAssignPatch,
-  buildEditPatch,
-  canSubmitAssign,
-  canSubmitEdit,
+  buildTaskPatch,
+  canSubmitTaskForm,
   isIsoDate,
-  type AssignFormValues,
-  type EditFormValues,
+  type TaskFormValues,
 } from "@/lib/task-form";
 import type { MeetingTask } from "@/lib/schemas";
 
 const TASK: MeetingTask = {
   title: "Отправить отчёт клиенту",
   description: "Сводка по итогам месяца.",
-  requirements: ["Формат PDF", "Копия руководителю"],
+  requirements: ["Формат PDF"],
   assignee: null,
   deadline: "2026-12-25",
 };
@@ -22,171 +19,194 @@ const TASK: MeetingTask = {
 /** Задача с текстовой формулировкой срока, как назван на встрече. */
 const TEXTUAL: MeetingTask = {
   ...TASK,
-  deadline: "До четверга",
+  deadline: "До конца недели",
 };
 
-const assign = (values: Partial<AssignFormValues>): AssignFormValues => ({
-  title: TASK.title,
-  assignee: "",
-  deadline: "",
-  deadlineTouched: false,
-  ...values,
-});
+/** Задача, у которой исполнитель назван на встрече. */
+const ASSIGNED: MeetingTask = {
+  ...TASK,
+  assignee: "Аня",
+};
 
-const edit = (values: Partial<EditFormValues>): EditFormValues => ({
-  title: TASK.title,
-  description: TASK.description,
-  requirements: TASK.requirements.join("\n"),
-  formulation: "",
-  deadline: "",
-  deadlineTouched: false,
-  formulationTouched: false,
-  ...values,
-});
+/** Значения формы «как открылась» — ничего не тронуто, патч пустой. */
+function values(overrides: Partial<TaskFormValues> = {}): TaskFormValues {
+  return {
+    title: TASK.title,
+    assignee: "",
+    assigneeTouched: false,
+    description: TASK.description,
+    requirements: TASK.requirements.join("\n"),
+    deadline: "",
+    deadlineTouched: false,
+    ...overrides,
+  };
+}
 
-describe("buildAssignPatch — сценарий «Распределить задачу»", () => {
-  it("назначение исполнителя без срока даёт патч только с исполнителем", () => {
-    const patch = buildAssignPatch(TASK, assign({ assignee: "Борис" }));
-    expect(patch).toEqual({ assignee: "Борис" });
+describe("buildTaskPatch — название", () => {
+  it("изменённое название попадает в патч", () => {
+    const patch = buildTaskPatch(TASK, values({ title: "Отправить отчёт за декабрь" }));
+    expect(patch.title).toBe("Отправить отчёт за декабрь");
   });
 
-  it("пустой ответственный не попадает в патч — назначение невозможно", () => {
-    expect(buildAssignPatch(TASK, assign({})).assignee).toBeUndefined();
+  it("нетронутое название не в патче", () => {
+    expect(buildTaskPatch(TASK, values()).title).toBeUndefined();
   });
 
-  it("уточнённое название попадает в патч вместе с исполнителем", () => {
-    const patch = buildAssignPatch(
-      TASK,
-      assign({ title: "Отправить отчёт клиенту до конца недели", assignee: "Борис" }),
-    );
-    expect(patch.title).toBe("Отправить отчёт клиенту до конца недели");
+  it("пустое название не затирает исходное", () => {
+    expect(buildTaskPatch(TASK, values({ title: "   " })).title).toBeUndefined();
+  });
+});
+
+describe("buildTaskPatch — исполнитель необязателен", () => {
+  it("указанный исполнитель назначает задачу", () => {
+    const patch = buildTaskPatch(TASK, values({ assignee: "Борис", assigneeTouched: true }));
     expect(patch.assignee).toBe("Борис");
   });
 
-  it("выбранная дата заменяет исходный срок", () => {
-    const patch = buildAssignPatch(
-      TASK,
-      assign({ assignee: "Борис", deadline: "2026-12-30", deadlineTouched: true }),
-    );
-    expect(patch.deadline).toBe("2026-12-30");
+  it("очищенное поле исполнителя снимает назначение", () => {
+    const patch = buildTaskPatch(ASSIGNED, values({ assignee: "", assigneeTouched: true }));
+    expect(patch.assignee).toBeNull();
   });
 
-  it("очищенная дата явным null убирает срок (R5.22)", () => {
-    const patch = buildAssignPatch(
-      TASK,
-      assign({ assignee: "Борис", deadline: "", deadlineTouched: true }),
-    );
-    expect(patch.deadline).toBeNull();
+  it("очистка вручную назначенного исполнителя даёт явный null — возврат в нераспределённые", () => {
+    // Актуальное состояние после прошлой правки: исполнитель выставлен формой,
+    // хотя у исходника модели его не было. Очистка поля обязана дать патч.
+    const current: MeetingTask = { ...TASK, assignee: "Борис" };
+    const patch = buildTaskPatch(current, values({ assignee: "", assigneeTouched: true }));
+    expect(patch.assignee).toBeNull();
   });
 
-  it("нетронутый срок формы с предзаполненной датой не меняется", () => {
-    const patch = buildAssignPatch(TASK, assign({ assignee: "Борис" }));
-    expect(patch.deadline).toBeUndefined();
+  it("нетронутый исполнитель сохраняется (не сбрасывается)", () => {
+    expect(buildTaskPatch(ASSIGNED, values()).assignee).toBeUndefined();
   });
 
-  it("текстовая формулировка встречи не затирается пустым полем даты", () => {
-    const patch = buildAssignPatch(TEXTUAL, assign({ assignee: "Борис" }));
-    expect(patch.deadline).toBeUndefined();
-  });
-});
-
-describe("buildEditPatch — сценарий «Изменить» (содержание)", () => {
-  it("правка описания и условий не трогает исполнителя и статус", () => {
-    const patch = buildEditPatch(
-      TASK,
-      edit({
-        description: "Сводка по итогам квартала.",
-        requirements: "Формат PDF\nКопия финансовому отделу",
-      }),
-    );
-    expect(patch).toEqual({
-      description: "Сводка по итогам квартала.",
-      requirements: ["Формат PDF", "Копия финансовому отделу"],
-    });
+  it("тронутое поле без изменения значения не даёт патч", () => {
+    const patch = buildTaskPatch(ASSIGNED, values({ assignee: "Аня", assigneeTouched: true }));
     expect(patch.assignee).toBeUndefined();
   });
 
-  it("правка только названия — минимальный патч", () => {
-    expect(buildEditPatch(TASK, edit({ title: "Отправить отчёт за декабрь" }))).toEqual({
-      title: "Отправить отчёт за декабрь",
-    });
+  it("пробелы обрезаются", () => {
+    const patch = buildTaskPatch(TASK, values({ assignee: "  Борис  ", assigneeTouched: true }));
+    expect(patch.assignee).toBe("Борис");
   });
 
-  it("каждая строка поля условий — отдельное условие, пустые строки отброшены", () => {
-    const patch = buildEditPatch(
-      TASK,
-      edit({ requirements: "  Формат PDF  \n\nКопия руководителю\n" }),
+  it("исполнитель без срока — задача всё равно назначается", () => {
+    const patch = buildTaskPatch(
+      { ...TASK, deadline: null },
+      values({ assignee: "Борис", assigneeTouched: true }),
     );
-    expect(patch.requirements).toBeUndefined(); // совпало с исходником
-    const changed = buildEditPatch(TASK, edit({ requirements: "\nФормат PDF\n\n" }));
-    expect(changed.requirements).toEqual(["Формат PDF"]);
-  });
-
-  it("очистка описания и условий — явная замена, а не сохранение исходника", () => {
-    const patch = buildEditPatch(TASK, edit({ description: "  ", requirements: "" }));
-    expect(patch.description).toBe("");
-    expect(patch.requirements).toEqual([]);
-  });
-
-  it("текстовая формулировка срока правится и сохраняется как есть", () => {
-    const changed = buildEditPatch(
-      TEXTUAL,
-      edit({ formulation: "До конца недели", formulationTouched: true }),
-    );
-    expect(changed.deadline).toBe("До конца недели");
-    // Пустая формулировка при явной правке — срок убрали.
-    const cleared = buildEditPatch(TEXTUAL, edit({ formulation: "", formulationTouched: true }));
-    expect(cleared.deadline).toBeNull();
-    // Нетронутая формулировка не создаёт патч.
-    expect(buildEditPatch(TEXTUAL, edit({})).deadline).toBeUndefined();
-  });
-
-  it("дата приоритетнее формулировки, если заполнены оба поля", () => {
-    const patch = buildEditPatch(
-      TEXTUAL,
-      edit({ formulation: "До конца недели", deadline: "2026-12-31", deadlineTouched: true }),
-    );
-    expect(patch.deadline).toBe("2026-12-31");
-  });
-
-  it("введённая формулировка сильнее нетронутой предзаполненной даты", () => {
-    const patch = buildEditPatch(
-      TASK, // ISO-срок: дата предзаполнена в календаре, формулировка пустая
-      edit({ formulation: "к утру 24 декабря", formulationTouched: true }),
-    );
-    expect(patch.deadline).toBe("к утру 24 декабря");
-  });
-
-  it("дата заменяет ISO-срок; очистка даты без формулировки убирает срок", () => {
-    const replaced = buildEditPatch(TASK, edit({ deadline: "2026-12-29", deadlineTouched: true }));
-    expect(replaced.deadline).toBe("2026-12-29");
-    const cleared = buildEditPatch(TASK, edit({ deadline: "", deadlineTouched: true }));
-    expect(cleared.deadline).toBeNull();
+    expect(patch.assignee).toBe("Борис");
+    expect(patch.deadline).toBeUndefined();
   });
 });
 
-describe("canSubmit — независимость двух сценариев", () => {
-  it("назначение невозможно без ответственного даже при готовом сроке", () => {
-    expect(canSubmitAssign(assign({ deadline: "2026-12-30", deadlineTouched: true }))).toBe(false);
-    expect(canSubmitAssign(assign({ assignee: "  " }))).toBe(false);
-    expect(canSubmitAssign(assign({ assignee: "Борис" }))).toBe(true);
+describe("buildTaskPatch — срок", () => {
+  it("нетронутая дата сохраняет текстовую формулировку встречи", () => {
+    const patch = buildTaskPatch(TEXTUAL, values());
+    expect(patch.deadline).toBeUndefined();
   });
 
-  it("назначение невозможно без названия", () => {
-    expect(canSubmitAssign(assign({ title: "  ", assignee: "Борис" }))).toBe(false);
+  it("нетронутая дата сохраняет исходную ISO-дату", () => {
+    expect(buildTaskPatch(TASK, values()).deadline).toBeUndefined();
   });
 
-  it("правка без изменения содержания не отправляется, с изменением — отправляется", () => {
-    expect(canSubmitEdit(edit({}), false)).toBe(false);
-    expect(canSubmitEdit(edit({ description: "Другое описание." }), true)).toBe(true);
-    expect(canSubmitEdit(edit({ title: " " }), true)).toBe(false);
+  it("явная дата заменяет текстовую формулировку", () => {
+    const patch = buildTaskPatch(
+      TEXTUAL,
+      values({ deadline: "2026-12-26", deadlineTouched: true }),
+    );
+    expect(patch.deadline).toBe("2026-12-26");
+  });
+
+  it("та же дата не даёт патч", () => {
+    const patch = buildTaskPatch(
+      TASK,
+      values({ deadline: TASK.deadline ?? "", deadlineTouched: true }),
+    );
+    expect(patch.deadline).toBeUndefined();
+  });
+
+  it("очищенное поле даты убирает срок (явный null)", () => {
+    const patch = buildTaskPatch(TASK, values({ deadline: "", deadlineTouched: true }));
+    expect(patch.deadline).toBeNull();
+  });
+
+  it("очищенное поле даты убирает текстовую формулировку", () => {
+    const patch = buildTaskPatch(TEXTUAL, values({ deadline: "", deadlineTouched: true }));
+    expect(patch.deadline).toBeNull();
+  });
+});
+
+describe("buildTaskPatch — содержание", () => {
+  it("изменённое описание попадает в патч", () => {
+    const patch = buildTaskPatch(TASK, values({ description: "Обновлённая сводка." }));
+    expect(patch.description).toBe("Обновлённая сводка.");
+  });
+
+  it("очистка описания — явная замена пустой строкой", () => {
+    const patch = buildTaskPatch(TASK, values({ description: "  " }));
+    expect(patch.description).toBe("");
+  });
+
+  it("условия разбиваются по строкам", () => {
+    const patch = buildTaskPatch(
+      TASK,
+      values({ requirements: "Формат PDF\nПодпись руководителя" }),
+    );
+    expect(patch.requirements).toEqual(["Формат PDF", "Подпись руководителя"]);
+  });
+
+  it("пустые строки и пробелы в условиях отбрасываются", () => {
+    const patch = buildTaskPatch(TASK, values({ requirements: "  Формат PDF\n\n \nПодпись" }));
+    expect(patch.requirements).toEqual(["Формат PDF", "Подпись"]);
+  });
+
+  it("очистка условий — явный пустой список", () => {
+    const patch = buildTaskPatch(TASK, values({ requirements: " \n " }));
+    expect(patch.requirements).toEqual([]);
+  });
+
+  it("без реальных изменений патч пустой", () => {
+    expect(buildTaskPatch(TASK, values())).toEqual({});
+  });
+
+  it("правка содержания не трогает исполнителя", () => {
+    const patch = buildTaskPatch(ASSIGNED, values({ description: "Другое описание." }));
+    expect(patch.assignee).toBeUndefined();
+    expect(patch.description).toBe("Другое описание.");
+  });
+});
+
+describe("canSubmitTaskForm", () => {
+  it("пустое название — нельзя сохранить", () => {
+    expect(canSubmitTaskForm(values({ title: "" }), true)).toBe(false);
+  });
+
+  it("без изменений — нельзя сохранить", () => {
+    expect(canSubmitTaskForm(values(), false)).toBe(false);
+  });
+
+  it("только исполнитель изменён — можно сохранить", () => {
+    expect(
+      canSubmitTaskForm(values({ assignee: "Борис", assigneeTouched: true }), true),
+    ).toBe(true);
+  });
+
+  it("есть изменения и название — можно сохранить", () => {
+    expect(canSubmitTaskForm(values({ description: "Новое." }), true)).toBe(true);
   });
 });
 
 describe("isIsoDate", () => {
-  it("различает дату календаря и формулировку встречи", () => {
+  it("ISO-дата распознаётся", () => {
     expect(isIsoDate("2026-12-25")).toBe(true);
-    expect(isIsoDate("До четверга")).toBe(false);
+  });
+
+  it("текстовая формулировка — не ISO", () => {
+    expect(isIsoDate("До конца недели")).toBe(false);
+  });
+
+  it("null — не ISO", () => {
     expect(isIsoDate(null)).toBe(false);
   });
 });
